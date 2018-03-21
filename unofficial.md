@@ -2,6 +2,8 @@
 
 NANO COMMUNITY DOCUMENTATION, THE MISSING LINK (from the official documentation)
 
+Nano official website: https://nano.org
+
 ATTENTION: This documentation is not written by an official source, so there may be differences from reality.
 
 This documentation includes a step-by-step explanation of how the transaction confirmation process works, a protocol-level QA, a few potentially interesting features for the future, and some remaining questions for devs, all summarized from various conversations in the "protocol" Discord channel.
