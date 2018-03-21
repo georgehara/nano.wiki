@@ -51,7 +51,8 @@ Double spend detection is susceptible to some attacks because the nodes rely on 
 For this, there will be an API method which can check for a custom confirmation quorum, including: minimum (like it is now), majority (> 50%), supermajority (> 65%). This method will allow users to adjust their confirmation expectations based on the risks they face.
 
 The API method to check for a custom confirmation quorum is:
-    * bool FulfillsConfirmationWeight( blockId, requiredTotalVotingWeight, requiredNumberOfSigningRepresentatives )
+
+`bool FulfillsConfirmationWeight( blockId, requiredTotalVotingWeight, requiredNumberOfSigningRepresentatives )`
 
 "requiredNumberOfSigningRepresentatives" behaves like a requirement to have M out of N signatures. A larger number ensures that the confirmation weight is distributed throughout the network (as opposed to a single representative with a very large voting weight), and it also mitigates the effect of representatives being hacked.
 
