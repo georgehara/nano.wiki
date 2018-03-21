@@ -1,8 +1,8 @@
 ========================================
+https://github.com/georgehara/nano/wiki/unofficial
+========================================
 
 NANO COMMUNITY DOCUMENTATION, THE MISSING LINK (from the official documentation)
-
-Nano official website: https://nano.org
 
 ATTENTION: This documentation is not written by an official source, so there may be differences from reality.
 
@@ -85,6 +85,11 @@ The maximum number of representatives (that vote) is 1000.
 When nano moves around from account to account, the voting weight moves mostly among these few representatives who are trusted by most of the network, so individual changes to the voting weights don't matter much, at least not enough to be relevant.
 
 The hardcoded voting weights will always include the voting weights of the non-official representatives, so even if the voting weights of the official representatives become 0, the wallet will still be able to bootstrap securely based on most of the voting weight possible.
+
+Bootstrap: It's safe to update the voting weight of the representatives only rarely, like once a week, because in that timeframe, the voting weight just moves among those representatives that you already trust. So, if the voting weights just moves around a bit, why would your trust in the one-week-old voting weights shift a lot?
+
+
+See "DISTRIBUTING TRUST" for how to make bootstrapping even more secure.
 
 ========================================
 
@@ -322,6 +327,35 @@ Q: What happens if all the audit nodes are destroyed and only pruned nodes remai
 A: If the history of blocks vanishes overnight, the network would continue to work normally.
 
 However, a node which is out of sync would hang indefinitely because it would be unable to get the blocks in between the newest block it has and the newest block received from an account. This happens because all blocks are chained and must be processed in the order in which they were chained. Such nodes have to bootstrap again.
+
+========================================
+
+DISTRIBUTING TRUST
+
+Q: Does the use of voting in a cryptocurrency lead to centralization?
+
+A: It's possible to distributed trust in such a manner that even cryptocurrencies based on a proof-of-work consensus can benefit from the mechanism.
+
+Here is how the flow works:
+
+People trust the official developers, hence the official wallet / software.
+
+The wallet includes code which manages a list of trusted sources of (general) information, sources called custodians (or watchdogs).
+
+The custodians must have a very limited role. They exist only to distributed the concentrated power of the developers, nothing else.
+
+The custodians can be used by any other wallet.
+
+Each custodian is represented by a digital identity which can sign digital documents, identity which is including the wallet itself.
+
+The wallet includes code which checks that every update of sensitive information is signed by at least a supermajority (> 65%) of the custodians.
+
+Sensitive information can mean:
+* A wallet update.
+* The list of custodians. The custodians from the old list must sign the new list.
+* The list of representatives with their digital identities and voting weights.
+
+The list of the voting weights of the representatives is used by the wallet to check the quorum of the new blocks that a node receives, when the node can't trace the blocks back to the genesis block. This way, bootstrapping from a pruned ledger is secured by the distributed trust put in the custodians.
 
 ========================================
 
