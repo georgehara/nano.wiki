@@ -1,6 +1,4 @@
 ========================================
-https://github.com/georgehara/nano/wiki/unofficial
-========================================
 
 NANO COMMUNITY DOCUMENTATION, THE MISSING LINK (from the official documentation)
 
