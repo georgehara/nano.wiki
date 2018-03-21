@@ -338,9 +338,9 @@ Here is how the flow works:
 
 People trust the official developers, hence the official wallet / software.
 
-The wallet includes code which manages a list of trusted sources of (general) information, sources called custodians (or watchdogs).
+The wallet includes code which manages a list of trusted sources of (general) information, sources called custodians (or watchdogs). Custodians are chosen by the developers, for example in the form of a foundation, and let them evolve on their own. The custodians are meant to survive the potential disappearance of the developers, and to be used by the entire software ecosystem that develops around the cryptocurrency.
 
-The custodians must have a very limited role. They exist only to distributed the concentrated power of the developers, nothing else.
+The custodians must have a very limited role. They exist only to distribute the concentrated power of the developers, nothing else. They exist because it's important to limit the size of the sensitive information that has to be trusted by the users, and to limit the speed at which this information changes. In the absence of the custodians, the official developers control the network.
 
 The custodians can be used by any other wallet.
 
