@@ -87,7 +87,7 @@ The hardcoded voting weights will always include the voting weights of the non-o
 Bootstrap: It's safe to update the voting weight of the representatives only rarely, like once a week, because in that timeframe, the voting weight just moves among those representatives that you already trust. So, if the voting weights just moves around a bit, why would your trust in the one-week-old voting weights shift a lot?
 
 
-See "DISTRIBUTING TRUST" for how to make bootstrapping even more secure.
+If you think that this is not precise enough, see "DISTRIBUTING TRUST" for a way to make bootstrapping even more secure.
 
 ========================================
 
@@ -328,35 +328,6 @@ However, a node which is out of sync would hang indefinitely because it would be
 
 ========================================
 
-DISTRIBUTING TRUST
-
-Q: Does the use of voting in a cryptocurrency lead to centralization?
-
-A: It's possible to distributed trust in such a manner that even cryptocurrencies based on a proof-of-work consensus can benefit from the mechanism.
-
-Here is how the flow works:
-
-People trust the official developers, hence the official wallet / software.
-
-The wallet includes code which manages a list of trusted sources of (general) information, sources called custodians (or watchdogs). Custodians are chosen by the developers, for example in the form of a foundation, and let them evolve on their own. The custodians are meant to survive the potential disappearance of the developers, and to be used by the entire software ecosystem that develops around the cryptocurrency.
-
-The custodians must have a very limited role. They exist only to distribute the concentrated power of the developers, nothing else. They exist because it's important to limit the size of the sensitive information that has to be trusted by the users, and to limit the speed at which this information changes. In the absence of the custodians, the official developers control the network.
-
-The custodians can be used by any other wallet.
-
-Each custodian is represented by a digital identity which can sign digital documents, identity which is including the wallet itself.
-
-The wallet includes code which checks that every update of sensitive information is signed by at least a supermajority (> 65%) of the custodians.
-
-Sensitive information can mean:
-* A wallet update.
-* The list of custodians. The custodians from the old list must sign the new list.
-* The list of representatives with their digital identities and voting weights.
-
-The list of the voting weights of the representatives is used by the wallet to check the quorum of the new blocks that a node receives, when the node can't trace the blocks back to the genesis block. This way, bootstrapping from a pruned ledger is secured by the distributed trust put in the custodians.
-
-========================================
-
 RECEIVE BLOCKS
 
 Q: Why are receive blocks necessary? If all the other nodes in the network have the signed send (which can only increase the balance of the receiver), why do they need a confirmation from the receiver?
@@ -414,6 +385,35 @@ Using representatives allows the network to use almost all possible votes in a d
 Also, there is the matter of node security. Voting nodes must be online, so the stakes would also be available online (since there is only one private key for voting, receiving and sending). This exposes very large amounts of money to very high risks, which in turn would make a lot of people avoid staking. This can be problem can be avoided by having a separate private key for sending, like described in "SEPARATE KEYS FOR SEND AND RECEIVE (FOR OFFLINE SENDS)".
 
 Currently, the top 8 representatives by voting weight have very few nano in them, so they don't risk much.
+
+========================================
+
+DISTRIBUTING TRUST
+
+Q: Does the use of voting in a cryptocurrency lead to centralization?
+
+A: It's possible to distributed trust in such a manner that even cryptocurrencies based on a proof-of-work consensus can benefit from the mechanism.
+
+Here is how the flow could work:
+
+People trust the official developers, hence the official wallet / software.
+
+The wallet includes code which manages a list of trusted sources of (general) information, sources called custodians (or watchdogs). Custodians are chosen by the developers, for example in the form of a foundation, and let them evolve on their own. The custodians are meant to survive the potential disappearance of the developers, and to be used by the entire software ecosystem that develops around the cryptocurrency.
+
+The custodians must have a very limited role. They exist only to distribute the concentrated power of the developers, nothing else. They exist because it's important to limit the size of the sensitive information that has to be trusted by the users, and to limit the speed at which this information changes. In the absence of the custodians, the official developers control the network.
+
+The custodians can be used by any other wallet.
+
+Each custodian is represented by a digital identity which can sign digital documents, identity which is including the wallet itself.
+
+The wallet includes code which checks that every update of sensitive information is signed by at least a supermajority (> 65%) of the custodians.
+
+Sensitive information can mean:
+* A wallet update.
+* The list of custodians. The custodians from the old list must sign the new list.
+* The list of representatives with their digital identities and voting weights.
+
+The list of the voting weights of the representatives is used by the wallet to check the quorum of the new blocks that a node receives, when the node can't trace the blocks back to the genesis block. This way, bootstrapping from a pruned ledger is secured by the distributed trust put in the custodians.
 
 ========================================
 
