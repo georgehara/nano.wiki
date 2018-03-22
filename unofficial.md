@@ -449,7 +449,7 @@ When a file is hashed, a snapshot of the voting weights should be created, signe
 
 Broadcasting is done in order to reduce the bandwidth requirements on the audit nodes, later, when other nodes ask for the snapshots.
 
-A snapshot is very small, especially if it contains only the information about the top 100 representatives (by voting weight), so they can be easily broadcast even several times a day.
+A snapshot is very small, especially if it contains only the information about the top 100 representatives (by voting weight), who hold the overwhelming majority of the voting weights, so they can be easily broadcast even several times a day.
 
 All nodes cache the received snapshots, after validating the signatures.
 
