@@ -275,7 +275,7 @@ Q: How is a double spend detected?
 
 A: Double spends are detected when a node (including a non-representative node) receives two (signed) blocks which contain the same value in the "Previous" field (which represents the hash of the previous block processed by the sender).
 
-When a double spend is detected, nodes add up the votes from the representatives who have signed the detected double spend. The nodes keep the block which has the most votes from the received total votes of both forked blocks, during 1 minute, and discard the other block.
+When a double spend is detected, nodes add up the votes from the representatives who have signed the detected double spend. ???The nodes keep the block which has the most votes from the received total votes of both forked blocks, during 1 minute, and discard the other block.
 
 --
 
@@ -459,7 +459,7 @@ All nodes cache the received snapshots, after validating the signatures.
 
 The streaming should be done on a dedicated SSD in order to preserve the audit node's performance.
 
-Anyone can download the files and their hashes, starting from the last known point. This way, anyone can verify the integrity of the ledger by downloading only the difference from the last known point; the data from the same audit node must be used.
+Anyone can download the files and their hashes, starting from the last known point (which could be 0). This way, anyone can verify the integrity of the ledger by downloading only the difference from the last known point; the data from the same audit node must be used.
 
 Light nodes can ask the network to get a snapshot created by a specific audit node. The audit nodes are not asked directly for snapshots, in order to save their bandwidth. The light nodes can repeat this for several random audit nodes and compare the voting weights; these should be close enough, it's very unlikely that they are identical. A snapshot should be younger than 1 day.
 
@@ -470,6 +470,32 @@ This process is secure because each snapshot is signed by the audit node which c
 People who want to help maintain the integrity of the network can run audit nodes.
 
 The wallets must contain the public keys of the audit nodes. Users should be able to add to their wallets the public keys of the audit nodes that they want to use.
+
+--
+
+Q: How would this provide security if a dishonest audit node creates a fake ledger and therefore controls the confirmation quorum?
+
+A: In order to be able to create a fake ledger starting from the genesis block, an attacker would have to be able to send from the genesis account (which is hardcoded in the wallet), which means that the attacker would have to be able to sign the send blocks of the genesis account.
+
+Since only the developers have the private key of the genesis account, only they can create a fake ledger. If the developers wanted to make money, there are much simpler ways to do it, ways that are not (as clearly) theft.
+
+But let's say that an attacker obtains the private key of the genesis account.
+
+Because the attacker needs to control some representative accounts in order to control the confirmation quorum, he must send payments directly from the genesis account to the fake representative accounts.
+
+If the attacker were to not do this now and would first copy all the blocks from the real ledger into the fake ledger, he would later be unable to send payments to the fake representative accounts because he would not be able to sign the send blocks from the copied accounts (since he doesn't have the private keys of the accounts copied from the real ledger).
+
+Because the attacker must send payments directly from the genesis account to the fake representative accounts, all the block hashes of the entire ledger change (compared to the hashes from the real ledger). Because the hashes change, the attacker can't simply copy the open block of the victim, from the real ledger, because the previous block hash contained by the copied open block would not be found in the fake ledger.
+
+This means that the attacker can't later copy any block from the real ledger since their previous block hashes would not match to those from the fake ledger. This means that the fake ledger is entirely fake, and can't contain any block or account from the real ledger.
+
+Because the attacker can't simply copy the open block of the victim, he would have to sign it.
+
+If the attacker has the private key (for signing) of the victim, he doesn't need to create the fake ledger since he would just make a payment in the real ledger.
+
+If the attacker can't sign the open block of the victim, the victim would be unable to validate the fake ledger's stream because his own open block, with his own signature, would have to be in the fake there, somewhere.
+
+This means that the attack can succeed only if the victim opens the account directly in the fake ledger.
 
 
 
