@@ -435,17 +435,17 @@ A 2 bits field containing the size of the custom data could be added to allow fo
 
 ## SECURELY ACQUIRING THE VOTING WEIGHTS
 
-SUMMARY: Each audit node should serialize its entire ledger to a stream, and periodically hash it.
+SUMMARY: Each audit node should stream its entire ledger to files, and chain them with hashes.
 
 Currently, audit nodes keep the entire transaction history, from the genesis block.
 
-All the audit node's committed frontier blocks have to be appended to a file. This is done in order to ensure that there are no block gaps, gaps which would make it impossible to verify all the blocks up to the genesis block.
+All the blocks received by the audit node have to be appended to a file. Only the committed frontier blocks have to be appended in order to ensure that there are no block gaps, gaps which would make it impossible to verify all the blocks up to the genesis block by using only the file.
 
-Each file should contain a fixed number of blocks, in order to manage its size, and should be hashed when full.
+A file should contain a fixed number of blocks, in order to manage its size, and should be hashed when full. When a file is full, the next one is started.
 
-The hash of each file starts with the hash of the previous file, so as to chain the files and hashes. This way, no proof of work is required.
+The hash of each file must start with the hash of the previous file, so as to chain the files and hashes. This way, no proof of work is required for later verification.
 
-When a file is hashed, a snapshot of the voting weights should be created, signed and broadcast. A snapshot should include the creation time.
+When a file is hashed, a snapshot of the voting weights it created, signed and broadcast. A snapshot should include the creation time.
 
 Broadcasting is done in order to reduce the bandwidth requirements on the audit nodes, later, when other nodes ask for the snapshots.
 
@@ -453,11 +453,11 @@ A snapshot is very small, especially if it contains only the information about t
 
 All nodes cache the received snapshots, after validating the signatures.
 
-The streaming should be done on a separate SSD in order to preserve the audit node's performance.
+The streaming should be done on a dedicated SSD in order to preserve the audit node's performance.
 
-Anyone can download the stream files and their hashes, starting from the last known point. This way, anyone can verify the integrity of the ledger by downloading only the difference from the last known point.
+Anyone can download the files and their hashes, starting from the last known point. This way, anyone can verify the integrity of the ledger by downloading only the difference from the last known point.
 
-Light nodes can ask the network to get a snapshot created by a specific audit node. The audit nodes are not asked directly for snapshots, in order to save their bandwidth. The light nodes can repeat this for several random audit nodes and compare the voting weights, which should be close enough (it very unlikely that they are identical). A snapshot should be younger than 1 day.
+Light nodes can ask the network to get a snapshot created by a specific audit node. The audit nodes are not asked directly for snapshots, in order to save their bandwidth. The light nodes can repeat this for several random audit nodes and compare the voting weights; these should be close enough, it's very unlikely that they are identical. A snapshot should be younger than 1 day.
 
 It should be fine for a light node to ask the snapshots even several times a day, because the snapshots are retrieved from the network, not directly from the audit nodes, so the consumed bandwidth would be small compared to the total.
 
