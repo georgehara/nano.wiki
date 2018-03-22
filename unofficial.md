@@ -497,6 +497,16 @@ If the attacker can't sign the open block of the victim, the victim would be una
 
 This means that the attack can succeed only if the victim opens the account directly in the fake ledger.
 
+--
+
+Q: But what if the attacker would create a fake ledger by reverting the real ledger to a past state?
+
+There is a version of this attack which doesn't require the attacker to control the genesis account in order to succeed.
+
+Then the attacker would be able to control enough voting weight to cover the confirmation quorum only if he already controlled it at the moment from the past where the ledger was reverted. If the confirmation quorum were a supermajority (> 65%), then the attacker must have controlled in the past the supermajority of the voting weight.
+
+This means that this attack would be even more expensive than owning > 30% of Nano now and trying to create two quorums.
+
 
 
 ## SHARDING
