@@ -439,7 +439,7 @@ A 2 bits field containing the size of the custom data could be added to allow fo
 
 ## SECURELY ACQUIRING THE VOTING WEIGHTS
 
-SUMMARY: Each audit node should stream its entire ledger to files, and chain them with hashes.
+SUMMARY: Each audit node should stream its entire ledger to files, and chain them with hashes. This mechanism has two functions: the ability to verify the integrity of the ledger by downloading only the difference from the last known point, and voting weights snapshots for light nodes.
 
 Currently, audit nodes keep the entire transaction history, from the genesis block.
 
@@ -459,7 +459,7 @@ All nodes cache the received snapshots, after validating the signatures.
 
 The streaming should be done on a dedicated SSD in order to preserve the audit node's performance.
 
-Anyone can download the files and their hashes, starting from the last known point. This way, anyone can verify the integrity of the ledger by downloading only the difference from the last known point.
+Anyone can download the files and their hashes, starting from the last known point. This way, anyone can verify the integrity of the ledger by downloading only the difference from the last known point; the data from the same audit node must be used.
 
 Light nodes can ask the network to get a snapshot created by a specific audit node. The audit nodes are not asked directly for snapshots, in order to save their bandwidth. The light nodes can repeat this for several random audit nodes and compare the voting weights; these should be close enough, it's very unlikely that they are identical. A snapshot should be younger than 1 day.
 
