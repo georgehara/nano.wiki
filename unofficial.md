@@ -117,6 +117,8 @@ To know that a double spend notification was removed from the network traffic, t
 
 This type of attack can be eliminated by encrypting the blocks, to the same size (to be indistinguishable), but because each double spend detecting node would have to encrypt each block separately for each node from the network (otherwise they can be decrypted by the attacker), the performance penalty would be huge.
 
+A supermajority (> 65%) confirmation quorum would make this attack absurdly expensive since the attacker would need over 30% of all Nano to mount the "TWO QUORUMS ATTACK".
+
 
 
 ## TWO QUORUMS ATTACK
@@ -138,6 +140,8 @@ This attack is far more complex and expensive than a network filter attack where
 The higher the victim's expected quorum is, the more expensive it is to perform this attack. For example, if the quorum were 65% (supermajority), the attacker would have to control 30% of the maximum votes (133 millions).
 
 Would this attack be lucrative? Due to its complexity, probably not because it would be too high profile due to the resources involved, but it can be done as a proof of power. Still, there are much simpler and cheaper attacks, like a DDOS.
+
+A supermajority (> 65%) confirmation quorum would make this attack absurdly expensive since the attacker would need over 30% of all Nano.
 
 
 
