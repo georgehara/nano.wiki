@@ -30,7 +30,7 @@ In order to accumulate the voting weight of a representative, the representative
 
 In order to accumulate the voting weight of a representative, the representative's voting weight must be stored for a minimum time in the local ledger. If this time hasn't passed, the representative's voting weight which is hardcoded in the wallet is used. TODO: Is this block cementing? This ensures that the voting weight is not quickly moved around from representative to representative to make it appear as if there are a lot of representatives (with large voting weights) which have signed a block in good faith.
 
-Currently, a node treats a transaction as confirmed if the confirmation weight of the transaction block is at least 1 / 16 of the maximum voting weight (133 millions), not just from the voting weight of the representatives which are online; this minimum confirmation weight is called "confirmation quorum". This confirmation quorum is required as a proof that the node is receiving data from representatives, else it may be cut off from the network; still, the node may be cut off from the network right after receiving the confirmation quorum.
+Currently, a node treats a transaction as confirmed if the send block is received and the associated receive block is created, and if the confirmation weight of the receive block is at least 1 / 16 from the maximum voting weight (133 millions), not just from the voting weight of the representatives which are online; this minimum confirmation weight is called "confirmation quorum". This confirmation quorum is required as a proof that the node is receiving data from representatives, else it may be cut off from the network; still, the node may be cut off from the network right after receiving the confirmation quorum.
 
 This small required confirmation quorum is what gives Nano its reputation of confirming transactions very quickly.
 
@@ -38,7 +38,7 @@ When a transaction is confirmed, it's saved in the local ledger and the user see
 
 Because the required confirmation quorum is small (1 / 16), below the majority, something is needed to compensate the risk of double spends: double spend detection and resolution. Even if the required quorum were to be over 50%, double spends would still be possible; see the "TWO QUORUMS ATTACK".
 
-When a double spend is detected, nodes add up the votes from the representatives who have signed the detected double spend. The nodes keep the block which has the most votes from the received total votes of both forked blocks, during 1 minute, and discard the other block.
+When a double spend is detected, nodes add up the votes from the representatives who have signed the detected double spend. The nodes keep the block (from the double spend) which has at least 50% votes from the maximum voting weight, or has the majority of the received votes after 1 minute (but only if it has at least 1 / 16 votes from the maximum voting weight). If neither block has at least 1 / 16 votes from the maximum voting weight, neither block is kept and the node tries to synchronize from the network.
 
 To summarize, to confirm a transaction, a confirmation quorum of 1 / 16 (from the maximum voting weight) is required. A double spend resolution can revert a confirmed transaction. Double spend detection doesn't require votes. A double spend resolution requires a majority of votes. Double spend detection and resolution may happen regardless of how much the confirmation weight of the transaction is, so they may happen even if the transaction was confirmed with a quorum.
 
@@ -137,7 +137,7 @@ Once the attacker stops filtering the network traffic, long after the maximum do
 
 This attack is far more complex and expensive than a network filter attack where the expected quorum is low and where only the double spend detections and resolutions have to be filtered out from the network traffic of the victim (while the rest of the network works normally).
 
-The higher the victim's expected quorum is, the more expensive it is to perform this attack. For example, if the quorum were 65% (supermajority), the attacker would have to control 30% of the maximum votes (133 millions).
+The higher the victim's expected quorum is, the more expensive it is to perform this attack. For example, if the quorum were 65% (supermajority), the attacker would have to control 30% from the maximum votes (133 millions).
 
 Would this attack be lucrative? Due to its complexity, probably not because it would be too high profile due to the resources involved, but it can be done as a proof of power. Still, there are much simpler and cheaper attacks, like a DDOS.
 
@@ -243,7 +243,7 @@ Representative nodes sign blocks before broadcasting them, thereby assigning to 
 
 Q: Is a transaction confirmed with over 50% of the online voting weight?
 
-A: No. The current transaction confirmation quorum is 1 / 16 of the maximum voting weight (133 millions), not just from the voting weight of the representatives which are online, but there are plans to expand this in the future to allow users to choose at least a majority quorum.
+A: No. The current transaction confirmation quorum is 1 / 16 from the maximum voting weight (133 millions), not just from the voting weight of the representatives which are online, but there are plans to expand this in the future to allow users to choose at least a majority quorum.
 
 Because the quorum is small, below the majority, something is needed to compensate: double spend detection.
 
@@ -275,7 +275,7 @@ Q: How is a double spend detected?
 
 A: Double spends are detected when a node (including a non-representative node) receives two (signed) blocks which contain the same value in the "Previous" field (which represents the hash of the previous block processed by the sender).
 
-When a double spend is detected, nodes add up the votes from the representatives who have signed the detected double spend. ???The nodes keep the block which has the most votes from the received total votes of both forked blocks, during 1 minute, and discard the other block.
+When a double spend is detected, nodes add up the votes from the representatives who have signed the detected double spend. The nodes keep the block which has at least 50% votes from the maximum voting weight, or has the majority of the received votes after 1 minute (but only if it has at least 1 / 16 votes from the maximum voting weight). If neither block has at least 1 / 16 votes from the maximum voting weight, neither block is kept and the node tries to synchronize from the network.
 
 --
 
