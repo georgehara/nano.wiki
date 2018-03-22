@@ -1,18 +1,18 @@
-========================================
+# NANO COMMUNITY DOCUMENTATION, THE MISSING LINK
 
-NANO COMMUNITY DOCUMENTATION, THE MISSING LINK (from the official documentation)
+ATTENTION: This document is not written by an official source, so there may be differences from reality.
 
-ATTENTION: This documentation is not written by an official source, so there may be differences from reality.
+This document contains what's missing from the official documentation.
 
-This documentation includes a step-by-step explanation of how the transaction confirmation process works, a protocol-level QA, a few potentially interesting features for the future, and some remaining questions for devs, all summarized from various conversations in the "protocol" Discord channel.
+This document includes a step-by-step explanation of how the transaction confirmation process works, a protocol-level QA, a few potentially interesting features for the future, and some remaining questions for devs, all summarized from various conversations in the "protocol" Discord channel.
 
 This document is an addition to, not a replacement for, the:
 * Whitepaper: https://raiblocks.net/media/RaiBlocks_Whitepaper__English.pdf
 * Official Wiki: https://github.com/nanocurrency/raiblocks/wiki
 
-========================================
+***
 
-CONFIRMATION PROCESS
+## CONFIRMATION PROCESS
 
 Users should understand what "confirmed" means for a transaction, and what a transaction's confirmation weight is, so that they can adjust their behavior depending on the risk they face, and potentially wait for a higher confirmation weight.
 
@@ -58,9 +58,9 @@ The achieved confirmation quorum will be displayed by the wallet and block explo
 
 Account balances are included in the signed blocks so that a node can store only the last block of each account, with no block history. The block history is eliminated during pruning.
 
-========================================
 
-BOOTSTRAPPING
+
+## BOOTSTRAPPING
 
 Bootstrapping is when a new / empty node downloads the ledger data locally, so that it can start confirming transactions.
 
@@ -72,7 +72,7 @@ The received block must go through the normal confirmation process. The confirma
 
 This has a downside: right after the bootstrap, the bootstrapping node can't be immediately certain of the account balances from the downloaded ledger. To be certain, the node must either wait for a new block with the required confirmation quorum, for the desired account, or query the network for the representative signatures of the known block of the desired account.
 
-----------------------------------------
+--
 
 Q: Why is bootstrapping secure considering that the real-time voting weight changes constantly?
 
@@ -89,9 +89,9 @@ Bootstrap: It's safe to update the voting weight of the representatives only rar
 
 See "SECURELY ACQUIRING THE VOTING WEIGHTS" for a way to make bootstrapping even more secure.
 
-========================================
 
-DOUBLE SPEND DETECTION WEAKNESS
+
+## DOUBLE SPEND DETECTION WEAKNESS
 
 Double spend detection allows transactions to be confirmed with only a small confirmation quorum, that is, a majority confirmation quorum is not required. Since the confirmation quorum is small, ledger integrity relies on double spend detection. This way, transactions can have a low confirmation time and can be secure (so long as the amount involved is small).
 
@@ -103,9 +103,9 @@ Even receivers who wait a "full network propagation" time to see if they receive
 
 (From the Wiki: "Recipients can avoid issues by having a client designed to wait at least a full network propagation period before receiving a send in to its block chain. If a recipient sees a majority of the votes counted and there are no forks, it's statistically impossible that if a new fork was introduced it would succeed in gaining a majority vote.")
 
-----------------------------------------
+--
 
-NETWORK TRAFFIC FILTER ATTACK
+## NETWORK TRAFFIC FILTER ATTACK
 
 A double spend detection depends on the good will of the nodes which detect double spends, and on the good will of the representatives who form a majority of votes which is required for a double spend resolution.
 
@@ -117,9 +117,9 @@ To know that a double spend notification was removed from the network traffic, t
 
 This type of attack can be eliminated by encrypting the blocks, to the same size (to be indistinguishable), but because each double spend detecting node would have to encrypt each block separately for each node from the network (otherwise they can be decrypted by the attacker), the performance penalty would be huge.
 
-========================================
 
-TWO QUORUMS ATTACK
+
+## TWO QUORUMS ATTACK
 
 This attack involves an attacker who double spends to an account he controls and to a victim account.
 
@@ -139,9 +139,9 @@ The higher the victim's expected quorum is, the more expensive it is to perform 
 
 Would this attack be lucrative? Due to its complexity, probably not because it would be too high profile due to the resources involved, but it can be done as a proof of power. Still, there are much simpler and cheaper attacks, like a DDOS.
 
-========================================
 
-TIMING ATTACKS
+
+## TIMING ATTACKS
 
 In a timing attack, a victim (exchange or shop) sees a send which has the required low confirmation quorum (below the majority), says that it's confirmed, and immediately starts providing the service. A double spend is detected immediately afterwards, in the network, but it has no effect if the victim's software isn't listening for double spend notifications.
 
@@ -149,9 +149,9 @@ Even if the victim would listen for such notifications, the service may have alr
 
 See "DOUBLE SPEND DETECTION WEAKNESS", for how double spend detection can be made useless.
 
-----------------------------------------
+--
 
-DOUBLE SPENDS AT A SHOP
+### DOUBLE SPENDS AT A SHOP
 
 This is a timing attack.
 
@@ -163,9 +163,9 @@ A double spend may be detected in the network, maybe just a few seconds later, b
 
 This means that the shop must be prepared for this scenario. The shop can do two confirmation verifications, one at the start of an order, then another one before the products are shipped. During the time required to prepare the package, more confirmations have arrived and the desired confirmation quorum was likely achieved.
 
-----------------------------------------
+--
 
-DOUBLE SPENDS AT EXCHANGES
+### DOUBLE SPENDS AT EXCHANGES
 
 This is a timing attack.
 
@@ -181,22 +181,21 @@ This attack may be possible because the large exchanges allow now (or maybe in t
 
 When distributed exchanges will be a thing, such an attack will be amplified because the trade from a currency to another will happen much faster, and there will be no "verified" exchange accounts to slow the attacker down.
 
-========================================
-========================================
+***
 
-QA
+# QA
 
-========================================
 
-CRYPTOCURRENCY TYPE
+
+## CRYPTOCURRENCY TYPE
 
 Q: What type of cryptocurrency is Nano?
 
 A: Nano is a Delegated Trust cryptocurrency which uses digital signatures (to prevent forgery), voting (to provide consensus), double spend detection (to allow quick confirmations while maintaining ledger integrity), DAG (to order the blocks), block lattice (to provide ledger immutability), peer to peer networking (to balance the network traffic).
 
-========================================
 
-PERFORMANCE
+
+## PERFORMANCE
 
 Q: What's the maximum performance of Nano?
 
@@ -206,7 +205,7 @@ Large payments require a majority confirmation quorum (TODO: Not yet implemented
 
 Sharding can, on average, improve performance [number of shards] / 2 times.
 
-----------------------------------------
+--
 
 Q: Is the network's performance affected in any way by the worst-equipped and worst-located node?
 
@@ -216,17 +215,17 @@ Transactions are confirmed when the required confirmation quorum is formed by an
 
 Double spends can be detected by any nodes. So, again, the worst-equipped and worst-located node is irrelevant.
 
-========================================
 
-BLOCK BROADCASTING
+
+## BLOCK BROADCASTING
 
 Q: How is block broadcasting done?
 
 A: The peer-to-peer network is a flood-fill network. Nodes broadcast unseen blocks, that is, all the blocks that other nodes have broadcast. A node doesn't try to send blocks to every other node.
 
-========================================
 
-PROCESSING NODES
+
+## PROCESSING NODES
 
 Q: How does the network choose which nodes process the transactions?
 
@@ -234,9 +233,9 @@ A: All nodes process and broadcast transactions to their direct peers, peers whi
 
 Representative nodes sign blocks before broadcasting them, thereby assigning to them their voting weight as (number of) votes.
 
-========================================
 
-CONFIRMATION QUORUM
+
+## CONFIRMATION QUORUM
 
 Q: Is a transaction confirmed with over 50% of the online voting weight?
 
@@ -246,9 +245,9 @@ Because the quorum is small, below the majority, something is needed to compensa
 
 Even if the required quorum were over 50%, an attacker could still execute the "TWO QUORUMS ATTACK".
 
-========================================
 
-VOTING
+
+## VOTING
 
 Q: How are the voting nodes chosen?
 
@@ -256,7 +255,7 @@ A: Users can choose any nodes to represent them during voting. The chosen nodes 
 
 Currently, the official wallet automatically sets the representative of every created account to a representative controlled by the developers. The account owners can then change their representatives at any time.
 
-----------------------------------------
+--
 
 Q: What do nodes vote on?
 
@@ -264,9 +263,9 @@ A: Non-representative nodes don't vote, but do detect double spends.
 
 Representative nodes whose voting weight is at least 0.1% do vote on any detected double spend, and on any received block (TODO: the whitepaper doesn't call this voting). Voting on a block is done by validating, signing and broadcasting the block.
 
-========================================
 
-DOUBLE SPENDS
+
+## DOUBLE SPENDS
 
 Q: How is a double spend detected?
 
@@ -274,7 +273,7 @@ A: Double spends are detected when a node (including a non-representative node) 
 
 When a double spend is detected, nodes add up the votes from the representatives who have signed the detected double spend. The nodes keep the block which has the most votes from the received total votes of both forked blocks, during 1 minute, and discard the other block.
 
-----------------------------------------
+--
 
 Q: Is there a reason to run a node which is not a representative?
 
@@ -282,9 +281,9 @@ A: All nodes participate in double spend detection, but not in resolution, and a
 
 Running a node improves the performance and reliability of double spend detection.
 
-========================================
 
-MOST CONCERNING ATTACK VECTOR
+
+## MOST CONCERNING ATTACK VECTOR
 
 Q: What is the most concerning attack vector?
 
@@ -294,7 +293,7 @@ Highjacking a node's network traffic isn't easy, but it's far more plausible tha
 
 If and when people will be able to choose a supermajority (> 65%) as the confirmation quorum, this type of attack will be absurdly expensive both in the necessary share from Nano (> 30%) and in the necessary resources to highjacking and filter the network traffic of many geographically-distributed nodes.
 
-----------------------------------------
+--
 
 Q: Would choosing a supermajority (> 65%) as the confirmation quorum affect the performance?
 
@@ -306,7 +305,7 @@ For large payments, a supermajority confirmation quorum can be used without prob
 
 The only potential issue for a supermajority is the uptime of enough representatives that can form the supermajority quickly enough.
 
-----------------------------------------
+--
 
 Q: How should the option of choosing a supermajority confirmation quorum (> 65%) be presented to users?
 
@@ -316,9 +315,9 @@ Users can then decide when the transaction is final for them, although they shou
 
 For developers, this is in the form of the "FulfillsConfirmationWeight" API method.
 
-========================================
 
-HISTORY DESTROYED
+
+## HISTORY DESTROYED
 
 Q: What happens if all the audit nodes are destroyed and only pruned nodes remain?
 
@@ -326,9 +325,9 @@ A: If the history of blocks vanishes overnight, the network would continue to wo
 
 However, a node which is out of sync would hang indefinitely because it would be unable to get the blocks in between the newest block it has and the newest block received from an account. This happens because all blocks are chained and must be processed in the order in which they were chained. Such nodes have to bootstrap again.
 
-========================================
 
-RECEIVE BLOCKS
+
+## RECEIVE BLOCKS
 
 Q: Why are receive blocks necessary? If all the other nodes in the network have the signed send (which can only increase the balance of the receiver), why do they need a confirmation from the receiver?
 
@@ -346,9 +345,9 @@ A receive block contains the account balance signed by the account owner, so the
 
 The processing of receives is commutative, that is, if there are several pending sends that have to be processed as receives, they may be processed in any order.
 
-========================================
 
-BLOCK GAPS
+
+## BLOCK GAPS
 
 Q: What would happen if an attacker were to generate a block with a "Previous" field which is random. What would other nodes do when receiving such a block? Since they can never receive a block with that hash, would they wait forever for it?
 
@@ -356,9 +355,9 @@ A: There is a timeout for waiting for the blocks in between.
 
 See "Block gap synchronization" from https://github.com/nanocurrency/raiblocks/wiki/Attacks
 
-========================================
 
-BLOCK CHAINING
+
+## BLOCK CHAINING
 
 Q: Why does a block contain the hash of the previous block, rather than a pair of account ID - unique integer counter?
 
@@ -372,9 +371,9 @@ Hash performance should be in the millions per second, so performance by using a
 
 Block chaining and traversal are also simpler because a hash doesn't require a separate saving, like a counter needs, saving which has its own risks.
 
-========================================
 
-STAKING
+
+## STAKING
 
 Q: Wouldn't it be better if the voting weight was calculated based on the amount of coins staked by wallets?
 
@@ -386,20 +385,19 @@ Also, there is the matter of node security. Voting nodes must be online, so the 
 
 Currently, the top 8 representatives by voting weight have very few nano in them, so they don't risk much.
 
-========================================
+
 
 Q: Can Nano be a game changer?
 
 A: Nano can become one of the most widely used cryptocurrencies. Like all the other cryptocurrencies, it's a work in progress and may change as the game changes.
 
-========================================
-========================================
+***
 
-POTENTIALLY INTERESTING FEATURES FOR THE FUTURE
+# POTENTIALLY INTERESTING FEATURES FOR THE FUTURE
 
-========================================
 
-SEPARATE KEYS FOR SEND AND RECEIVE (FOR OFFLINE SENDS)
+
+## SEPARATE KEYS FOR SEND AND RECEIVE (FOR OFFLINE SENDS)
 
 PURPOSE: This would make possible maximum security through partially offline accounts, offline sends, and help with pruning of (what are now) permanently pending blocks.
 
@@ -411,17 +409,17 @@ This allows a representative to be online in order to vote, but not risk its bal
 
 This allows accounts to process pending blocks without risking their balance, which means that ledger pruning would not be affected by (what are now) permanently pending blocks. A limit for the number of pending blocks should still exist.
 
-----------------------------------------
+--
 
-FLOW FOR OFFLINE SENDS
+### FLOW FOR OFFLINE SENDS
 
 To generate an offline send, a user which has a lot of receives (like an exchange) must: suspend the processing of receives, get the required information to sign, move this information to an offline computer, sign the information, move the signed information back to the online computer, process the send, resume the processing of receives.
 
 Receives must be suspended for offline sends to work. This is because a send requires a reference to the previous block which is processed by the sender, which can be a send or a receive. If the exchange were to keep processing receives, its last processed block would change between the moment when the offline send is initiated and the moment when the signed send would be back online for processing.
 
-========================================
 
-CUSTOM DATA FOR BLOCKS
+
+## CUSTOM DATA FOR BLOCKS
 
 PURPOSE: This would allow users to include their own data in blocks, and also allow off-chain smart contracts.
 
@@ -433,33 +431,45 @@ If the custom data field is present, the proof of work could be required to be l
 
 A 2 bits field containing the size of the custom data could be added to allow for optimizations: 0 = no extra data, 1 = 16 bytes extra data, 2 = 32 bytes extra data, 3 = 64 bytes extra data.
 
-========================================
 
-SECURELY ACQUIRING THE VOTING WEIGHTS
+
+## SECURELY ACQUIRING THE VOTING WEIGHTS
+
+SUMMARY: Each audit node should serialize its entire ledger to a stream, and periodically hash it.
 
 Currently, audit nodes keep the entire transaction history, from the genesis block.
 
-Audit nodes should stream the blocks.
+All the audit node's committed frontier blocks have to be appended to a file. This is done in order to ensure that there are no block gaps, gaps which would make it impossible to verify all the blocks up to the genesis block.
 
-All the node's committed frontier blocks (that is, without block gaps) have to be appended to a file. Each file should contain a fixed number of blocks, and should be hashed when full.
+Each file should contain a fixed number of blocks, in order to manage its size, and should be hashed when full.
 
 The hash of each file starts with the hash of the previous file, so as to chain the files and hashes. This way, no proof of work is required.
 
-When a file is hashed, a snapshot of the voting weights should be created, signed and broadcast. The creation time should be included in the snapshot.
+When a file is hashed, a snapshot of the voting weights should be created, signed and broadcast. A snapshot should include the creation time.
 
-The streaming should be done on a separate SSD in order to preserve the node's performance.
+Broadcasting is done in order to reduce the bandwidth requirements on the audit nodes, later, when other nodes ask for the snapshots.
 
-Anyone can download the files and their hashes, starting from the last known point / hash. This way, anyone can verify the integrity of the ledger by downloading only the difference from the last known point.
+A snapshot is very small, especially if it contains only the information about the top 100 representatives (by voting weight), so they can be easily broadcast even several times a day.
 
-Light nodes can ask the network to receive a snapshot of the voting weights, from a specific audit node. They can repeat this for several random audit nodes and compare the voting weights. A snapshot should be yonger than 1 day.
+All nodes cache the received snapshots, after validating the signatures.
+
+The streaming should be done on a separate SSD in order to preserve the audit node's performance.
+
+Anyone can download the stream files and their hashes, starting from the last known point. This way, anyone can verify the integrity of the ledger by downloading only the difference from the last known point.
+
+Light nodes can ask the network to get a snapshot created by a specific audit node. The audit nodes are not asked directly for snapshots, in order to save their bandwidth. The light nodes can repeat this for several random audit nodes and compare the voting weights, which should be close enough (it very unlikely that they are identical). A snapshot should be younger than 1 day.
+
+It should be fine for a light node to ask the snapshots even several times a day, because the snapshots are retrieved from the network, not directly from the audit nodes, so the consumed bandwidth would be small compared to the total.
+
+This process is secure because each snapshot is signed by the audit node which created it.
 
 People who want to help maintain the integrity of the network can run audit nodes.
 
 The wallets must contain the public keys of the audit nodes. Users should be able to add to their wallets the public keys of the audit nodes that they want to use.
 
-========================================
 
-SHARDING
+
+## SHARDING
 
 PURPOSE: This would increase the network performance linearly with the number of shards.
 
@@ -491,28 +501,27 @@ Sharding has the beneficial side effect of increasing the fault tolerance of the
 
 Sharding can, on average, improve performance [number of shards] / 2 times.
 
-========================================
-========================================
+***
 
-REMAINING QUESTIONS FOR DEVS
+# REMAINING QUESTIONS FOR DEVS
 
-========================================
 
-ADDRESS CHECKSUM
+
+## ADDRESS CHECKSUM
 
 Q: How many bits does the address checksum contain?
 
 A: 40 bits.
 
-========================================
 
-BOUNTIES
+
+## BOUNTIES
 
 Q: Can you publish a report on what's happening with the bounties, like a total sum awarded and the number of bugs in the each category?
 
-========================================
 
-PENDING BLOCKS AND PRUNING
+
+## PENDING BLOCKS AND PRUNING
 
 In order to be able to use offline accounts, for maximum security, an account has to be created on an offline computer and then nano has to be sent to that account.
 
@@ -526,32 +535,32 @@ If pending blocks can't be removed during pruning, pruning would be limited by a
 
 The section "SEPARATE KEYS FOR SEND AND RECEIVE (FOR OFFLINE SENDS)" offers a solution by making it safe for all accounts to be online to receive.
 
-========================================
 
-FULL NETWORK PROPAGATION
+
+## FULL NETWORK PROPAGATION
 
 Q: What does a "full network propagation" mean?
 
 Q: How can a user know when a full network propagation has completed?
 
-========================================
 
-VOTING
 
-???Q: Does every node ask for a vote separately when they see a fork and wait for 1 minute?
+## VOTING
+
+Q: Does every node ask for a vote separately when they see a fork and wait for 1 minute?
 
 Q: When is the vote of a node reverted?
 
-========================================
 
-DOUBLE SPEND RESOLUTION QUORUM
+
+## DOUBLE SPEND RESOLUTION QUORUM
 
 Q: If a fork is resolved when a forked block has over 50% of votes, what happens if there are at least forked 3 blocks and the votes are split among them? In this case, it's possible that no block achieves a majority of votes. Are then all blocks discarded and the transaction completely reversed?
 
-========================================
 
-ISOLATED NETWORK FRAGMENTS
+
+## ISOLATED NETWORK FRAGMENTS
 
 Q: Can nodes transact in a local network, and later come online to publish the blocks?
 
-========================================
+***
