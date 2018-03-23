@@ -36,15 +36,27 @@ This small required confirmation quorum is what gives Nano its reputation of con
 
 When a transaction is confirmed, it's saved in the local ledger and the user sees it in the wallet, therefore thinking that it's "confirmed". A confirmed transaction is not necessarily final / irreversible, and can still be reverted by a double spend resolution. If a transaction is reverted, the user would see the transaction disappearing from the wallet.
 
+
+
+### DOUBLE SPENDS
+
 Because the required confirmation quorum is small (1 / 16), below the majority, something is needed to compensate the risk of double spends: double spend detection and resolution. Even if the required quorum were to be over 50%, double spends would still be possible; see the "TWO QUORUMS ATTACK".
 
-When a double spend is detected, nodes add up the votes from the representatives who have signed the detected double spend. The nodes keep the block (from the double spend) which has at least 50% votes from the maximum voting weight, or has the majority of the received votes after 1 minute (but only if it has at least 1 / 16 votes from the maximum voting weight). If neither block has at least 1 / 16 votes from the maximum voting weight, neither block is kept and the node tries to synchronize from the network.
+A double spend is detected when a node receives at least 2 different (signed) blocks which contain the same value in the "Previous" field (which represents the hash of the previous block processed by the sender).
 
-To summarize, to confirm a transaction, a confirmation quorum of 1 / 16 (from the maximum voting weight) is required. A double spend resolution can revert a confirmed transaction. Double spend detection doesn't require votes. A double spend resolution requires a majority of votes. Double spend detection and resolution may happen regardless of how much the confirmation weight of the transaction is, so they may happen even if the transaction was confirmed with a quorum.
+When a double spend is detected by a node, the node adds up the votes from the representatives who have signed the blocks involved in the detected double spend, waiting for the votes for maximum 1 minute. A double spend resolution means that the node keeps the block (involved in the double spend) which has at least 50% votes from the maximum voting weight, or has the majority of the received votes after 1 minute (but only if it has at least 1 / 16 votes from the maximum voting weight). If neither block has at least 1 / 16 votes from the maximum voting weight, neither block is kept and the node tries to synchronize from the network.
 
-Because the confirmation quorum is relative to the maximum voting weight (133 millions), not to the voting weight of the representatives which are online, knocking representatives offline can't affect the security of the confirmation process.
 
-Double spend detection is susceptible to some attacks because the nodes rely on notifications from other nodes. To mitigate these attacks, in the future it will be possible for nodes to wait for a majority confirmation quorum.
+
+### CONFIRMATION SUMMARY
+
+To summarize, to confirm a transaction, a confirmation quorum of 1 / 16 (from the maximum voting weight) is required. A double spend resolution can revert a confirmed transaction. Double spend detection doesn't require votes. A double spend resolution requires a majority of votes received. Double spend detection and resolution may happen regardless of how much the confirmation weight of the transaction is, so they may happen even if the transaction was confirmed with a quorum.
+
+
+
+### CUSTOM CONFIRMATIONS
+
+Double spend detection is susceptible to some attacks because a node relies on other nodes to forward all blocks. To mitigate these attacks, in the future it will be possible for nodes to wait for a majority confirmation quorum.
 
 For this, there will be an API method which can check for a custom confirmation quorum, including: minimum (like it is now), majority (> 50%), supermajority (> 65%). This method will allow users to adjust their confirmation expectations based on the risks they face.
 
@@ -55,6 +67,12 @@ The API method to check for a custom confirmation quorum is:
 "requiredNumberOfSigningRepresentatives" behaves like a requirement to have M out of N signatures. A larger number ensures that the confirmation weight is distributed throughout the network (as opposed to a single representative with a very large voting weight), and it also mitigates the effect of representatives being hacked.
 
 The achieved confirmation quorum will be displayed by the wallet and block explorer.
+
+
+
+### VARIOUS
+
+Because the confirmation quorum is relative to the maximum voting weight (133 millions), not to the voting weight of the representatives which are online, knocking representatives offline can't affect the security of the confirmation process.
 
 Account balances are included in the signed blocks so that a node can store only the last block of each account, with no block history. The block history is eliminated during pruning.
 
@@ -93,13 +111,13 @@ See "SECURELY ACQUIRING THE VOTING WEIGHTS" for a way to make bootstrapping even
 
 ## DOUBLE SPEND DETECTION WEAKNESS
 
-Double spend detection allows transactions to be confirmed with only a small confirmation quorum, that is, a majority confirmation quorum is not required. Since the confirmation quorum is small, ledger integrity relies on double spend detection. This way, transactions can have a low confirmation time and can be secure (so long as the amount involved is small).
+Double spend detection allows transactions to be confirmed with only a small confirmation quorum, that is, a majority confirmation quorum is not required. Since the confirmation quorum is small, ledger integrity relies on double spend detection and resolution. This way, transactions can have a low confirmation time and can be secure (so long as the amount involved is small).
 
 If the transacted amount is large, it may be worthwhile for an attacker to specifically target a receiver with the "NETWORK TRAFFIC FILTER ATTACK" and "TIMING ATTACK".
 
-The ledger is protected because the node software is prepared to deal with double spend detections over some time (which users don't notice). However, the receivers who are unprepared to deal with double spend notifications are not protected.
+The ledger is protected because the node software is prepared to deal with double spend detections over some time (which users don't notice). However, the receiving entities who are unprepared to deal with double spend detections are not protected.
 
-Even receivers who wait a "full network propagation" time to see if they receive a double spend notification, are still exposed to the "NETWORK TRAFFIC FILTER ATTACK". Also, performance wise, they are no better than waiting for a majority confirmation quorum.
+Even the receivers who wait a "full network propagation" time to see if they detect a double spend, are still exposed to the "NETWORK TRAFFIC FILTER ATTACK". Also, performance wise, they are no better than waiting for a majority confirmation quorum.
 
 (From the Wiki: "Recipients can avoid issues by having a client designed to wait at least a full network propagation period before receiving a send in to its block chain. If a recipient sees a majority of the votes counted and there are no forks, it's statistically impossible that if a new fork was introduced it would succeed in gaining a majority vote.")
 
@@ -107,15 +125,15 @@ Even receivers who wait a "full network propagation" time to see if they receive
 
 ## NETWORK TRAFFIC FILTER ATTACK
 
-A double spend detection depends on the good will of the nodes which detect double spends, and on the good will of the representatives who form a majority of votes which is required for a double spend resolution.
+A double spend detection depends on the good will of the nodes which forward all blocks, and on the good will of the representatives who form a majority of votes which is required for a double spend resolution.
 
-Double spend detection can be made useless by performing a targeted attack, regardless of the waiting time involved. The attacker can highjack the network traffic of the victim, since it's not encrypted, and can remove from it the double spends and double spend notifications, so the victim has no idea of the double spends.
+Double spend detection can be made useless by performing a targeted attack, regardless of the waiting time involved. The attacker can highjack the network traffic of the victim, since it's not encrypted, and can remove from it all the blocks which can allow the victim to detect a double spend (meaning all the blocks involved in the double spend, except for one), so the victim has no idea of the double spend (and of the fact that other nodes detect the double spend).
 
-If such blocks are chained in the account of the voter, they can't be selectively removed from its network traffic because that would result in a gap, so the victim would wait for whatever should fill the gap. However, a node's network traffic can be fully suspended. In fact, an attacker may be able to completely replace the (digital) reality of a victim node, that is, remove all the honest peers that are directly connected to the victim. This means that a victim has no idea much it should wait for the detection of a double spend.
+An attacker may be able to completely replace the (digital) reality of a victim node, that is, replace all the honest peers that are directly connected to the victim.
 
-To know that a double spend notification was removed from the network traffic, the victim would have to actively check for a while if there was a double spend notification. Performance wise, this would be no better than waiting for a majority confirmation quorum.
+To know that a block involved in a double spend was removed from the network traffic, the victim would have to actively check for a while if a double spend was detected by another trusted node. Performance wise, this would be no better than waiting for a majority confirmation quorum.
 
-This type of attack can be eliminated by encrypting the blocks, to the same size (to be indistinguishable), but because each double spend detecting node would have to encrypt each block separately for each node from the network (otherwise they can be decrypted by the attacker), the performance penalty would be huge.
+This type of attack can be eliminated by encrypting the blocks, to the same size (to be indistinguishable), but because each node would have to encrypt each block separately for each node from the network (otherwise they can be decrypted by the attacker), the performance penalty would be huge.
 
 A supermajority (> 65%) confirmation quorum would make this attack absurdly expensive since the attacker would need over 30% of all Nano to mount the "TWO QUORUMS ATTACK".
 
@@ -135,21 +153,23 @@ The attacker then creates a number of votes A for each of the blocks of his doub
 
 Once the attacker stops filtering the network traffic, long after the maximum double spend detection period, the ledger will be split. Before this split is detected and somehow fixed, the attacker can move the money out of the system.
 
-This attack is far more complex and expensive than a network filter attack where the expected quorum is low and where only the double spend detections and resolutions have to be filtered out from the network traffic of the victim (while the rest of the network works normally).
+This attack is far more complex and expensive than a network filter attack where the expected quorum is low and where only the blocks which allow the victim to detect a double spend have to be filtered out from the network traffic of the victim.
 
-The higher the victim's expected quorum is, the more expensive it is to perform this attack. For example, if the quorum were 65% (supermajority), the attacker would have to control 30% from the maximum votes (133 millions).
+The higher the victim's expected confirmation quorum is, the more expensive it is to perform this attack. For example, if the quorum were 65% (supermajority), the attacker would have to control 30% from the maximum votes (133 millions).
 
 Would this attack be lucrative? Due to its complexity, probably not because it would be too high profile due to the resources involved, but it can be done as a proof of power. Still, there are much simpler and cheaper attacks, like a DDOS.
 
 A supermajority (> 65%) confirmation quorum would make this attack absurdly expensive since the attacker would need over 30% of all Nano.
 
+Even if the attacker were to have a supermajority confirmation quorum by himself, he would still have to combine this attack with a "NETWORK TRAFFIC FILTER ATTACK" because the victim could otherwise detect a double spend.
+
 
 
 ## TIMING ATTACKS
 
-In a timing attack, a victim (exchange or shop) sees a send which has the required low confirmation quorum (below the majority), says that it's confirmed, and immediately starts providing the service. A double spend is detected immediately afterwards, in the network, but it has no effect if the victim's software isn't listening for double spend notifications.
+In a timing attack, a victim (exchange or shop) sees a send which has the required low confirmation quorum (below the majority), says that it's confirmed, and immediately starts providing the service. The victim's node detects a double spend immediately afterwards, but this has no effect if the victim's management software isn't listening for double spend detections.
 
-Even if the victim would listen for such notifications, the service may have already been provided.
+Even if the victim would listen for double spend detections, the service may have already been provided.
 
 See "DOUBLE SPEND DETECTION WEAKNESS", for how double spend detection can be made useless.
 
@@ -163,7 +183,7 @@ The attacker sends some nano to an account he controls, and then double spends t
 
 The shop's accounting system sees the send which has the required low confirmation quorum (below the majority), says "okay, this payment is confirmed" and ships the products to the attacker.
 
-A double spend may be detected in the network, maybe just a few seconds later, but it could be a nanosecond too late if the shop doesn't check again to see whether there was a double spend, before shipping.
+The shop's node may detect a double spend immediately afterwards, but it could be a nanosecond too late if the shop's management software doesn't check again to see whether there was a double spend, before shipping.
 
 This means that the shop must be prepared for this scenario. The shop can do two confirmation verifications, one at the start of an order, then another one before the products are shipped. During the time required to prepare the package, more confirmations have arrived and the desired confirmation quorum was likely achieved.
 
@@ -181,7 +201,7 @@ The attacker deposits nano in the account from exchange X. The attacker double s
 
 The attacker exchanges the nano for another currency and withdraws everything. The attacker has now doubled his money. The double spend detection is useless at this point since the withdrawn currency is not Nano, so the blocks can't be rolled back.
 
-This attack may be possible because the large exchanges allow now (or maybe in the future) very fast deposits and withdrawals, and the time until a double spend detection may be longer than the attack time.
+This attack may be possible because the large exchanges allow now (or maybe in the future) very fast deposits and withdrawals, and the time required to detect a double spend may be longer than the attack time.
 
 When distributed exchanges will be a thing, such an attack will be amplified because the trade from a currency to another will happen much faster, and there will be no "verified" exchange accounts to slow the attacker down.
 
@@ -217,7 +237,7 @@ A: No.
 
 Transactions are confirmed when the required confirmation quorum is formed by any representatives that are able to handle all the necessary network load. The worst-equipped and worst-located node is irrelevant.
 
-Double spends can be detected by any nodes. So, again, the worst-equipped and worst-located node is irrelevant.
+Double spends can be detected by any node. So, again, the worst-equipped and worst-located node is irrelevant.
 
 
 
@@ -245,7 +265,7 @@ Q: Is a transaction confirmed with over 50% of the online voting weight?
 
 A: No. The current transaction confirmation quorum is 1 / 16 from the maximum voting weight (133 millions), not just from the voting weight of the representatives which are online, but there are plans to expand this in the future to allow users to choose at least a majority quorum.
 
-Because the quorum is small, below the majority, something is needed to compensate: double spend detection.
+Because the quorum is small, below the majority, something is needed to compensate: double spend detection and resolution.
 
 Even if the required quorum were over 50%, an attacker could still execute the "TWO QUORUMS ATTACK".
 
@@ -263,27 +283,19 @@ Currently, the official wallet automatically sets the representative of every cr
 
 Q: What do nodes vote on?
 
-A: Non-representative nodes don't vote, but do detect double spends.
+A: Non-representative nodes don't vote, they just balance the network traffic and forward all blocks.
 
-Representative nodes whose voting weight is at least 0.1% do vote on any detected double spend, and on any received block (TODO: the whitepaper doesn't call this voting). Voting on a block is done by validating, signing and broadcasting the block.
+Representative nodes whose voting weight is at least 0.1% do vote on any block they receive and on any double spend they detect. Voting on a block is done by validating, signing and broadcasting the block.
 
 
 
-## DOUBLE SPENDS
-
-Q: How is a double spend detected?
-
-A: Double spends are detected when a node (including a non-representative node) receives two (signed) blocks which contain the same value in the "Previous" field (which represents the hash of the previous block processed by the sender).
-
-When a double spend is detected, nodes add up the votes from the representatives who have signed the detected double spend. The nodes keep the block which has at least 50% votes from the maximum voting weight, or has the majority of the received votes after 1 minute (but only if it has at least 1 / 16 votes from the maximum voting weight). If neither block has at least 1 / 16 votes from the maximum voting weight, neither block is kept and the node tries to synchronize from the network.
-
---
+## USE OF NON-REPRESENTATIVE NODES
 
 Q: Is there a reason to run a node which is not a representative?
 
-A: All nodes participate in double spend detection, but not in resolution, and also don't add transaction confirmation votes.
+A: Non-representative nodes don't vote, they just balance the network traffic and forward all blocks.
 
-Running a node improves the performance and reliability of double spend detection.
+Running a node improves the performance and reliability of the network, so of double spend detections, so it helps maintain the ledger integrity.
 
 
 
@@ -529,7 +541,7 @@ The network traffic of a block is limited to the shards of the sender and of the
 
 The consensus in a shard doesn't depend on the consensus in other shards. The voting weight isn't split. The voting weight is duplicated and is separate for each shard, that is, the same representatives operate in every shard, so their signatures can be trusted to the same extent in all shards. Each shard gets its own consensus based on all the representatives who choose to vote in that shard (, having the same voting weight in each shard).
 
-When a send is made, the send block is broadcasted to the shards of the sender and of the receiver. If the sender double spends in another shard, the double spend would be detected in the sender's shard, which would then broadcast the double spend notification to the receiver's shard.
+When a send is made, the send block is broadcasted to the shards of the sender and of the receiver. If the sender double spends in another shard, the double spend would be detected in the sender's shard by various nodes, nodes which would then broadcast a double spend notification to the shard of the receiver of each block involved in the double spend.
 
 The maximum voting weight in each shard, relative to which the confirmation quorum percentage is determined, should be the maximum voting weight that was ever online in that shard. If the maximum voting weight were the maximum possible (133 millions) for every shard then transactions could end up stalling in the shards with not enough representatives to cover the desired number votes (like 51%).
 
