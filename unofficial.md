@@ -121,7 +121,7 @@ Even the receivers who wait a "full network propagation" time to see if they det
 
 (From the Wiki: "Recipients can avoid issues by having a client designed to wait at least a full network propagation period before receiving a send in to its block chain. If a recipient sees a majority of the votes counted and there are no forks, it's statistically impossible that if a new fork was introduced it would succeed in gaining a majority vote.")
 
---
+
 
 ## NETWORK TRAFFIC FILTER ATTACK
 
@@ -173,7 +173,7 @@ Even if the victim would listen for double spend detections, the service may hav
 
 See "DOUBLE SPEND DETECTION WEAKNESS", for how double spend detection can be made useless.
 
---
+
 
 ### DOUBLE SPENDS AT A SHOP
 
@@ -187,7 +187,7 @@ The shop's node may detect a double spend immediately afterwards, but it could b
 
 This means that the shop must be prepared for this scenario. The shop can do two confirmation verifications, one at the start of an order, then another one before the products are shipped. During the time required to prepare the package, more confirmations have arrived and the desired confirmation quorum was likely achieved.
 
---
+
 
 ### DOUBLE SPENDS AT EXCHANGES
 
@@ -425,7 +425,7 @@ This allows a representative to be online in order to vote, but not risk its bal
 
 This allows accounts to process pending blocks without risking their balance, which means that ledger pruning would not be affected by (what are now) permanently pending blocks. A limit for the number of pending blocks should still exist.
 
---
+
 
 ### FLOW FOR OFFLINE SENDS
 
