@@ -175,7 +175,7 @@ The attacker must be able to send each of the blocks of his double spend to some
 
 The attacker then creates a number of votes A for each of the blocks of his double spend. The victim and the representatives which voted for the block seen by the victim can see the attacker's votes for the same block, while the attacker's votes for the other block can be seen only by the other representatives (and the rest of the network). This way, the attacker has formed two separate quorums and has successfully double spent, tricking the victim into thinking that it has received a valid payment.
 
-To clarify with an example: The quorum is 65% of the voting weight. The attacker controls 30%. The rest of the representatives control 100% - 30% = 70%. The attacker splits the representatives in two groups, each with 70% / 2 = 35%. The attacker votes together with each group, reaching a total of 35% + 30% = 65% (the quorum).
+To clarify with an example: The quorum is 65% from the voting weight. The attacker controls 30%. The rest of the representatives control 100% - 30% = 70%. The attacker splits the representatives in two groups, each with 70% / 2 = 35%. The attacker votes together with each group, reaching a total of 35% + 30% = 65% (the quorum).
 
 Once the attacker stops filtering the network traffic, long after the maximum double spend detection period, the ledger will be split. Before this split is detected and somehow fixed, the attacker can move the money out of the system.
 
