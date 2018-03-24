@@ -70,7 +70,7 @@ The achieved confirmation quorum will be displayed by the wallet and block explo
 
 Should people use a majority or a supermajority? Ideally, they should use a 100% confirmation quorum. The problem is that some representatives may be offline and unable to vote, so a quorum would not be reached. Some representatives may be offline on purpose, in order to make it impossible for transactions to achieve a quorum. So, the lower the quorum is, the more fault tolerant it is, but at the same time the more likely it is for a "TWO QUORUMS ATTACK" to succeed.
 
-The decision depends on the risks faced by the receiver. A supermajority is a good balance for large transacted amounts since an attack would be absurdly expensive.
+The decision depends on the risks faced by the receiver. A supermajority is a good balance for large transacted amounts, since an attack would be absurdly expensive.
 
 
 
@@ -111,6 +111,26 @@ Bootstrap: It's safe to update the voting weight of the representatives only rar
 
 See "SECURELY ACQUIRING THE VOTING WEIGHTS" for a way to make bootstrapping even more secure.
 
+***
+
+# ATTACKS
+
+
+
+## SUMMARY
+
+The attacks described below are of man-in-the-middle type, and try to exploit a low confirmation quorum.
+
+They are by no means easy to execute, but, still, are possible.
+
+Once a majority confirmation quorum is implemented, the only potential attack that remains is the "TWO QUORUMS ATTACK" because it doesn't depend on a low confirmation quorum.
+
+The "TWO QUORUMS ATTACK" would be very difficult to execute because the attacker would have to isolate the representatives in two groups, so that each group would receive and sign only one block from a double spend of the attacker.
+
+If the attacker would not isolate the representatives, the representatives would detect the double spend and ignore the second block of the double spend, making the attacker's attempt useless. In the meantime, the first block, the one with the quorum reached, remains valid and is in the ledger of the recipient.
+
+However, for a 50% quorum, that's all the attacker needs. The higher the quorum is above 50%, the more voting weight the attacker would have to control. The attacker's required voting weight is A >= 2 * Q - 100, since he can vote with "A" votes for both blocks of the double spend. So, at 50%, the attacker needs to control 0 voting weight. At 65%, the attacker needs to control 30% of the voting weight (on top of being able to isolate the representatives).
+
 
 
 ## DOUBLE SPEND DETECTION WEAKNESS
@@ -139,7 +159,7 @@ To know that a block involved in a double spend was removed from the network tra
 
 This type of attack can be eliminated by encrypting the blocks, to the same size (to be indistinguishable), but because each node would have to encrypt each block separately for each node from the network (otherwise they can be decrypted by the attacker), the performance penalty would be huge.
 
-A supermajority (> 65%) confirmation quorum would make this attack absurdly expensive since the attacker would have to control over 30% from the maximum votes (133 millions) in order to mount the "TWO QUORUMS ATTACK".
+A supermajority (> 65%) confirmation quorum would make this attack absurdly expensive since the attacker would have to control over 30% from the maximum votes (133 millions) in order to execute the "TWO QUORUMS ATTACK".
 
 
 
@@ -149,9 +169,11 @@ This attack involves an attacker who double spends to an account he controls and
 
 This attack can work only in combination with a "NETWORK TRAFFIC FILTER ATTACK", where the attacker highjacks the network traffic of the victim, since it's not encrypted, and removes from it whatever blocks he needs to hide from both the in and out traffic. The attacker would also have to highjack the network traffic of all the representatives, effectively splitting the representative votes in two isolated networks.
 
-In order for this attack to succeed, it's necessary to have A >= 2 * Q - 100, where A is the attacker's voting weight (as percentage from the maximum voting weight), and Q is the transaction confirmation quorum (= the confirmation weight percentage from the maximum voting weight, which the victim requires in order to consider a transaction as confirmed). If this condition is not fulfilled, the attacker can't create two quorums, one for each of the blocks of his double spend.
+In order for this attack to succeed, it's necessary to have A >= 2 * Q - 100, since he can vote with A votes for both blocks of the double spend. "A" is the attacker's voting weight (as percentage from the maximum voting weight), and "Q" is the transaction confirmation quorum (= the confirmation weight percentage from the maximum voting weight, which the victim requires in order to consider a transaction as confirmed). This equation is for an ideal case since in reality the voting weight of the repsentatives isn't perfectly splitable in two.
 
-The attacker must be able to send each of the blocks of his double spend to some representatives which will create a number of votes Q - A, but not to the other representatives (who have to vote for the other block of his double spend). If the representatives see both blocks of his double spend, they would detect the double spend and start a double spend resolution.
+If this condition is not fulfilled, the attacker can't create two quorums, one for each of the blocks of his double spend.
+
+The attacker must be able to send each of the blocks of his double spend to some representatives which will create a number of votes Q - A, but not to the other representatives (who have to vote for the other block of his double spend). If the representatives see both blocks of the double spend, they would detect the double spend and keep only the block which already has over 50% of the voting weight, block which can reach the victim with its quorum reached (the other block will not reach the quorum).
 
 The attacker then creates a number of votes A for each of the blocks of his double spend. The victim and the representatives which voted for the block seen by the victim can see the attacker's votes for the same block, while the attacker's votes for the other block can be seen only by the other representatives (and the rest of the network). This way, the attacker has formed two separate quorums and has successfully double spent, tricking the victim into thinking that it has received a valid payment.
 
@@ -525,7 +547,7 @@ Creating a fake ledger by reverting a copy of the real ledger to a past state do
 
 However, the attacker would be able to control enough voting weight to cover the confirmation quorum only if he had already controlled it at the moment from the past where the ledger was reverted. If the confirmation quorum were a supermajority (> 65%), then the attacker must have controlled in the past the supermajority of the voting weight.
 
-This means that this attack would be even more expensive than acquiring a voting weight over 30% from the maximum voting weight (133 millions) and trying to mount a "TWO QUORUMS ATTACK" in the real ledger.
+This means that this attack would be even more expensive than acquiring a voting weight over 30% from the maximum voting weight (133 millions) while trying to execute a "TWO QUORUMS ATTACK" in the real ledger.
 
 
 
