@@ -48,13 +48,13 @@ When a double spend is detected by a node, the node adds up the votes from the r
 
 
 
-### CONFIRMATION SUMMARY
+### SUMMARY
 
 To summarize, to confirm a transaction, a confirmation quorum of 1 / 16 (from the maximum voting weight) is required. A double spend resolution can revert a confirmed transaction. Double spend detection doesn't require votes. A double spend resolution requires a majority of votes received. Double spend detection and resolution may happen regardless of how much the confirmation weight of the transaction is, so they may happen even if the transaction was confirmed with a quorum.
 
 
 
-### CUSTOM CONFIRMATIONS
+### CUSTOM QUORUM
 
 Double spend detection is susceptible to some attacks because a node relies on other nodes to forward all blocks. To mitigate these attacks, in the future it will be possible for nodes to wait for a majority confirmation quorum.
 
@@ -67,6 +67,8 @@ The API method to check for a custom confirmation quorum is:
 "requiredNumberOfSigningRepresentatives" behaves like a requirement to have M out of N signatures. A larger number ensures that the confirmation weight is distributed throughout the network (as opposed to a single representative with a very large voting weight), and it also mitigates the effect of representatives being hacked.
 
 The achieved confirmation quorum will be displayed by the wallet and block explorer.
+
+Should people use a majority or a supermajority? Ideally, they should use a 100% confirmation quorum. The problem is that some representatives may be offline and unable to vote, so a quorum would not be reached. Some representatives may be offline on purpose, in order to make it impossible for transactions to achieve a quorum. So, the lower the quorum is, the more fault tolerant it is, but at the same time the more likely it is for a "TWO QUORUMS ATTACK" to succeed.
 
 
 
@@ -135,7 +137,7 @@ To know that a block involved in a double spend was removed from the network tra
 
 This type of attack can be eliminated by encrypting the blocks, to the same size (to be indistinguishable), but because each node would have to encrypt each block separately for each node from the network (otherwise they can be decrypted by the attacker), the performance penalty would be huge.
 
-A supermajority (> 65%) confirmation quorum would make this attack absurdly expensive since the attacker would need over 30% of all Nano to mount the "TWO QUORUMS ATTACK".
+A supermajority (> 65%) confirmation quorum would make this attack absurdly expensive since the attacker would have to  control over 30% from the maximum votes (133 millions) in order to mount the "TWO QUORUMS ATTACK".
 
 
 
@@ -155,13 +157,13 @@ Once the attacker stops filtering the network traffic, long after the maximum do
 
 This attack is far more complex and expensive than a network filter attack where the expected quorum is low and where only the blocks which allow the victim to detect a double spend have to be filtered out from the network traffic of the victim.
 
-The higher the victim's expected confirmation quorum is, the more expensive it is to perform this attack. For example, if the quorum were 65% (supermajority), the attacker would have to control 30% from the maximum votes (133 millions).
+The higher the victim's expected confirmation quorum is, the more expensive it is to perform this attack. For example, if the quorum were a supermajority (> 65%), the attacker would have to control over 30% from the maximum votes (133 millions).
 
 Would this attack be lucrative? Due to its complexity, probably not because it would be too high profile due to the resources involved, but it can be done as a proof of power. Still, there are much simpler and cheaper attacks, like a DDOS.
 
-A supermajority (> 65%) confirmation quorum would make this attack absurdly expensive since the attacker would need over 30% of all Nano.
+A supermajority (> 65%) confirmation quorum would make this attack absurdly expensive since the attacker would have to control over 30% from the maximum votes (133 millions).
 
-Even if the attacker were to have a supermajority confirmation quorum by himself, he would still have to combine this attack with a "NETWORK TRAFFIC FILTER ATTACK" because the victim could otherwise detect a double spend.
+Even if the attacker were to have a supermajority confirmation quorum by himself, he would still have to combine this attack with a "NETWORK TRAFFIC FILTER ATTACK" because otherwise the victim could detect a double spend.
 
 
 
@@ -307,7 +309,7 @@ A: Concerning the possibility to trick people and systems into providing service
 
 Highjacking a node's network traffic isn't easy, but it's far more plausible than highjacking it for the intended victim and for all the representatives (that's needed for the "TWO QUORUMS ATTACK").
 
-If and when people will be able to choose a supermajority (> 65%) as the confirmation quorum, this type of attack will be absurdly expensive both in the necessary share from Nano (> 30%) and in the necessary resources to highjacking and filter the network traffic of many geographically-distributed nodes.
+If and when people will be able to choose a supermajority (> 65%) as the confirmation quorum, this type of attack will be absurdly expensive both in the necessary voting weight (> 30%) and in the necessary resources required to highjacking and filter the network traffic of many geographically-distributed nodes.
 
 --
 
@@ -425,6 +427,8 @@ This allows a representative to be online in order to vote, but not risk its bal
 
 This allows accounts to process pending blocks without risking their balance, which means that ledger pruning would not be affected by (what are now) permanently pending blocks. A limit for the number of pending blocks should still exist.
 
+See watch-only accounts: https://github.com/nanocurrency/raiblocks/pull/581
+
 
 
 ### FLOW FOR OFFLINE SENDS
@@ -507,7 +511,7 @@ If the attacker has the private key (for signing) of the victim, he doesn't need
 
 If the attacker can't sign the open block of the victim, the victim would be unable to validate the fake ledger's stream because his own open block, with his own signature, would have to be in the fake there, somewhere.
 
-This means that the attack can succeed only if the victim opens the account directly in the fake ledger.
+This means that the attack can succeed only if the victim opens a new account directly in the fake ledger. What's the worst that can happen, considering that the victim's account is empty? The attacker could send a payment from an account he controls (this doesn't affect the real ledger, so the attacker keeps his money), the victim receives it and provides a service in exchange.
 
 --
 
@@ -517,7 +521,7 @@ There is a version of this attack which doesn't require the attacker to control 
 
 Then the attacker would be able to control enough voting weight to cover the confirmation quorum only if he already controlled it at the moment from the past where the ledger was reverted. If the confirmation quorum were a supermajority (> 65%), then the attacker must have controlled in the past the supermajority of the voting weight.
 
-This means that this attack would be even more expensive than owning > 30% of Nano now and trying to mount a "TWO QUORUMS ATTACK".
+This means that this attack would be even more expensive than acquiring a voting weight over 30% from the maximum voting weight (133 millions) and trying to mount a "TWO QUORUMS ATTACK".
 
 
 
