@@ -14,6 +14,8 @@ This document is an addition to, not a replacement for, the:
 
 ## CONFIRMATION PROCESS
 
+SUMMARY: To confirm a transaction, a confirmation quorum of 1 / 16 (from the maximum voting weight) is required. A double spend resolution can revert a confirmed transaction. Double spend detection doesn't require votes. A double spend resolution requires a majority of votes received. Double spend detection and resolution may happen regardless of how much the confirmation weight of the transaction is, so they may happen even if the transaction was confirmed with a quorum.
+
 Users should understand what "confirmed" means for a transaction, and what a transaction's confirmation weight is, so that they can adjust their behavior depending on the risk they face, and potentially wait for a higher confirmation weight.
 
 The sender sends X nano by creating and signing a send block; the sender's new account balance is included in the block. The send is broadcasted through the network.
@@ -38,19 +40,13 @@ When a transaction is confirmed, it's saved in the local ledger and the user see
 
 
 
-### DOUBLE SPENDS
+### DOUBLE SPEND DETECTION
 
 Because the required confirmation quorum is small (1 / 16), below the majority, something is needed to compensate the risk of double spends: double spend detection and resolution. Even if the required quorum were to be over 50%, double spends would still be possible; see the "TWO QUORUMS ATTACK".
 
 A double spend is detected when a node receives at least 2 different (signed) blocks which contain the same value in the "Previous" field (which represents the hash of the previous block processed by the sender).
 
 When a double spend is detected by a node, the node adds up the votes from the representatives who have signed the blocks involved in the detected double spend, waiting for the votes for maximum 1 minute. A double spend resolution means that the node keeps the block (involved in the double spend) which has at least 50% votes from the maximum voting weight, or has the majority of the received votes after 1 minute (but only if it has at least 1 / 16 votes from the maximum voting weight). If neither block has at least 1 / 16 votes from the maximum voting weight, neither block is kept and the node tries to synchronize from the network.
-
-
-
-### SUMMARY
-
-To summarize, to confirm a transaction, a confirmation quorum of 1 / 16 (from the maximum voting weight) is required. A double spend resolution can revert a confirmed transaction. Double spend detection doesn't require votes. A double spend resolution requires a majority of votes received. Double spend detection and resolution may happen regardless of how much the confirmation weight of the transaction is, so they may happen even if the transaction was confirmed with a quorum.
 
 
 
@@ -157,7 +153,7 @@ An attacker may be able to completely replace the (digital) reality of a victim 
 
 To know that a block involved in a double spend was removed from the network traffic, the victim would have to actively check for a while if a double spend was detected by another trusted node. Performance wise, this would be no better than waiting for a majority confirmation quorum.
 
-This type of attack can be eliminated by encrypting the blocks, to the same size (to be indistinguishable), but because each node would have to encrypt each block separately for each node from the network (otherwise they can be decrypted by the attacker), the performance penalty would be huge.
+This type of attack can be eliminated by encrypting the blocks, to the same size (to be indistinguishable), but because each node would have to encrypt each block separately for each node from the network (otherwise they can be decrypted by the attacker), the performance penalty would be huge. It's not enough to encrypt only the network traffic between direct peers because the attacker could replace all the direct peers of the victim, and would therefore still be able to filter the traffic.
 
 A supermajority (> 65%) confirmation quorum would make this attack absurdly expensive since the attacker would have to control over 30% from the maximum votes (133 millions) in order to execute the "TWO QUORUMS ATTACK".
 
@@ -429,7 +425,7 @@ Currently, the top 8 representatives by voting weight have very few nano in them
 
 
 
-## Nano's future
+## NANO'S FUTURE
 
 Q: Can Nano be a game changer?
 
