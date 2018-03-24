@@ -70,6 +70,8 @@ The achieved confirmation quorum will be displayed by the wallet and block explo
 
 Should people use a majority or a supermajority? Ideally, they should use a 100% confirmation quorum. The problem is that some representatives may be offline and unable to vote, so a quorum would not be reached. Some representatives may be offline on purpose, in order to make it impossible for transactions to achieve a quorum. So, the lower the quorum is, the more fault tolerant it is, but at the same time the more likely it is for a "TWO QUORUMS ATTACK" to succeed.
 
+The decision depends on the risks faced by the receiver. A supermajority is a good balance for large transacted amounts since an attack would be absurdly expensive.
+
 
 
 ### VARIOUS
@@ -137,7 +139,7 @@ To know that a block involved in a double spend was removed from the network tra
 
 This type of attack can be eliminated by encrypting the blocks, to the same size (to be indistinguishable), but because each node would have to encrypt each block separately for each node from the network (otherwise they can be decrypted by the attacker), the performance penalty would be huge.
 
-A supermajority (> 65%) confirmation quorum would make this attack absurdly expensive since the attacker would have to  control over 30% from the maximum votes (133 millions) in order to mount the "TWO QUORUMS ATTACK".
+A supermajority (> 65%) confirmation quorum would make this attack absurdly expensive since the attacker would have to control over 30% from the maximum votes (133 millions) in order to mount the "TWO QUORUMS ATTACK".
 
 
 
