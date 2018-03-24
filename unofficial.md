@@ -399,11 +399,13 @@ A: In such a case, an undetermined number of coins would be available for voting
 
 Using representatives allows the network to use almost all possible votes in a deterministic manner, which in turn allows the confirmation quorum to be relative to the maximum voting weight (133 millions), not to the voting weight of the representatives which are online, which in turn means that knocking representatives offline can't affect the security of the confirmation process.
 
-Also, there is the matter of node security. Voting nodes must be online, so the stakes would also be available online (since there is only one private key for voting, receiving and sending). This exposes very large amounts of money to very high risks, which in turn would make a lot of people avoid staking. This can be problem can be avoided by having a separate private key for sending, like described in "SEPARATE KEYS FOR SEND AND RECEIVE (FOR OFFLINE SENDS)".
+Also, there is the matter of node security. Voting nodes must be online, so the stakes would also be available online (since there is only one private key for voting, receiving and sending). This exposes very large amounts of money to very high risks, which in turn would make a lot of people avoid staking. This problem can be avoided by having a separate private key for sending, like described in "SEPARATE KEYS FOR SEND AND RECEIVE (FOR OFFLINE SENDS)".
 
 Currently, the top 8 representatives by voting weight have very few nano in them, so they don't risk much.
 
 
+
+## Nano's future
 
 Q: Can Nano be a game changer?
 
@@ -517,11 +519,11 @@ This means that the attack can succeed only if the victim opens a new account di
 
 Q: But what if the attacker would create a fake ledger by reverting the real ledger to a past state?
 
-There is a version of this attack which doesn't require the attacker to control the genesis account in order to succeed.
+Creating a fake ledger by reverting a copy of the real ledger to a past state doesn't require the attacker to control the genesis account in order to succeed.
 
-Then the attacker would be able to control enough voting weight to cover the confirmation quorum only if he already controlled it at the moment from the past where the ledger was reverted. If the confirmation quorum were a supermajority (> 65%), then the attacker must have controlled in the past the supermajority of the voting weight.
+However, the attacker would be able to control enough voting weight to cover the confirmation quorum only if he had already controlled it at the moment from the past where the ledger was reverted. If the confirmation quorum were a supermajority (> 65%), then the attacker must have controlled in the past the supermajority of the voting weight.
 
-This means that this attack would be even more expensive than acquiring a voting weight over 30% from the maximum voting weight (133 millions) and trying to mount a "TWO QUORUMS ATTACK".
+This means that this attack would be even more expensive than acquiring a voting weight over 30% from the maximum voting weight (133 millions) and trying to mount a "TWO QUORUMS ATTACK" in the real ledger.
 
 
 
@@ -606,12 +608,6 @@ Q: How can a user know when a full network propagation has completed?
 Q: Does every node ask for a vote separately when they see a fork and wait for 1 minute?
 
 Q: When is the vote of a node reverted?
-
-
-
-## DOUBLE SPEND RESOLUTION QUORUM
-
-Q: If a fork is resolved when a forked block has over 50% of votes, what happens if there are at least forked 3 blocks and the votes are split among them? In this case, it's possible that no block achieves a majority of votes. Are then all blocks discarded and the transaction completely reversed?
 
 
 
