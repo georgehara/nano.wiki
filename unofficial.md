@@ -327,15 +327,15 @@ Even if the required quorum were over 50%, an attacker could still execute the "
 
 
 
-## DOUBLE SPEND EXPIRATION
+## DOUBLE SPEND LIFETIME
 
-Q: What would happen if a double spend were to occur months later, and this was also confirmed with a supermajority (like the first one)?
+Q: What would happen if a double spend were to occur months later?
 
-A: The second block of the double spend would be rejected.
+A: The second block of the double spend would be rejected because a double spend resolution may happen only within 1 minute after the first block is received.
 
-A double spend resolution may happen only within 1 minute after a block is received, so a double spend that occurs later is simply ignored.
+Also, in order to reach the double spend resolution quorum later, the second block would need to reach the quorum from other representatives than those who voted for the first block. This is because the first block was already committed by all the representatives who voted for it, and they will not roll back that first block. This means that a voting weight equal with the double spend resolution quorum must have been moved, in the meantime, to the representatives controlled by the attacker.
 
-Also, in order to achieve a supermajority later, the second block would need to reach an entirely different supermajority because the first block was already committed by all the representatives who voted for it (and they will not roll back that first block). This means that a voting weight equal with a supermajority must have been moved, in the meantime, to other nodes who have become representatives.
+However, let's presume that the second block is accepted after 1 minute and a double spend resolution starts. Let's also presume that the attacker has acquired enough votes to cover the double spend resolution quorum. This case if the end-of-game for any cryptocurrency because a single entity controls the entire confirmation quorum or double spend resolution quorum. The "TWO QUORUMS ATTACK" is cheaper to execute.
 
 
 
