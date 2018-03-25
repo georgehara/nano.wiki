@@ -327,6 +327,18 @@ Even if the required quorum were over 50%, an attacker could still execute the "
 
 
 
+## DOUBLE SPEND EXPIRATION
+
+Q: What would happen if a double spend were to occur months later, and this was also confirmed with a supermajority (like the first one)?
+
+A: The second block of the double spend would be rejected.
+
+A double spend resolution may happen only within 1 minute after a block is received, so a double spend that occurs later is simply ignored.
+
+Also, in order to achieve a supermajority later, the second block would need to reach an entirely different supermajority because the first block was already committed by all the representatives who voted for it (and they will not roll back that first block). This means that a voting weight equal with a supermajority must have been moved, in the meantime, to other nodes who have become representatives.
+
+
+
 ## VOTING
 
 Q: How are the voting nodes chosen?
