@@ -18,21 +18,21 @@ SUMMARY: To confirm a transaction, a confirmation quorum of 1 / 16 (from the max
 
 Users should understand what "confirmed" means for a transaction, and what a transaction's confirmation weight is, so that they can adjust their behavior depending on the risk they face, and potentially wait for a higher confirmation weight.
 
-The sender sends X nano by creating and signing a send block; the sender's new account balance is included in the block. The send is broadcasted through the network.
+The sender sends X nano by creating and signing a send block; the sender's new account balance is included in the block. The send is broadcast through the network.
 
-The receiver receives the send block, validates it, and creates and signs a receive block; the receiver's new account balance is included in the block. The receive is broadcasted through the network.
+The receiver receives the send block, validates it, and creates and signs a receive block; the receiver's new account balance is included in the block. The receive is broadcast through the network.
 
-As they spread through the network, the blocks (sends and receives) are signed by the representatives.
+As they spread through the network, the blocks (sends and receives) are signed by the representatives, thereby assigning to them their voting weight as (an equal number of) votes.
 
 A block is signed only by the representatives which have a minimum voting weight, else the representatives with smaller voting weights would waste too much network resources by broadcasting their signatures. Currently, the required minimum voting weight is 0.1% from the maximum voting weight (133 millions), not just from the voting weight of the representatives which are online.
 
-A random node from the network receives blocks that are signed by various representatives. The signatures of the representatives are not stored because they would take too much space. The voting weights of the signing representatives are accumulated in a field called "confirmation weight" which is stored for each block; the number of signing representatives is incremented and also stored (TODO: The saving of this field is not implemented, but should be for the API method described below).
+A random node receives blocks that are signed by various representatives. The signatures of the representatives are not stored because they would take too much space. The voting weights of the signing representatives are accumulated in a field called "confirmation weight" which is stored for each block; the number of signing representatives is incremented and also stored (TODO: The saving of this field is not implemented, but should be for the API method described below).
 
 In order to accumulate the voting weight of a representative, the representative must have the same minimum voting weight as specified above. TODO: Is this implemented? This is essential for the proper operation of the "requiredNumberOfSigningRepresentatives" parameter of the "FulfillsConfirmationWeight" API method which is described below.
 
 In order to accumulate the voting weight of a representative, the representative's voting weight must be stored for a minimum time in the local ledger. If this time hasn't passed, the representative's voting weight which is hardcoded in the wallet is used. TODO: Is this block cementing? This ensures that the voting weight is not quickly moved around from representative to representative to make it appear as if there are a lot of representatives (with large voting weights) which have signed a block in good faith.
 
-Currently, a node treats a transaction as confirmed if the send block is received and the associated receive block is created, and if the confirmation weight of the receive block is at least 1 / 16 from the maximum voting weight (133 millions), not just from the voting weight of the representatives which are online; this minimum confirmation weight is called "confirmation quorum". This confirmation quorum is required as a proof that the node is receiving data from representatives, else it may be cut off from the network; still, the node may be cut off from the network right after receiving the confirmation quorum.
+Currently, a node treats a transaction as confirmed if the send block is received and the associated receive block is created, and if the confirmation weight of the send (TODO: or the receive) block is at least 1 / 16 from the maximum voting weight (133 millions), not just from the voting weight of the representatives which are online; this minimum confirmation weight is called "confirmation quorum". This confirmation quorum is required as a proof that the node is receiving data from representatives, else it may be cut off from the network; still, the node may be cut off from the network right after receiving the confirmation quorum.
 
 This small required confirmation quorum is what gives Nano its reputation of confirming transactions very quickly.
 
@@ -46,7 +46,9 @@ Because the required confirmation quorum is small (1 / 16), below the majority, 
 
 A double spend is detected when a node receives at least 2 different (signed) blocks which contain the same value in the "Previous" field (which represents the hash of the previous block processed by the sender).
 
-When a double spend is detected by a node, the node adds up the votes from the representatives who have signed the blocks involved in the detected double spend, waiting for the votes for maximum 1 minute. A double spend resolution means that the node keeps the block (involved in the double spend) which has over 50% votes from the maximum voting weight, or has the majority of the received votes after 1 minute (but only if it has at least 1 / 16 votes from the maximum voting weight). If neither block has at least 1 / 16 votes from the maximum voting weight, neither block is kept and the node tries to synchronize from the network.
+When a double spend is detected by a node, the node adds up the votes from the representatives who have signed the blocks involved in the detected double spend, waiting for the votes for maximum 1 minute, until the double spend resolution quorum is achieved.
+
+A double spend resolution means that the node keeps the block (involved in the double spend) which has over 50% votes from the maximum voting weight, or has the majority of the received votes after 1 minute (but only if it has at least 1 / 16 votes from the maximum voting weight). If neither block has at least 1 / 16 votes from the maximum voting weight, both blocks are discarded and the node tries to synchronize from the network.
 
 
 
@@ -121,9 +123,11 @@ They are by no means easy to execute, but, still, are possible.
 
 Once a majority confirmation quorum is implemented, the only potential attack that remains is the "TWO QUORUMS ATTACK" because it doesn't depend on a low confirmation quorum.
 
+All the attacks are absurdly expensive if both the confirmation quorum and the double spend resolution quorum are at least a supermajority (65%).
+
 The "TWO QUORUMS ATTACK" would be very difficult to execute because the attacker would have to isolate the representatives in two groups, so that each group would receive and sign only one block from a double spend of the attacker.
 
-If the attacker would not isolate the representatives, the representatives would detect the double spend and ignore the second block of the double spend, making the attacker's attempt useless. In the meantime, the first block, the one with the quorum reached, remains valid and is in the ledger of the recipient.
+If the attacker would not isolate the representatives, the representatives would detect the double spend and reject the second block of the double spend, making the attack useless. In the meantime, the first block, the one with the quorum reached, remains valid and is in the ledger of the recipient.
 
 However, for a 50% quorum, that's all the attacker needs. The higher the quorum is above 50%, the more voting weight the attacker would have to control. The attacker's required voting weight is A >= 2 * Q - 100, since he can vote with "A" votes for both blocks of the double spend. So, at 50%, the attacker needs to control 0 voting weight. At 65%, the attacker needs to control 30% of the voting weight (on top of being able to isolate the representatives).
 
@@ -161,11 +165,35 @@ A supermajority (> 65%) confirmation quorum would make this attack absurdly expe
 
 
 
+## PURPOSEFUL DOUBLE SPEND
+
+A system is only as secure as its weakest link is. Nano is only as secure as the minimum between the confirmation quorum and the double spend resolution quorum.
+
+This attack works if the double spend resolution is achieved, in any case, with the majority of the received votes.
+
+The attacker chooses 2 victims.
+
+The attacker acquires a small voting weight.
+
+The attacker knocks offline most representatives, so that his voting weight remains the majority for over 1 minute.
+
+The attacker creates a double spend on purpose, but for each victim votes for the block intended for that victim.
+
+Both victims detect the double spend and attempt a double spend resolution. Since each victim receives a majority of votes for its intended block, each victim settles for its own block and rejects the other. At this point, the ledger would be split.
+
+This attack must be combined with a "NETWORK TRAFFIC FILTER ATTACK" so that each victim receives only the votes intended for it.
+
+FIX: The majority of the received votes must never be used to resolve a double spend. Instead, if no block gets enough votes to cover the double spend resolution quorum, all the blocks involved in the double spend must be rejected and the node must try to synchronize from the network.
+
+For best security, both the confirmation quorum and the double spend resolution quorum have to be at least a supermajority (65%). The confirmation quorum and the double spend resolution quorum should be equal.
+
+
+
 ## TWO QUORUMS ATTACK
 
 This attack involves an attacker who double spends to an account he controls and to a victim account.
 
-This attack can work only in combination with a "NETWORK TRAFFIC FILTER ATTACK", where the attacker highjacks the network traffic of the victim, since it's not encrypted, and removes from it whatever blocks he needs to hide from both the in and out traffic. The attacker would also have to highjack the network traffic of all the representatives, effectively splitting the representative votes in two isolated networks.
+This attack can work only in combination with a "NETWORK TRAFFIC FILTER ATTACK", where the attacker highjacks the network traffic of the victim, since it's not encrypted, and removes from it whatever blocks he needs to hide from both the in and out traffic. The attacker would also have to highjack the network traffic of all the representatives, effectively splitting the representative voting weight in two equal isolated groups.
 
 In order for this attack to succeed, it's necessary to have A >= 2 * Q - 100, since he can vote with A votes for both blocks of the double spend. "A" is the attacker's voting weight (as percentage from the maximum voting weight), and "Q" is the transaction confirmation quorum (= the confirmation weight percentage from the maximum voting weight, which the victim requires in order to consider a transaction as confirmed). This equation is for an ideal case since in reality the voting weight of the repsentatives isn't perfectly splitable in two.
 
@@ -177,9 +205,9 @@ The attacker then creates a number of votes A for each of the blocks of his doub
 
 To clarify with an example: The quorum is 65% from the voting weight. The attacker controls 30%. The rest of the representatives control 100% - 30% = 70%. The attacker splits the representatives in two groups, each with 70% / 2 = 35%. The attacker votes together with each group, reaching a total of 35% + 30% = 65% (the quorum).
 
-Once the attacker stops filtering the network traffic, long after the maximum double spend detection period, the ledger will be split. Before this split is detected and somehow fixed, the attacker can move the money out of the system.
+Once the attacker stops filtering the network traffic, long after the maximum double spend detection period, the ledger is split. Before this split is detected and somehow fixed, the attacker can move the money out of the system.
 
-This attack is far more complex and expensive than a network filter attack where the expected quorum is low and where only the blocks which allow the victim to detect a double spend have to be filtered out from the network traffic of the victim.
+This attack is far more complex and expensive than a simple "NETWORK TRAFFIC FILTER ATTACK" where the expected quorum is low and where only the blocks which allow the victim to detect a double spend have to be filtered out from the network traffic of the victim.
 
 The higher the victim's expected confirmation quorum is, the more expensive it is to perform this attack. For example, if the quorum were a supermajority (> 65%), the attacker would have to control over 30% from the maximum votes (133 millions).
 
@@ -257,7 +285,7 @@ Sharding can, on average, improve performance [number of shards] / 2 times.
 
 --
 
-Q: Is the network's performance affected in any way by the worst-equipped and worst-located node?
+Q: Is the performance affected in any way by the worst-equipped and worst-located node?
 
 A: No.
 
@@ -281,7 +309,7 @@ Q: How does the network choose which nodes process the transactions?
 
 A: All nodes process and broadcast transactions to their direct peers, peers which then propagate the blocks further through the entire online network.
 
-Representative nodes sign blocks before broadcasting them, thereby assigning to them their voting weight as (number of) votes.
+Representative nodes sign blocks before broadcasting them, thereby assigning to them their voting weight as (an equal number of) votes.
 
 
 
@@ -557,7 +585,7 @@ PURPOSE: This would increase the network performance linearly with the number of
 
 Sharding means splitting the network in several logical parts such that the overall performance of the sharded network is significantly greater than the performance of the non-sharded network. Consensus requirements remain the same for each shard.
 
-In the configuration of the wallet software, a shard (index) is set for the representative which runs in the node and signs the blocks from the network, but only for the configured shard (not for all the shards).
+In the configuration of the wallet software, a shard (index) is set for the representative which runs the node and signs the blocks from the network, but only for the configured shard (not for all the shards).
 
 The shard index can be only one of those recognized by the wallet software. This is a problem because it doesn't allow real-time adaptation to network conditions.
 
@@ -565,13 +593,13 @@ The same representative can run in nodes with different shards, preferably on di
 
 For an account, a shard can be computed from the account address.
 
-Each block created by an account is processed only by the representative nodes who run for the shards of the sender and of the receiver. This means that there are 2 UDP frames broadcasted by the sender.
+Each block created by an account is processed only by the representative nodes who run for the shards of the sender and of the receiver. This means that there are 2 UDP frames broadcast by the sender.
 
-The network traffic of a block is limited to the shards of the sender and of the receiver, not to the entire network. For example, if there are 100 shards, a block is broadcasted to only 2 shards, so 2% of the network.
+The network traffic of a block is limited to the shards of the sender and of the receiver, not to the entire network. For example, if there are 100 shards, a block is broadcast to only 2 shards, so 2% of the network.
 
 The consensus in a shard doesn't depend on the consensus in other shards. The voting weight isn't split. The voting weight is duplicated and is separate for each shard, that is, the same representatives operate in every shard, so their signatures can be trusted to the same extent in all shards. Each shard gets its own consensus based on all the representatives who choose to vote in that shard (, having the same voting weight in each shard).
 
-When a send is made, the send block is broadcasted to the shards of the sender and of the receiver. If the sender double spends in another shard, the double spend would be detected in the sender's shard by various nodes, nodes which would then broadcast a double spend notification to the shard of the receiver of each block involved in the double spend.
+When a send is made, the send block is broadcast to the shards of the sender and of the receiver. If the sender double spends in another shard, the double spend would be detected in the sender's shard by various nodes, nodes which would then broadcast a double spend notification to the shard of the receiver of each block involved in the double spend.
 
 The maximum voting weight in each shard, relative to which the confirmation quorum percentage is determined, should be the maximum voting weight that was ever online in that shard. If the maximum voting weight were the maximum possible (133 millions) for every shard then transactions could end up stalling in the shards with not enough representatives to cover the desired number votes (like 51%).
 
