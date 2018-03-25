@@ -335,7 +335,7 @@ A: The second block of the double spend would be rejected because a double spend
 
 Also, in order to reach the double spend resolution quorum later, the second block would need to reach the quorum from other representatives than those who voted for the first block. This is because the first block was already committed by all the representatives who voted for it, and they will not roll back that first block. This means that a voting weight equal with the double spend resolution quorum must have been moved, in the meantime, to the representatives controlled by the attacker.
 
-However, let's presume that the second block is accepted after 1 minute and a double spend resolution starts. Let's also presume that the attacker has acquired enough votes to cover the double spend resolution quorum. This case if the end-of-game for any cryptocurrency because a single entity controls the entire confirmation quorum or double spend resolution quorum. The "TWO QUORUMS ATTACK" is cheaper to execute.
+However, let's presume that the second block is accepted after 1 minute and a double spend resolution starts. Let's also presume that the attacker has acquired enough votes to cover the double spend resolution quorum. This case is the end-of-game for any cryptocurrency because a single entity controls the entire confirmation quorum (or double spend resolution quorum). The "TWO QUORUMS ATTACK" is cheaper to execute.
 
 
 
