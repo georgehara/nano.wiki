@@ -119,9 +119,11 @@ See "SECURELY ACQUIRING THE VOTING WEIGHTS" for a way to make bootstrapping even
 
 The attacks described below are of man-in-the-middle type, and try to exploit a low confirmation quorum.
 
-They are by no means easy to execute, but, still, are possible.
+The "PURPOSEFUL DOUBLE SPEND ATTACK" also tries to exploit a low quorum, but a double spend resolution quorum rather than a confirmation quorum.
 
 Once a majority confirmation quorum is implemented, the only potential attack that remains is the "TWO QUORUMS ATTACK" because it doesn't depend on a low confirmation quorum.
+
+They are by no means easy to execute, but, still, are possible.
 
 All the attacks are absurdly expensive if both the confirmation quorum and the double spend resolution quorum are at least a supermajority (65%).
 
@@ -165,7 +167,7 @@ A supermajority (> 65%) confirmation quorum would make this attack absurdly expe
 
 
 
-## PURPOSEFUL DOUBLE SPEND
+## PURPOSEFUL DOUBLE SPEND ATTACK
 
 A system is only as secure as its weakest link is. Nano is only as secure as the minimum between the confirmation quorum and the double spend resolution quorum.
 
@@ -229,7 +231,7 @@ See "DOUBLE SPEND DETECTION WEAKNESS", for how double spend detection can be mad
 
 
 
-### DOUBLE SPENDS AT A SHOP
+### DOUBLE SPENDS AT A SHOP ATTACK
 
 This is a timing attack.
 
@@ -243,7 +245,7 @@ This means that the shop must be prepared for this scenario. The shop can do two
 
 
 
-### DOUBLE SPENDS AT EXCHANGES
+### DOUBLE SPENDS AT EXCHANGES ATTACK
 
 This is a timing attack.
 
