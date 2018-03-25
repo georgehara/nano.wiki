@@ -169,7 +169,7 @@ A supermajority (> 65%) confirmation quorum would make this attack absurdly expe
 
 A system is only as secure as its weakest link is. Nano is only as secure as the minimum between the confirmation quorum and the double spend resolution quorum.
 
-This attack works if the double spend resolution is achieved, in any case, with the majority of the received votes.
+This attack works if the double spend resolution is achieved, in any single case, with the majority of the received votes.
 
 The attacker chooses 2 victims.
 
@@ -185,7 +185,7 @@ This attack must be combined with a "NETWORK TRAFFIC FILTER ATTACK" so that each
 
 FIX: The majority of the received votes must never be used to resolve a double spend. Instead, if no block gets enough votes to cover the double spend resolution quorum, all the blocks involved in the double spend must be rejected and the node must try to synchronize from the network.
 
-For best security, both the confirmation quorum and the double spend resolution quorum have to be at least a supermajority (65%). The confirmation quorum and the double spend resolution quorum should be equal.
+For best security, both the confirmation quorum and the double spend resolution quorum have to be at least a supermajority (65%) from the maximum voting weight (133 millions). The confirmation quorum and the double spend resolution quorum should be equal.
 
 
 
