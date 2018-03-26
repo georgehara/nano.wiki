@@ -135,6 +135,8 @@ However, for a 50% quorum, that's all the attacker needs. The higher the quorum 
 
 These attacks can be applied to any cryptocurrency which uses voting, like those using a dBFT or PoS consensus algorithm, and has a low confirmation quorum. The "TWO QUORUMS ATTACK" doesn't require a low confirmation quorum.
 
+SOLUTION: In order to make all the attacks listed here become absurdly expensive, the confirmation quorum and the double spend resolution quorum must be at least the supermajority (65%) of the maximum voting weight (133 millions).
+
 
 
 ## DOUBLE SPEND DETECTION WEAKNESS
@@ -163,7 +165,7 @@ To know that a block involved in a double spend was removed from the network tra
 
 This type of attack can be eliminated by encrypting the blocks, to the same size (to be indistinguishable), but because each node would have to encrypt each block separately for each node from the network (otherwise they can be decrypted by the attacker), the performance penalty would be huge. It's not enough to encrypt only the network traffic between direct peers because the attacker could replace all the direct peers of the victim, and would therefore still be able to filter the traffic.
 
-A supermajority (> 65%) confirmation quorum would make this attack absurdly expensive since the attacker would have to control over 30% from the maximum votes (133 millions) in order to execute the "TWO QUORUMS ATTACK".
+SOLUTION: A supermajority (> 65%) confirmation quorum would make this attack absurdly expensive since the attacker would have to control over 30% from the maximum votes (133 millions) in order to execute the "TWO QUORUMS ATTACK".
 
 
 
@@ -187,7 +189,9 @@ This attack must be combined with a "NETWORK TRAFFIC FILTER ATTACK" so that each
 
 FIX: The majority of the received votes must never be used to resolve a double spend. Instead, if no block gets enough votes to cover the double spend resolution quorum, all the blocks involved in the double spend must be rejected and the node must try to synchronize from the network.
 
-For best security, both the confirmation quorum and the double spend resolution quorum have to be at least a supermajority (65%) from the maximum voting weight (133 millions). The confirmation quorum and the double spend resolution quorum should be equal.
+SOLUTION: In order to make this attack absurdly expensive, the confirmation quorum and the double spend resolution quorum have to be at least a supermajority (65%) from the maximum voting weight (133 millions). The confirmation quorum and the double spend resolution quorum should be equal.
+
+Reverting all the blocks involved in a double spend would also be a solution.
 
 
 
@@ -215,7 +219,7 @@ The higher the victim's expected confirmation quorum is, the more expensive it i
 
 Would this attack be lucrative? Due to its complexity, probably not because it would be too high profile due to the resources involved, but it can be done as a proof of power. Still, there are much simpler and cheaper attacks, like a DDOS.
 
-A supermajority (> 65%) confirmation quorum would make this attack absurdly expensive since the attacker would have to control over 30% from the maximum votes (133 millions).
+SOLUTION: A supermajority (> 65%) confirmation quorum would make this attack absurdly expensive since the attacker would have to control over 30% from the maximum votes (133 millions).
 
 Even if the attacker were to have a supermajority confirmation quorum by himself, he would still have to combine this attack with a "NETWORK TRAFFIC FILTER ATTACK" because otherwise the victim could detect a double spend.
 
@@ -335,7 +339,7 @@ A: The second block of the double spend would be rejected because a double spend
 
 Also, in order to reach the double spend resolution quorum later, the second block would need to reach the quorum from other representatives than those who voted for the first block. This is because the first block was already committed by all the representatives who voted for it, and they will not roll back that first block. This means that a voting weight equal with the double spend resolution quorum must have been moved, in the meantime, to the representatives controlled by the attacker.
 
-However, let's presume that the second block is accepted after 1 minute and a double spend resolution starts. Let's also presume that the attacker has acquired enough votes to cover the double spend resolution quorum. This case is the end-of-game for any cryptocurrency because a single entity controls the entire confirmation quorum (or double spend resolution quorum). The "TWO QUORUMS ATTACK" is cheaper to execute.
+However, let's presume that the second block is accepted after 1 minute and a double spend resolution starts. Let's also presume that the attacker has acquired enough votes to cover the double spend resolution quorum. This is a gameover scenario for any cryptocurrency because a single entity controls the entire confirmation quorum (or double spend resolution quorum). The "TWO QUORUMS ATTACK" is cheaper to execute.
 
 
 
@@ -587,7 +591,7 @@ Q: But what if the attacker would create a fake ledger by reverting the real led
 
 Creating a fake ledger by reverting a copy of the real ledger to a past state doesn't require the attacker to control the genesis account in order to succeed.
 
-However, the attacker would be able to control enough voting weight to cover the confirmation quorum only if he had already controlled it at the moment from the past where the ledger was reverted. If the confirmation quorum were a supermajority (> 65%), then the attacker must have controlled in the past the supermajority of the voting weight.
+However, the attacker would be able to control enough voting weight to cover the confirmation quorum only if he had already controlled it at the moment from the past where the ledger was reverted. If the confirmation quorum were a supermajority (> 65%), then the attacker must have controlled in the past the supermajority of the voting weight. This is a gameover scenario for any cryptocurrency because a single entity controls the entire confirmation quorum (or double spend resolution quorum).
 
 This means that this attack would be even more expensive than acquiring a voting weight over 30% from the maximum voting weight (133 millions) while trying to execute a "TWO QUORUMS ATTACK" in the real ledger.
 
