@@ -415,6 +415,14 @@ However, a node which is out of sync would hang indefinitely because it would be
 
 
 
+## MISSING ACCOUNT
+
+Q: What happens if someone sends nano to an address for which no account exists?
+
+A: The transaction succeeds and the sent nano remains unpocketed until a wallet creates the open block for the receiving account, and then creates the receiving block. The receiving account can be added to a wallet at any time. If the receiving account is never added to a wallet, the sent nano remains unpocketed forever.
+
+
+
 ## RECEIVE BLOCKS
 
 Q: Why are receive blocks necessary? If all the other nodes in the network have the signed send (which can only increase the balance of the receiver), why do they need a confirmation from the receiver?
