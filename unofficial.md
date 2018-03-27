@@ -275,7 +275,7 @@ When distributed exchanges will be a thing, such an attack will be amplified bec
 
 Q: What type of cryptocurrency is Nano?
 
-A: Nano is a delegated trust cryptocurrency which uses digital signatures (to prevent forgery), voting (to provide consensus), double spend detection (to allow quick confirmations while maintaining ledger integrity), DAG (to chain the blocks), block lattice (to provide ledger integrity starting from the genesis block), peer to peer networking (to balance the network traffic).
+A: Nano is a delegated voting cryptocurrency which uses digital signatures (to prevent forgery), voting (to provide consensus), double spend detection (to allow quick confirmations while maintaining ledger integrity), DAG (to chain the blocks), block lattice (to provide ledger integrity starting from the genesis block), peer to peer networking (to balance the network traffic).
 
 
 
@@ -552,6 +552,8 @@ This field could be up to 64 bytes and may store, for example, the hash of some 
 If the custom data field is present, the proof of work could be required to be larger.
 
 A 2 bits field containing the size of the custom data could be added to allow for optimizations: 0 = no extra data, 1 = 16 bytes extra data, 2 = 32 bytes extra data, 3 = 64 bytes extra data.
+
+PROBLEM: Having custom data in a block might be a problem if the block is sent to an account whose balance is below the pruning threshold when an account (and its frontier block) is removed from the ledger.
 
 
 
