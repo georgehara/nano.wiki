@@ -331,6 +331,28 @@ Even if the required quorum were over 50%, an attacker could still execute the "
 
 
 
+## TRANSACTION ROLL BACK
+
+Q: Why can transactions be rolled back?
+
+A: People get confused when hearing that transactions can be rolled back because they believe that transactions are confirmed with a majority of votes. This is not currently the case in Nano, but it will be added (probably as an option).
+
+Currently, transactions are confirmed with a small number of votes (much lower than the majority). This makes Nano as fast as possible since nodes don't have to wait for a majority of votes.
+
+This, however, amplifies the possibility of a double spend, so a double spend prevention mechanism is required. Nano has this mechanism.
+
+If a sender makes a double spend (= a payment with a specific previous block hash, and then another payment with the same previous block hash), the blocks spread through the network and get votes based on which is seen first by the representative nodes. But taken as a whole, the network doesn't know which of the two blocks involved it has to keep. (Remember that neither block has a majority of votes.)
+
+Therefore, the network has to vote on which block to keep. The first block could end up losing the vote, hence, it could be rolled back.
+
+But even though having a majority of votes is a significant improvement, it's not a guarantee. In fact, no percentage is a guarantee that there is no double spend; even for 100%, if an attacker controls all of it, the attacker could double spend. To see how this is possible, see the "TWO QUORUMS ATTACK".
+
+This is the indeterministic nature of vote-based cryptocurrencies: you can't know which votes are honest and which are malicious.
+
+For more general information on this problem, see https://en.wikipedia.org/wiki/Byzantine_fault_tolerance
+
+
+
 ## DOUBLE SPEND LIFETIME
 
 Q: What would happen if a double spend were to occur months later?
