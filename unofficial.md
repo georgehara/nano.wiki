@@ -187,11 +187,11 @@ Both victims detect the double spend and attempt a double spend resolution. Sinc
 
 This attack must be combined with a "NETWORK TRAFFIC FILTER ATTACK" so that each victim receives only the votes intended for it.
 
-FIX: The majority of the received votes must never be used to resolve a double spend. Instead, if no block gets enough votes to cover the double spend resolution quorum, all the blocks involved in the double spend must be rejected and the node must try to synchronize from the network.
+SOLUTION: The majority of the received votes must never be used to resolve a double spend. Instead, if no block gets enough votes to cover the double spend resolution quorum, all the blocks involved in the double spend must be rejected and the node must try to synchronize from the network.
 
-SOLUTION: In order to make this attack absurdly expensive, the confirmation quorum and the double spend resolution quorum have to be at least a supermajority (65%) from the maximum voting weight (133 millions). The confirmation quorum and the double spend resolution quorum should be equal.
+In order to make this attack absurdly expensive, the confirmation quorum and the double spend resolution quorum have to be at least a supermajority (65%) from the maximum voting weight (133 millions). The confirmation quorum and the double spend resolution quorum should be equal.
 
-Reverting all the blocks involved in a double spend would also be a solution.
+Reverting all the blocks involved in a double spend, regardless of their votes, would, perhaps, be a cleaner solution.
 
 
 
@@ -217,7 +217,7 @@ This attack is far more complex and expensive than a simple "NETWORK TRAFFIC FIL
 
 The higher the victim's expected confirmation quorum is, the more expensive it is to perform this attack. For example, if the quorum were a supermajority (> 65%), the attacker would have to control over 30% from the maximum votes (133 millions).
 
-Would this attack be lucrative? Due to its complexity, probably not because it would be too high profile due to the resources involved, but it can be done as a proof of power. Still, there are much simpler and cheaper attacks, like a DDOS.
+Would this attack be lucrative? Probably not, because of its complexity and because it would be too high profile due to the resources involved, but it can be done as a proof of power. Still, there are much simpler and cheaper attacks, like a DDOS.
 
 SOLUTION: A supermajority (> 65%) confirmation quorum would make this attack absurdly expensive since the attacker would have to control over 30% from the maximum votes (133 millions).
 
