@@ -275,7 +275,7 @@ When distributed exchanges will be a thing, such an attack will be amplified bec
 
 Q: What type of cryptocurrency is Nano?
 
-A: Nano is a Delegated Trust cryptocurrency which uses digital signatures (to prevent forgery), voting (to provide consensus), double spend detection (to allow quick confirmations while maintaining ledger integrity), DAG (to order the blocks), block lattice (to provide ledger immutability), peer to peer networking (to balance the network traffic).
+A: Nano is a delegated trust cryptocurrency which uses digital signatures (to prevent forgery), voting (to provide consensus), double spend detection (to allow quick confirmations while maintaining ledger integrity), DAG (to order and chain the blocks), block lattice (to provide ledger integrity starting from the genesis block), peer to peer networking (to balance the network traffic).
 
 
 
@@ -538,6 +538,8 @@ A 2 bits field containing the size of the custom data could be added to allow fo
 SUMMARY: Each audit node should stream its entire ledger to files, and chain them with hashes. This mechanism has two functions: the ability to verify the integrity of the ledger by downloading only the difference from the last known point, and voting weights snapshots for light nodes.
 
 Currently, audit nodes keep the entire transaction history, from the genesis block.
+
+(Genesis block: https://raiblocks.net/account/index.php?acc=xrb_3t6k35gi95xu6tergt6p69ck76ogmitsa8mnijtpxm9fkcm736xtoncuohr3 )
 
 All the blocks received by the audit node have to be appended to a file. Only the committed frontier blocks have to be appended in order to ensure that there are no block gaps, gaps which would make it impossible to verify all the blocks up to the genesis block by using only the file.
 
