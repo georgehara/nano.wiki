@@ -275,7 +275,7 @@ When distributed exchanges will be a thing, such an attack will be amplified bec
 
 Q: What type of cryptocurrency is Nano?
 
-A: Nano is a delegated trust cryptocurrency which uses digital signatures (to prevent forgery), voting (to provide consensus), double spend detection (to allow quick confirmations while maintaining ledger integrity), DAG (to order and chain the blocks), block lattice (to provide ledger integrity starting from the genesis block), peer to peer networking (to balance the network traffic).
+A: Nano is a delegated trust cryptocurrency which uses digital signatures (to prevent forgery), voting (to provide consensus), double spend detection (to allow quick confirmations while maintaining ledger integrity), DAG (to chain the blocks), block lattice (to provide ledger integrity starting from the genesis block), peer to peer networking (to balance the network traffic).
 
 
 
