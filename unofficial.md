@@ -98,13 +98,13 @@ Q: Why is bootstrapping secure considering that the real-time voting weight chan
 
 There will only ever be a few tens of representatives that form the vast majority of the maximum voting weight (133 millions), and these are hardcoded in the wallet. This is because as time passes, fewer nodes will have the necessary resources to handle all the network load.
 
-The maximum number of representatives (that vote) is 1000.
+The maximum number of representatives (that can vote) is 1000.
 
 When nano moves around from account to account, the voting weight moves mostly among these few representatives who are trusted by most of the network, so individual changes to the voting weights don't matter much, at least not enough to be relevant.
 
-The hardcoded voting weights will always include the voting weights of the non-official representatives, so even if the voting weights of the official representatives become 0, the wallet will still be able to bootstrap securely based on most of the voting weight possible.
+It's safe to update (in the wallet) the hardcoded voting weights of the representatives only rarely, like once a week, because in that timeframe, the voting weight just moves among those representatives that you already trust. So, if the voting weights just moves around a bit, why would your trust in the one-week-old voting weights shift a lot?
 
-Bootstrap: It's safe to update the voting weight of the representatives only rarely, like once a week, because in that timeframe, the voting weight just moves among those representatives that you already trust. So, if the voting weights just moves around a bit, why would your trust in the one-week-old voting weights shift a lot?
+The hardcoded voting weights will always include the voting weights of the non-official representatives, so even if the voting weights of the official representatives become 0, the wallet will still be able to bootstrap securely based on most of the voting weight possible.
 
 
 See "SECURELY ACQUIRING THE VOTING WEIGHTS" for a way to make bootstrapping even more secure.
