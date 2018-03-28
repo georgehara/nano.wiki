@@ -2,11 +2,11 @@
 
 ATTENTION: This document is not written by an official source, so there may be differences from reality.
 
-This document contains what's missing from the official documentation.
+This document includes a step-by-step explanation of how the transaction confirmation process works, a protocol-level QA, a few potential features for the future, and some remaining questions for devs, all summarized from various conversations in the "protocol" Discord channel of Nano.
 
-This document includes a step-by-step explanation of how the transaction confirmation process works, a protocol-level QA, a few potentially interesting features for the future, and some remaining questions for devs, all summarized from various conversations in the "protocol" Discord channel.
+There are still a few uncertain things, but, leaving aside their effect on Nano's security, their effect on this documentation is small.
 
-This document is an addition to, not a replacement for, the:
+This document contains what's missing from the official documentation, and is an addition to, not a replacement for, the:
 * Whitepaper: https://raiblocks.net/media/RaiBlocks_Whitepaper__English.pdf
 * Official Wiki: https://github.com/nanocurrency/raiblocks/wiki
 
