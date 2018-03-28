@@ -40,7 +40,7 @@ When a transaction is confirmed, it's saved in the local ledger and the user see
 
 
 
-### DOUBLE SPEND DETECTION
+### DOUBLE SPEND DETECTION AND RESOLUTION
 
 Because the required confirmation quorum is small (1 / 16), below the majority, something is needed to compensate the risk of double spends: double spend detection and resolution. Even if the required quorum were to be over 50%, double spends would still be possible; see the "TWO QUORUMS ATTACK".
 
@@ -117,9 +117,9 @@ See "SECURELY ACQUIRING THE VOTING WEIGHTS" for a way to make bootstrapping even
 
 ## SUMMARY
 
-The attacks described below are of man-in-the-middle type, and try to exploit a low confirmation quorum.
+The attacks described below try to exploit a low confirmation quorum.
 
-The "PURPOSEFUL DOUBLE SPEND ATTACK" also tries to exploit a low quorum, but a double spend resolution quorum rather than a confirmation quorum.
+The "SECURITY FALLBACK ATTACK" also tries to exploit a low quorum, but a double spend resolution quorum rather than a confirmation quorum.
 
 Once a majority confirmation quorum is implemented, the only potential attack that remains is the "TWO QUORUMS ATTACK" because it doesn't depend on a low confirmation quorum.
 
@@ -139,11 +139,15 @@ SOLUTION: In order to make all the attacks listed here become absurdly expensive
 
 
 
-## DOUBLE SPEND DETECTION WEAKNESS
+## MAN-IN-THE-MIDDLE ATTACKS
 
-Double spend detection allows transactions to be confirmed with only a small confirmation quorum, that is, a majority confirmation quorum is not required. Since the confirmation quorum is small, ledger integrity relies on double spend detection and resolution. This way, transactions can have a low confirmation time and can be secure (so long as the amount involved is small).
 
-If the transacted amount is large, it may be worthwhile for an attacker to specifically target a receiver with the "NETWORK TRAFFIC FILTER ATTACK" and "TIMING ATTACK".
+
+### SUMMARY
+
+Since transactions are confirmed with a small confirmation quorum (below a majority), double spend detection and resolution are required in order to maintain the integrity of the ledger. This way, transactions can have a low confirmation time and can be secure (so long as the amount involved is small).
+
+If the transacted amount is large, it may be worthwhile for an attacker to specifically target a receiver with the "NETWORK TRAFFIC FILTER ATTACK" and "TIMING ATTACKS".
 
 The ledger is protected because the node software is prepared to deal with double spend detections over some time (which users don't notice). However, the receiving entities who are unprepared to deal with double spend detections are not protected.
 
@@ -153,7 +157,7 @@ Even the receivers who wait a "full network propagation" time to see if they det
 
 
 
-## NETWORK TRAFFIC FILTER ATTACK
+### NETWORK TRAFFIC FILTER ATTACK
 
 A double spend detection depends on the good will of the nodes which forward all blocks, and on the good will of the representatives who form a majority of votes which is required for a double spend resolution.
 
@@ -169,7 +173,7 @@ SOLUTION: A supermajority (> 65%) confirmation quorum would make this attack abs
 
 
 
-## PURPOSEFUL DOUBLE SPEND ATTACK
+### SECURITY FALLBACK ATTACK (PURPOSEFUL DOUBLE SPEND ATTACK)
 
 A system is only as secure as its weakest link is. Nano is only as secure as the minimum between the confirmation quorum and the double spend resolution quorum.
 
@@ -195,7 +199,7 @@ Reverting all the blocks involved in a double spend, regardless of their votes, 
 
 
 
-## TWO QUORUMS ATTACK
+### TWO QUORUMS ATTACK
 
 This attack involves an attacker who double spends to an account he controls and to a victim account.
 
