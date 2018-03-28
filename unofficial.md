@@ -311,6 +311,14 @@ A: Nano is a delegated voting cryptocurrency which uses digital signatures (to p
 
 
 
+## NANO'S FUTURE
+
+Q: Can Nano be a game changer?
+
+A: Nano can become one of the most widely used cryptocurrencies. Like all the other cryptocurrencies, it's a work in progress and may change as the game changes.
+
+
+
 ## PERFORMANCE
 
 Q: What's the maximum performance of Nano?
@@ -443,6 +451,16 @@ A: The transaction succeeds and the sent nano remains unpocketed until a wallet 
 
 
 
+## BLOCK GAPS
+
+Q: What would happen if an attacker were to generate a block with a "Previous" field which is random. What would other nodes do when receiving such a block? Since they can never receive a block with that hash, would they wait forever for it?
+
+A: There is a timeout for waiting for the blocks in between.
+
+See "Block gap synchronization" from https://github.com/nanocurrency/raiblocks/wiki/Attacks
+
+
+
 ## RECEIVE BLOCKS
 
 Q: Why are receive blocks necessary? If all the other nodes in the network have the signed send (which can only increase the balance of the receiver), why do they need a confirmation from the receiver?
@@ -460,16 +478,6 @@ The chaining of blocks removes the need to store the history of an account. Only
 A receive block contains the account balance signed by the account owner, so the history of an account can't be faked by the representatives with a majority of voting weight.
 
 The processing of receives is commutative, that is, if there are several pending sends that have to be processed as receives, they may be processed in any order.
-
-
-
-## BLOCK GAPS
-
-Q: What would happen if an attacker were to generate a block with a "Previous" field which is random. What would other nodes do when receiving such a block? Since they can never receive a block with that hash, would they wait forever for it?
-
-A: There is a timeout for waiting for the blocks in between.
-
-See "Block gap synchronization" from https://github.com/nanocurrency/raiblocks/wiki/Attacks
 
 
 
@@ -500,14 +508,6 @@ Using representatives allows the network to use almost all possible votes in a d
 Also, there is the matter of node security. Voting nodes must be online, so the stakes would also be available online (since there is only one private key for voting, receiving and sending). This exposes very large amounts of money to very high risks, which in turn would make a lot of people avoid staking. This problem can be avoided by having a separate private key for sending, like described in "SEPARATE KEYS FOR SEND AND RECEIVE (FOR OFFLINE SENDS)".
 
 Currently, the top 8 representatives by voting weight have very few nano in them, so they don't risk much.
-
-
-
-## NANO'S FUTURE
-
-Q: Can Nano be a game changer?
-
-A: Nano can become one of the most widely used cryptocurrencies. Like all the other cryptocurrencies, it's a work in progress and may change as the game changes.
 
 ***
 
