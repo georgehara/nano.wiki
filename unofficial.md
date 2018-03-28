@@ -2,7 +2,7 @@
 
 ATTENTION: This document is not written by an official source, so there may be differences from reality.
 
-This document includes a step-by-step explanation of how the transaction confirmation process works, a protocol-level QA, a few potential features for the future, and some remaining questions for devs, all summarized from various conversations in the "protocol" Discord channel of Nano.
+This document includes a step-by-step explanation of how the transaction confirmation process works, a protocol-level QA, a few potential features for the future, and some remaining questions for the developers, all summarized from various conversations in the "protocol" Discord channel of Nano.
 
 There are still a few uncertain things, but, leaving aside their effect on Nano's security, their effect on this documentation is small.
 
@@ -233,7 +233,7 @@ This attack involves an attacker who double spends to an account he controls and
 
 This attack can work only in combination with a "NETWORK TRAFFIC FILTER ATTACK", where the attacker highjacks the network traffic of the victim, since it's not encrypted, and removes from it whatever blocks he needs to hide from both the in and out traffic. The attacker would also have to highjack the network traffic of all the representatives, effectively splitting the representative voting weight in two equal isolated groups.
 
-In order for this attack to succeed, it's necessary to have A >= 2 * Q - 100, since he can vote with A votes for both blocks of the double spend. "A" is the attacker's voting weight (as percentage from the maximum voting weight), and "Q" is the transaction confirmation quorum (= the confirmation weight percentage from the maximum voting weight, which the victim requires in order to consider a transaction as confirmed). This equation is for an ideal case since in reality the voting weight of the repsentatives isn't perfectly splitable in two.
+In order for this attack to succeed, it's necessary to have A >= 2 * Q - 100, since he can vote with A votes for both blocks of the double spend. "A" is the attacker's voting weight (as percentage from the maximum voting weight), and "Q" is the transaction confirmation quorum (= the confirmation weight percentage from the maximum voting weight, which the victim requires in order to consider a transaction as confirmed). This equation is for an ideal case since in reality the voting weight of the representatives isn't perfectly splitable in two.
 
 If this condition is not fulfilled, the attacker can't create two quorums, one for each of the blocks of his double spend.
 
@@ -663,7 +663,7 @@ Sharding can, on average, improve performance [number of shards] / 2 times.
 
 ***
 
-# REMAINING QUESTIONS FOR DEVS
+# REMAINING QUESTIONS FOR DEVELOPERS
 
 
 
