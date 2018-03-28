@@ -551,7 +551,7 @@ If the custom data field is present, the proof of work could be required to be l
 
 A 2 bits field containing the size of the custom data could be added to allow for optimizations: 0 = no extra data, 1 = 16 bytes extra data, 2 = 32 bytes extra data, 3 = 64 bytes extra data.
 
-PROBLEM: Having custom data in a block might be a problem if the block is sent to an account whose balance is below the pruning threshold when an account (and its frontier block) is removed from the ledger.
+PROBLEM: Having custom data in a block might become a problem if the block is sent to an account whose balance is below the threshold when an account (and its frontier block) is removed from the ledger, during pruning.
 
 
 
