@@ -30,7 +30,7 @@ A random node receives blocks that are signed by various representatives. The si
 
 In order to accumulate the voting weight of a representative, the representative must have the same minimum voting weight as specified above. TODO: Is this implemented? This is essential for the proper operation of the "requiredNumberOfSigningRepresentatives" parameter of the "FulfillsConfirmationWeight" API method which is described below.
 
-In order to accumulate the voting weight of a representative, the representative's voting weight must be stored for a minimum time in the local ledger. If this time hasn't passed, the representative's voting weight which is hardcoded in the wallet is used. TODO: Is this block cementing? This ensures that the voting weight is not quickly moved around from representative to representative to make it appear as if there are a lot of representatives (with large voting weights) which have signed a block in good faith.
+In order to accumulate the voting weight of a representative, the representative's voting weight must be stored for a minimum time in the local ledger. If this time hasn't passed, the representative's voting weight which is hardcoded in the wallet is used. TODO: Is this implemented? This ensures that the voting weight is not quickly moved around from representative to representative to make it appear as if there are a lot of representatives (with large voting weights) which have signed a block in good faith.
 
 Currently, a node treats a transaction as confirmed if the send block is received and the associated receive block is created, and if the confirmation weight of the send (TODO: or the receive) block is at least 1 / 16 from the maximum voting weight (133 millions), not just from the voting weight of the representatives which are online; this minimum confirmation weight is called "confirmation quorum". This confirmation quorum is required as a proof that the node is receiving data from representatives, else it may be cut off from the network; still, the node may be cut off from the network right after receiving the confirmation quorum.
 
@@ -49,6 +49,34 @@ A double spend is detected when a node receives at least 2 different (signed) bl
 When a double spend is detected by a node, the node adds up the votes from the representatives who have signed the blocks involved in the detected double spend, waiting for the votes for maximum 1 minute, until the double spend resolution quorum is achieved.
 
 A double spend resolution means that the node keeps the block (involved in the double spend) which has over 50% votes from the maximum voting weight, or has the majority of the received votes after 1 minute (but only if it has at least 1 / 16 votes from the maximum voting weight). If neither block has at least 1 / 16 votes from the maximum voting weight, both blocks are discarded and the node tries to synchronize from the network.
+
+--
+
+Q: Why can transactions be rolled back?
+
+A: Transactions can be rolled back because they are confirmed with only a small number of votes, not with a majority of votes (as many people would expect). This makes Nano as fast as possible since nodes don't have to wait for a majority of votes.
+
+(A majority confirmation quorum will be added in the future, as an option.)
+
+This, however, amplifies the possibility of a double spend, so a double spend prevention mechanism is required. Nano has this mechanism.
+
+If a sender makes a double spend (= a payment with a specific previous block hash, and then another payment with the same previous block hash), the blocks spread through the network and get votes based on which is seen first by the representative nodes. But taken as a whole, the network doesn't know which of the two blocks involved it has to keep. (Remember that neither block has a majority of votes.)
+
+Therefore, the network has to vote on which block to keep. The first block could end up losing the vote, hence, it could be rolled back.
+
+But even though having a majority of votes is a significant improvement, it's not a guarantee. In fact, no percentage is a guarantee that there is no double spend; even for 100%, if an attacker controls all of it, the attacker could double spend. To see how this is possible, see the "TWO QUORUMS ATTACK".
+
+This is the indeterministic nature of vote-based cryptocurrencies: you can't know which votes are honest and which are malicious.
+
+For more general information on this problem, see https://en.wikipedia.org/wiki/Byzantine_fault_tolerance
+
+--
+
+Q: What would happen if a double spend were to occur months later?
+
+A: The second block of the double spend would be rejected because a double spend detection and resolution may happen only within 1 minute after the first block is received. TODO: Is this block cementing?
+
+However, let's presume that the second block is accepted and a double spend resolution starts. Let's also presume that the attacker has acquired enough votes to cover the double spend resolution quorum. This is a gameover scenario for any cryptocurrency because a single entity controls the entire quorum (either for confirmation or double spend resolution). The "TWO QUORUMS ATTACK" is cheaper to execute.
 
 
 
@@ -332,40 +360,6 @@ A: No. The current transaction confirmation quorum is 1 / 16 from the maximum vo
 Because the quorum is small, below the majority, something is needed to compensate: double spend detection and resolution.
 
 Even if the required quorum were over 50%, an attacker could still execute the "TWO QUORUMS ATTACK".
-
-
-
-## TRANSACTION ROLL BACK
-
-Q: Why can transactions be rolled back?
-
-A: People get confused when hearing that transactions can be rolled back because they believe that transactions are confirmed with a majority of votes. This is not currently the case in Nano, but it will be added (probably as an option).
-
-Currently, transactions are confirmed with a small number of votes (much lower than the majority). This makes Nano as fast as possible since nodes don't have to wait for a majority of votes.
-
-This, however, amplifies the possibility of a double spend, so a double spend prevention mechanism is required. Nano has this mechanism.
-
-If a sender makes a double spend (= a payment with a specific previous block hash, and then another payment with the same previous block hash), the blocks spread through the network and get votes based on which is seen first by the representative nodes. But taken as a whole, the network doesn't know which of the two blocks involved it has to keep. (Remember that neither block has a majority of votes.)
-
-Therefore, the network has to vote on which block to keep. The first block could end up losing the vote, hence, it could be rolled back.
-
-But even though having a majority of votes is a significant improvement, it's not a guarantee. In fact, no percentage is a guarantee that there is no double spend; even for 100%, if an attacker controls all of it, the attacker could double spend. To see how this is possible, see the "TWO QUORUMS ATTACK".
-
-This is the indeterministic nature of vote-based cryptocurrencies: you can't know which votes are honest and which are malicious.
-
-For more general information on this problem, see https://en.wikipedia.org/wiki/Byzantine_fault_tolerance
-
-
-
-## DOUBLE SPEND LIFETIME
-
-Q: What would happen if a double spend were to occur months later?
-
-A: The second block of the double spend would be rejected because a double spend resolution may happen only within 1 minute after the first block is received.
-
-Also, in order to reach the double spend resolution quorum later, the second block would need to reach the quorum from other representatives than those who voted for the first block. This is because the first block was already committed by all the representatives who voted for it, and they will not roll back that first block. This means that a voting weight equal with the double spend resolution quorum must have been moved, in the meantime, to the representatives controlled by the attacker.
-
-However, let's presume that the second block is accepted after 1 minute and a double spend resolution starts. Let's also presume that the attacker has acquired enough votes to cover the double spend resolution quorum. This is a gameover scenario for any cryptocurrency because a single entity controls the entire confirmation quorum (or double spend resolution quorum). The "TWO QUORUMS ATTACK" is cheaper to execute.
 
 
 
