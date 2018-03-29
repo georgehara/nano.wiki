@@ -161,7 +161,7 @@ If the attacker would not isolate the representatives, the representatives would
 
 However, for a 50% quorum, that's all the attacker needs. The higher the quorum is above 50%, the more voting weight the attacker would have to control. The attacker's required voting weight is A >= 2 * Q - 100, since he can vote with "A" votes for both blocks of the double spend. So, at 50%, the attacker needs to control 0 voting weight. At 65%, the attacker needs to control 30% of the voting weight (on top of being able to isolate the representatives).
 
-These attacks can be applied to any cryptocurrency which uses voting, like those using a dBFT or PoS consensus algorithm, and has a low confirmation quorum. The "TWO QUORUMS ATTACK" doesn't require a low confirmation quorum.
+These attacks can be applied to any cryptocurrency which uses voting; some also require a low quorum (either for confirmation or double spend resolution). The "TWO QUORUMS ATTACK" doesn't require a low confirmation quorum.
 
 SOLUTION: In order to make all the attacks listed here become absurdly expensive, the confirmation quorum and the double spend resolution quorum must be at least the supermajority (65%) of the maximum voting weight (133 millions).
 
