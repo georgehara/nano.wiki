@@ -177,12 +177,6 @@ Since transactions are confirmed with a small confirmation quorum (below a major
 
 If the transacted amount is large, it may be worthwhile for an attacker to specifically target a receiver with the "NETWORK TRAFFIC FILTER ATTACK" and "TIMING ATTACKS".
 
-The ledger is protected because the node software is prepared to deal with double spend detections over some time (which users don't notice). However, the receiving entities who are unprepared to deal with double spend detections are not protected.
-
-Even the receivers who wait a "full network propagation" time to see if they detect a double spend, are still exposed to the "NETWORK TRAFFIC FILTER ATTACK". Also, performance wise, they are no better than waiting for a majority confirmation quorum.
-
-(From the Wiki: "Recipients can avoid issues by having a client designed to wait at least a full network propagation period before receiving a send in to its block chain. If a recipient sees a majority of the votes counted and there are no forks, it's statistically impossible that if a new fork was introduced it would succeed in gaining a majority vote.")
-
 
 
 ### NETWORK TRAFFIC FILTER ATTACK
@@ -194,6 +188,10 @@ Double spend detection can be made useless by performing a targeted attack, rega
 An attacker may be able to completely replace the (digital) reality of a victim node, that is, replace all the honest peers that are directly connected to the victim.
 
 To know that a block involved in a double spend was removed from the network traffic, the victim would have to actively check for a while if a double spend was detected by another trusted node. Performance wise, this would be no better than waiting for a majority confirmation quorum.
+
+Even the receivers who wait a "full network propagation" time to see if they detect a double spend, are still exposed to this attack because they can't receive the blocks which would allow them to detect a double spend. Also, performance wise, they are no better than waiting for a majority confirmation quorum.
+
+(From the Wiki: "Recipients can avoid issues by having a client designed to wait at least a full network propagation period before receiving a send in to its block chain. If a recipient sees a majority of the votes counted and there are no forks, it's statistically impossible that if a new fork was introduced it would succeed in gaining a majority vote.")
 
 This type of attack can be eliminated by encrypting the blocks, to the same size (to be indistinguishable), but because each node would have to encrypt each block separately for each node from the network (otherwise they can be decrypted by the attacker), the performance penalty would be huge. It's not enough to encrypt only the network traffic between direct peers because the attacker could replace all the direct peers of the victim, and would therefore still be able to filter the traffic.
 
@@ -259,7 +257,9 @@ Even if the attacker were to have a supermajority confirmation quorum by himself
 
 ## TIMING ATTACKS
 
-In a timing attack, a victim (exchange or shop) sees a send which has the required low confirmation quorum (below the majority), says that it's confirmed, and immediately starts providing the service. The victim's node detects a double spend immediately afterwards, but this has no effect if the victim's management software isn't listening for double spend detections.
+The ledger is protected from these attacks because the node software is prepared to deal with double spend detection and resolution over some time (which users don't notice). However, the receiving entities who are unprepared to deal with double spend detection and resolution are not protected.
+
+In a timing attack, a victim (exchange or shop) sees a send which has the required low confirmation quorum (currently below the majority), says that it's confirmed, and immediately starts providing the service. The victim's node detects a double spend immediately afterwards, but this has no effect if the victim's management software isn't listening for double spend detections.
 
 Even if the victim would listen for double spend detections, the service may have already been provided.
 
