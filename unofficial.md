@@ -413,9 +413,11 @@ Q: Would choosing a supermajority (> 65%) as the confirmation quorum affect the 
 
 A: Practically not at all.
 
-For small to medium payments there is no need to use a supermajority confirmation quorum because a "NETWORK TRAFFIC FILTER ATTACK" would not be profitable for the attacker.
+There are two aspects of performance: transactions per second, confirmation time. The first would not be affected at all, but the second would be longer for the transactions which wait for a supermajority.
 
-For large payments, a supermajority confirmation quorum can be used without problems because the necessary waiting time would usually be measured in (tens of) seconds. In fact, the waiting time would be less than the time that a double spend resolution takes (which is 1 minute). Besides, large payments don't require performance, they require safety.
+For small to medium payments there is no need to wait for a supermajority confirmation quorum because a "NETWORK TRAFFIC FILTER ATTACK" would not be profitable for the attacker.
+
+For large payments, a supermajority confirmation quorum can be used without problems because the necessary waiting time would usually be measured in (tens of) seconds. In fact, the waiting time would be less than the time that a double spend resolution takes (which is 1 minute). In any case, large payments don't require performance, they require safety.
 
 The only potential issue for a supermajority is the uptime of enough representatives that can form the supermajority quickly enough.
 
