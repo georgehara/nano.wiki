@@ -96,7 +96,7 @@ The achieved confirmation quorum will be displayed by the wallet and block explo
 
 Should people use a majority or a supermajority? Ideally, they should use a 100% confirmation quorum. The problem is that some representatives may be offline and unable to vote, so a quorum would not be reached. Some representatives may be offline on purpose, in order to make it impossible for transactions to achieve a quorum. So, the lower the quorum is, the more fault tolerant it is, but at the same time the more likely it is for a "TWO QUORUMS ATTACK" to succeed.
 
-The decision depends on the risks faced by the receiver. A supermajority is a good balance for large transacted amounts, since an attack would be absurdly expensive.
+The decision depends on the risks faced by the receiver. A supermajority is a good balance for large transacted amounts, since an attack would be absurdly expensive, yet the confirmation quorum would be reached fast enough.
 
 
 
@@ -401,11 +401,11 @@ Running a node improves the performance and reliability of the network, so of do
 
 Q: What is the most concerning attack vector?
 
-A: Concerning the possibility to trick people and systems into providing services without payment, the attack described in "NETWORK TRAFFIC FILTER ATTACK" because it requires the attacker to target a single victim node.
+A: The most concerning attack, regarding to the possibility of tricking people and systems into providing services without payment, is described in the "NETWORK TRAFFIC FILTER ATTACK". This is because this attack requires the attacker to target a single victim node.
 
 Highjacking a node's network traffic isn't easy, but it's far more plausible than highjacking it for the intended victim and for all the representatives (that's needed for the "TWO QUORUMS ATTACK").
 
-If and when people will be able to choose a supermajority (> 65%) as the confirmation quorum, this type of attack will be absurdly expensive both in the necessary voting weight (> 30%) and in the necessary resources required to highjacking and filter the network traffic of many geographically-distributed nodes.
+When the users will be able to choose a supermajority (> 65%) as the confirmation quorum, this type of attack will be absurdly expensive both in the necessary voting weight (> 30%) and in the necessary resources required to highjacking and filter the network traffic of many geographically-distributed nodes.
 
 --
 
