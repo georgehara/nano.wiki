@@ -289,7 +289,7 @@ An attacker creates an account on exchanges X and Y.
 
 The attacker deposits nano in the account from exchange X. The attacker double spends a deposit (of the same amount of nano) in the account from exchange Y.
 
-The attacker exchanges the nano for another currency and withdraws everything. The attacker has now doubled his money. The double spend detection is useless at this point since the withdrawn currency is not Nano, rolling the blocks back doesn't affect the attacker.
+The attacker exchanges the nano for another currency and withdraws everything. The attacker has now doubled his money. The double spend detection is useless at this point since the withdrawn currency is not Nano, so rolling the blocks back doesn't affect the attacker.
 
 This attack may be possible because the large exchanges allow now (or maybe in the future) very fast deposits and withdrawals, and the time required to detect a double spend may be longer than the attack time.
 
