@@ -18,9 +18,11 @@ This document contains what's missing from the official documentation, and is an
 
 ### SUMMARY
 
-A node treats a transaction as confirmed if the send block is received and the associated receive block is created by the node, and if the number of votes (/ confirmation weight) of the send (TODO: or of the receive?) block is at least 1 / 16 from the maximum voting weight (133 millions), not just from the voting weight of the representatives which are online; the 1 / 16 confirmation weight is called "confirmation quorum". This confirmation quorum is required as a proof that the node is receiving data from representatives, else it may be cut off from the network; still, the node may be cut off from the network right after receiving the confirmation quorum.
+A node treats a transaction as confirmed if the number of votes (/ confirmation weight) of the send block is at least 1 / 16 from the maximum voting weight (133 millions), not just from the voting weight of the representatives which are online; the 1 / 16 confirmation weight is called "confirmation quorum".
 
-When a transaction is confirmed, it's saved in the local ledger and the user sees it in the wallet, therefore thinking that it's "confirmed".
+When a transaction is confirmed, it's saved in the local ledger and the user sees it in the wallet, therefore thinking that it's "confirmed". TODO: Is the receiver's wallet also waiting for the associated receive block to have the same confirmation quorum?
+
+This small confirmation quorum is required as a proof that the node is receiving data from representatives, else it may be cut off from the network; still, the node may be cut off from the network right after receiving the confirmation quorum.
 
 A confirmed transaction is not necessarily final / irreversible, and can still be reverted by a double spend resolution. Double spend detection and resolution may happen regardless of how many votes the transaction has received, so they may happen even if the transaction was confirmed with a quorum. If a transaction is reverted, the user would see the transaction disappearing from the wallet.
 
