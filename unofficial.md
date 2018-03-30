@@ -14,9 +14,21 @@ This document contains what's missing from the official documentation, and is an
 
 ## CONFIRMATION PROCESS
 
-SUMMARY: To confirm a transaction, a confirmation quorum of 1 / 16 (from the maximum voting weight) is required. A double spend resolution can revert a confirmed transaction. Double spend detection doesn't require votes. A double spend resolution requires a majority of votes received. Double spend detection and resolution may happen regardless of how many votes the transaction has received, so they may happen even if the transaction was confirmed with a quorum.
 
-Users should understand what "confirmed" means for a transaction, and what a transaction's confirmation weight and quorum are, so that they can adjust their behavior depending on the risk they face, and potentially wait for a higher confirmation weight.
+
+### SUMMARY
+
+A node treats a transaction as confirmed if the send block is received and the associated receive block is created by the node, and if the number of votes (/ confirmation weight) of the send (TODO: or of the receive?) block is at least 1 / 16 from the maximum voting weight (133 millions), not just from the voting weight of the representatives which are online; the 1 / 16 confirmation weight is called "confirmation quorum". This confirmation quorum is required as a proof that the node is receiving data from representatives, else it may be cut off from the network; still, the node may be cut off from the network right after receiving the confirmation quorum.
+
+When a transaction is confirmed, it's saved in the local ledger and the user sees it in the wallet, therefore thinking that it's "confirmed".
+
+A confirmed transaction is not necessarily final / irreversible, and can still be reverted by a double spend resolution. Double spend detection and resolution may happen regardless of how many votes the transaction has received, so they may happen even if the transaction was confirmed with a quorum. If a transaction is reverted, the user would see the transaction disappearing from the wallet.
+
+The small required confirmation quorum is what gives Nano its very low confirmation time.
+
+
+
+### CONFIRMATION FLOW
 
 The sender sends X nano by creating and signing a send block; the sender's new account balance is included in the block. The send is broadcast through the network.
 
@@ -32,12 +44,6 @@ In order to accumulate the voting weight of a representative, the representative
 
 In order to accumulate the voting weight of a representative, the representative's voting weight must be stored for a minimum time in the local ledger. If this time hasn't passed, the representative's voting weight which is hardcoded in the wallet is used. TODO: Is this implemented? This ensures that the voting weight is not quickly moved around from representative to representative to make it appear as if there are a lot of representatives (with large voting weights) which have signed a block in good faith.
 
-Currently, a node treats a transaction as confirmed if the send block is received and the associated receive block is created by the node, and if the number of votes (/ confirmation weight) of the send (TODO: or of the receive?) block is at least 1 / 16 from the maximum voting weight (133 millions), not just from the voting weight of the representatives which are online; the 1 / 16 confirmation weight is called "confirmation quorum". This confirmation quorum is required as a proof that the node is receiving data from representatives, else it may be cut off from the network; still, the node may be cut off from the network right after receiving the confirmation quorum.
-
-When a transaction is confirmed, it's saved in the local ledger and the user sees it in the wallet, therefore thinking that it's "confirmed". A confirmed transaction is not necessarily final / irreversible, and can still be reverted by a double spend resolution. If a transaction is reverted, the user would see the transaction disappearing from the wallet.
-
-The small required confirmation quorum is what gives Nano its very low confirmation time.
-
 
 
 ### DOUBLE SPEND DETECTION AND RESOLUTION
@@ -51,6 +57,8 @@ A double spend is detected when a node receives at least 2 different (signed) bl
 When a double spend is detected by a node, the node adds up the votes from the representatives who have signed the blocks involved in the detected double spend, waiting for the votes for maximum 1 minute, or until the double spend resolution quorum is achieved.
 
 A double spend resolution means that the node keeps the block (involved in the double spend) which has over 50% votes from the maximum voting weight (133 millions), or has the majority of the received votes after 1 minute (but only if it has at least 1 / 16 votes from the maximum voting weight). If neither block has at least 1 / 16 votes from the maximum voting weight, both blocks are discarded and the node tries to synchronize from the network.
+
+A double spend resolution may revert a confirmed transaction. Double spend detection and resolution may happen regardless of how many votes the transaction has received, so they may happen even if the transaction was confirmed with a quorum. If a transaction is reverted, the user would see the transaction disappearing from the wallet.
 
 A double spend detection and resolution may happen only within 1 minute after the first block is received. TODO: Is this block cementing?
 
