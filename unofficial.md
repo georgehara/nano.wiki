@@ -14,9 +14,9 @@ This document contains what's missing from the official documentation, and is an
 
 ## CONFIRMATION PROCESS
 
-SUMMARY: To confirm a transaction, a confirmation quorum of 1 / 16 (from the maximum voting weight) is required. A double spend resolution can revert a confirmed transaction. Double spend detection doesn't require votes. A double spend resolution requires a majority of votes received. Double spend detection and resolution may happen regardless of how much the confirmation weight of the transaction is, so they may happen even if the transaction was confirmed with a quorum.
+SUMMARY: To confirm a transaction, a confirmation quorum of 1 / 16 (from the maximum voting weight) is required. A double spend resolution can revert a confirmed transaction. Double spend detection doesn't require votes. A double spend resolution requires a majority of votes received. Double spend detection and resolution may happen regardless of how many votes the transaction has received, so they may happen even if the transaction was confirmed with a quorum.
 
-Users should understand what "confirmed" means for a transaction, and what a transaction's confirmation weight is, so that they can adjust their behavior depending on the risk they face, and potentially wait for a higher confirmation weight.
+Users should understand what "confirmed" means for a transaction, and what a transaction's confirmation weight and quorum are, so that they can adjust their behavior depending on the risk they face, and potentially wait for a higher confirmation weight.
 
 The sender sends X nano by creating and signing a send block; the sender's new account balance is included in the block. The send is broadcast through the network.
 
@@ -32,23 +32,27 @@ In order to accumulate the voting weight of a representative, the representative
 
 In order to accumulate the voting weight of a representative, the representative's voting weight must be stored for a minimum time in the local ledger. If this time hasn't passed, the representative's voting weight which is hardcoded in the wallet is used. TODO: Is this implemented? This ensures that the voting weight is not quickly moved around from representative to representative to make it appear as if there are a lot of representatives (with large voting weights) which have signed a block in good faith.
 
-Currently, a node treats a transaction as confirmed if the send block is received and the associated receive block is created, and if the confirmation weight of the send (TODO: or the receive) block is at least 1 / 16 from the maximum voting weight (133 millions), not just from the voting weight of the representatives which are online; this minimum confirmation weight is called "confirmation quorum". This confirmation quorum is required as a proof that the node is receiving data from representatives, else it may be cut off from the network; still, the node may be cut off from the network right after receiving the confirmation quorum.
-
-This small required confirmation quorum is what gives Nano its reputation of confirming transactions very quickly.
+Currently, a node treats a transaction as confirmed if the send block is received and the associated receive block is created by the node, and if the number of votes (/ confirmation weight) of the send (TODO: or of the receive?) block is at least 1 / 16 from the maximum voting weight (133 millions), not just from the voting weight of the representatives which are online; the 1 / 16 confirmation weight is called "confirmation quorum". This confirmation quorum is required as a proof that the node is receiving data from representatives, else it may be cut off from the network; still, the node may be cut off from the network right after receiving the confirmation quorum.
 
 When a transaction is confirmed, it's saved in the local ledger and the user sees it in the wallet, therefore thinking that it's "confirmed". A confirmed transaction is not necessarily final / irreversible, and can still be reverted by a double spend resolution. If a transaction is reverted, the user would see the transaction disappearing from the wallet.
+
+The small required confirmation quorum is what gives Nano its very low confirmation time.
 
 
 
 ### DOUBLE SPEND DETECTION AND RESOLUTION
 
+A double spend is an attempt to spend an amount of cryptocurrency multiple times in order for the paying account to appear to have a larger / infinite balance.
+
 Because the required confirmation quorum is small (1 / 16), below the majority, something is needed to compensate the risk of double spends: double spend detection and resolution. Even if the required quorum were to be over 50%, double spends would still be possible; see the "TWO QUORUMS ATTACK".
 
 A double spend is detected when a node receives at least 2 different (signed) blocks which contain the same value in the "Previous" field (which represents the hash of the previous block processed by the sender).
 
-When a double spend is detected by a node, the node adds up the votes from the representatives who have signed the blocks involved in the detected double spend, waiting for the votes for maximum 1 minute, until the double spend resolution quorum is achieved.
+When a double spend is detected by a node, the node adds up the votes from the representatives who have signed the blocks involved in the detected double spend, waiting for the votes for maximum 1 minute, or until the double spend resolution quorum is achieved.
 
-A double spend resolution means that the node keeps the block (involved in the double spend) which has over 50% votes from the maximum voting weight, or has the majority of the received votes after 1 minute (but only if it has at least 1 / 16 votes from the maximum voting weight). If neither block has at least 1 / 16 votes from the maximum voting weight, both blocks are discarded and the node tries to synchronize from the network.
+A double spend resolution means that the node keeps the block (involved in the double spend) which has over 50% votes from the maximum voting weight (133 millions), or has the majority of the received votes after 1 minute (but only if it has at least 1 / 16 votes from the maximum voting weight). If neither block has at least 1 / 16 votes from the maximum voting weight, both blocks are discarded and the node tries to synchronize from the network.
+
+A double spend detection and resolution may happen only within 1 minute after the first block is received. TODO: Is this block cementing?
 
 --
 
@@ -74,7 +78,7 @@ For more general information on this problem, see https://en.wikipedia.org/wiki/
 
 Q: What would happen if a double spend were to occur months later?
 
-A: The second block of the double spend would be rejected because a double spend detection and resolution may happen only within 1 minute after the first block is received. TODO: Is this block cementing?
+A: The second block of the double spend would be rejected because a double spend detection and resolution may happen only within 1 minute after the first block is received.
 
 However, let's presume that the second block is accepted and a double spend resolution starts. Let's also presume that the attacker has acquired enough votes to cover the double spend resolution quorum. This is a gameover scenario for any cryptocurrency because a single entity controls the entire quorum (either for confirmation or double spend resolution). The "TWO QUORUMS ATTACK" is cheaper to execute.
 
@@ -231,7 +235,7 @@ This attack involves an attacker who double spends to an account he controls and
 
 This attack can work only in combination with a "NETWORK TRAFFIC FILTER ATTACK", where the attacker highjacks the network traffic of the victim, since it's not encrypted, and removes from it whatever blocks he needs to hide from both the in and out traffic. The attacker would also have to highjack the network traffic of all the representatives, effectively splitting the representative voting weight in two equal isolated groups.
 
-In order for this attack to succeed, it's necessary to have A >= 2 * Q - 100, since he can vote with A votes for both blocks of the double spend. "A" is the attacker's voting weight (as percentage from the maximum voting weight), and "Q" is the transaction confirmation quorum (= the confirmation weight percentage from the maximum voting weight, which the victim requires in order to consider a transaction as confirmed). This equation is for an ideal case since in reality the voting weight of the representatives isn't perfectly splitable in two.
+In order for this attack to succeed, it's necessary to have A >= 2 * Q - 100, since he can vote with A votes for both blocks of the double spend. "A" is the attacker's voting weight (as percentage from the maximum voting weight), and "Q" is the transaction confirmation quorum (as percentage from the maximum voting weight, which the victim requires in order to consider a transaction as confirmed). This equation is for an ideal case since in reality the voting weight of the representatives isn't perfectly splitable in two.
 
 If this condition is not fulfilled, the attacker can't create two quorums, one for each of the blocks of his double spend.
 
