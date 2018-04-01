@@ -262,7 +262,7 @@ SOLUTION: The majority of the received votes must never be used to resolve a dou
 
 In order to make this attack absurdly expensive, the confirmation quorum and the double spend resolution quorum have to be at least a supermajority (65%) from the maximum voting weight (133 millions). The confirmation quorum and the double spend resolution quorum should be equal.
 
-Reverting all the blocks involved in a double spend, regardless of their votes, would, perhaps, be a cleaner solution.
+Discarding all the blocks involved in a double spend, regardless of their votes, would, perhaps, be a cleaner solution.
 
 
 
@@ -726,7 +726,7 @@ Q: How can a user know when a full network propagation has completed?
 
 Q: Does every node ask for a vote separately when they see a fork and wait for 1 minute?
 
-Q: When is the vote of a node reverted?
+Q: When is the vote of a node reverted (/ switched)?
 
 
 
