@@ -182,6 +182,8 @@ These attacks can be applied to any cryptocurrency which uses voting; some also 
 
 In order to make all the attacks listed here become absurdly expensive, the confirmation quorum and the double spend resolution quorum must be, by default, at least a supermajority (65%) of the maximum voting weight (133 millions). The votes should be coming from several representatives in order to mitigate the effects of hacked representatives.
 
+In the case of a double spend, if a block involved in the double spend had already reached a supermajority when the double spend is detected, it must be kept (not discarded).
+
 The representatives must always use a supermajority confirmation quorum in order to make it absurdly difficult for an attacker to split the ledger (see TWO QUORUMS ATTACK).
 
 Online services can use a supermajority quorum without visibly affecting the speed of their services because the waiting time would be just a few (tens of) seconds longer (than for a low confirmation quorum).
@@ -511,6 +513,20 @@ Aside from this, a counter must be stored in each account, and the account must 
 Hash performance should be in the millions per second, so performance by using a hash should be far greater than having to store a counter for each block. Saving a counter would require accessing a separate database page, and this may take milliseconds.
 
 Block chaining and traversal are also simpler because a hash doesn't require a separate saving, like a counter needs, saving which has its own risks.
+
+
+
+## DISCARDING DOUBLE SPEND BLOCKS
+
+Q: Why aren't all the blocks involved in a double spend discarded? Why is one kept?
+
+A: Let's say that an attacker wants to get a service from a victim, but doesn't want to pay for it. The attacker makes the payment, as required by the victim. The victim provides the service. The attacker double spends in order to invalidate the original payment.
+
+If one block of the double spend is kept, it's most likely that the block with the original payment would be kept because it had time to propagate through the network. This means that the victim gets paid.
+
+If all the blocks involved in a double spend would be discarded, the attacker could double spend a bit later and force the block with the original payment to be discarded as well. This means that the victim would not get paid.
+
+The disadvantage of keeping one block and having to vote to solve the double spend could be that the network is more exposed to DDOS attacks where an attacker could force the network to send around a lot of messages with votes (especially if vote switching is involved).
 
 
 
