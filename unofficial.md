@@ -264,8 +264,6 @@ SOLUTION: The majority of the received votes must never be used to resolve a dou
 
 In order to make this attack absurdly expensive, the confirmation quorum and the double spend resolution quorum have to be at least a supermajority (65%) from the maximum voting weight (133 millions). The confirmation quorum and the double spend resolution quorum should be equal.
 
-Discarding all the blocks involved in a double spend, regardless of their votes, would, perhaps, be a cleaner solution.
-
 
 
 ### TWO QUORUMS ATTACK
