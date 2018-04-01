@@ -148,7 +148,6 @@ It's safe to update (in the wallet) the hardcoded voting weights of the represen
 
 The hardcoded voting weights will always include the voting weights of the non-official representatives, so even if the voting weights of the official representatives become 0, the wallet will still be able to bootstrap securely based on most of the voting weight possible.
 
-
 See "SECURELY ACQUIRING THE VOTING WEIGHTS" for a way to make bootstrapping even more secure.
 
 ***
@@ -177,7 +176,35 @@ However, for a 50% quorum, that's all the attacker needs. The higher the quorum 
 
 These attacks can be applied to any cryptocurrency which uses voting; some also require a low quorum (either for confirmation or double spend resolution). The "TWO QUORUMS ATTACK" doesn't require a low confirmation quorum.
 
-SOLUTION: In order to make all the attacks listed here become absurdly expensive, the confirmation quorum and the double spend resolution quorum must be at least the supermajority (65%) of the maximum voting weight (133 millions).
+
+
+### GENERAL SOLUTION FOR ATTACKS
+
+In order to make all the attacks listed here become absurdly expensive, the confirmation quorum and the double spend resolution quorum must be, by default, at least a supermajority (65%) of the maximum voting weight (133 millions). The votes should be coming from several representatives in order to mitigate the effects of hacked representatives.
+
+The representatives must always use a supermajority confirmation quorum in order to make it absurdly difficult for an attacker to split the ledger (see TWO QUORUMS ATTACK).
+
+Online services can use a supermajority quorum without visibly affecting the speed of their services because the waiting time would be just a few (tens of) seconds longer (than for a low confirmation quorum).
+
+A wallet should show "CONFIRMED" next to a received payment, when a supermajority confirmation quorum is reached and a double spend resolution is no longer possible (after 1 minute).
+
+In order to keep a low transaction confirmation time where it matters, like when paying at a physical shop, a wallet should show "GOOD FOR COFFEE" next to a received small payment when the conditions for "CONFIRMED" are not yet met.
+
+Developers should use the "FulfillsConfirmationWeight" API method to check if the current confirmation weight of a transaction fulfills a custom confirmation quorum.
+
+--
+
+Q: Would choosing a supermajority (> 65%) as the confirmation quorum affect the performance?
+
+A: Practically not at all.
+
+There are two aspects of performance: transactions per second, confirmation time. The first would not be affected at all, but the second would be longer for the transactions which wait for a supermajority.
+
+For small to medium payments there is no need to wait for a supermajority confirmation quorum because a "NETWORK TRAFFIC FILTER ATTACK" would not be profitable for the attacker.
+
+For large payments, a supermajority confirmation quorum can be used without problems because the necessary waiting time would usually be measured in (tens of) seconds. In fact, the waiting time would be less than the time that a double spend resolution takes (which is 1 minute). In any case, large payments don't require performance, they require safety.
+
+The only potential issue for a supermajority is the uptime of enough representatives that can form the supermajority quickly enough.
 
 
 
@@ -420,30 +447,6 @@ A: The most concerning attack, regarding to the possibility of tricking people a
 Highjacking a node's network traffic isn't easy, but it's far more plausible than highjacking it for the intended victim and for all the representatives (that's needed for the "TWO QUORUMS ATTACK").
 
 When the users will be able to choose a supermajority (> 65%) as the confirmation quorum, this type of attack will be absurdly expensive both in the necessary voting weight (> 30%) and in the necessary resources required to highjacking and filter the network traffic of many geographically-distributed nodes.
-
---
-
-Q: Would choosing a supermajority (> 65%) as the confirmation quorum affect the performance?
-
-A: Practically not at all.
-
-There are two aspects of performance: transactions per second, confirmation time. The first would not be affected at all, but the second would be longer for the transactions which wait for a supermajority.
-
-For small to medium payments there is no need to wait for a supermajority confirmation quorum because a "NETWORK TRAFFIC FILTER ATTACK" would not be profitable for the attacker.
-
-For large payments, a supermajority confirmation quorum can be used without problems because the necessary waiting time would usually be measured in (tens of) seconds. In fact, the waiting time would be less than the time that a double spend resolution takes (which is 1 minute). In any case, large payments don't require performance, they require safety.
-
-The only potential issue for a supermajority is the uptime of enough representatives that can form the supermajority quickly enough.
-
---
-
-Q: How should the option of choosing a supermajority confirmation quorum (> 65%) be presented to users?
-
-A: Users would see in the wallet what the current confirmation weight of a transaction is: minimum (like it is now), majority (> 50%), supermajority (> 65%).
-
-Users can then decide when the transaction is final for them, although they should still wait the 1 minute which is necessary to finish a double spend resolution. This process should be automatic because users don't know the technical details.
-
-For developers, this is in the form of the "FulfillsConfirmationWeight" API method.
 
 
 
