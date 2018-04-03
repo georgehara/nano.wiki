@@ -616,6 +616,8 @@ Light nodes can ask the network to get a snapshot created by a specific audit no
 
 It should be fine for a light node to ask the snapshots even several times a day, because the snapshots are retrieved from the network, not directly from the audit nodes, so the consumed bandwidth would be small compared to the total.
 
+A slight problem is that a light node which verifies the stream files of an audit node must keep the frontiers from the ledger of that audit node. This is because each stream file may access different accounts, so there is no continuity in the frontiers that are present in the stream files.
+
 This process is secure because each snapshot is signed by the audit node which created it.
 
 People who want to help maintain the integrity of the network can run audit nodes.
