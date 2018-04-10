@@ -294,6 +294,16 @@ SOLUTION: A supermajority (> 65%) confirmation quorum would make this attack abs
 
 Even if the attacker were to have a supermajority confirmation quorum by himself, he would still have to combine this attack with a "NETWORK TRAFFIC FILTER ATTACK" because otherwise the victim could detect a double spend.
 
+--
+
+Q: With a confirmation quorum below 50%, does the attacker need a negative voting weight?
+
+Below 50% the attacker may be able to create more than 2 quorums, depending on how low the quorum is.
+
+If the quorum is 1% and the attacker has 1%, the number of isolated quorums that the attacker can create is unlimited because he controls the whole quorum, so he can vote differently for every node from the network.
+
+If the quorum is 5% and the attacker has 1%, the maximum number of quorums that he can create is (100 - 1) / (5 - 1) = 24.
+
 
 
 ## TIMING ATTACKS
