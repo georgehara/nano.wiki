@@ -302,7 +302,7 @@ Below 50% the attacker may be able to create more than 2 quorums, depending on h
 
 If the quorum is 1% and the attacker has 1%, the number of isolated quorums that the attacker can create is unlimited because he controls the whole quorum, so he can vote differently for every node from the network.
 
-If the quorum is 5% and the attacker has 1%, the maximum number of quorums that he can create is (100 - 1) / (5 - 1) = 24.
+If the quorum is 5% and the attacker has 1%, the maximum number of quorums that he can create is (100% - 1%) / (5% - 1%) = 24.
 
 
 
