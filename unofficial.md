@@ -177,6 +177,23 @@ However, for a 50% quorum, that's all the attacker needs. The higher the quorum 
 These attacks can be applied to any cryptocurrency which uses voting; some also require a low quorum (either for confirmation or double spend resolution). The "TWO QUORUMS ATTACK" doesn't require a low confirmation quorum.
 
 
+### LEDGER SPLIT
+
+Unlike cryptocurrencies which have a single global ledger, in Nano each node has its own ledger.
+
+Because the network (both Internet and Nano) is working asynchronously, the ledgers can differ significantly among the nodes, and can present unreconcilable accounting realities to their users and to the nodes which bootstrap from them. This is known as a split ledger.
+
+The Nano network can't function as a whole if there is a ledger split. If there is a ledger split, in order for the network to work again as a whole, some nodes would have to discard their ledgers and download them from elsewhere, by bootstrapping from other nodes. However, doing so means losing their known account balances, which may mean that some financial losses may be incurred by the users who have relied on these nodes for transaction confirmations.
+
+To understand a ledger split, consider a shop which treats a block as confirmed, but a double spend occurs and the representatives choose to keep the other block of the double spend. This can happen because the shop's node is attacked or because the shop's network gets disconnected before it detects a double spend. At that point, the ledger is split between the shop and the representatives.
+
+After such a moment, the representatives would not sign a send block from the shop because they have a different frontier for the shop's account. The only way for the shop to continue to use its account is to discard its ledger and bootstrap from a ledger that the representatives use. But this means discarding the last payment received by the shop.
+
+It is critical that the ledgers of the representatives are as similar as possible. This is because only the representatives vote to confirm transactions, and they do so according to their ledgers, so their ledgers are the "correct" ones for the entire network.
+
+In order to minimize the possibility of ledger splits, the confirmation quorum should be a supermajority from the maximum voting weight (133 millions). See the "TWO QUORUMS ATTACK" to understand why this should be done.
+
+
 
 ### GENERAL SOLUTION FOR ATTACKS
 
