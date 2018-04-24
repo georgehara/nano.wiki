@@ -649,9 +649,11 @@ A snapshot is very small, especially if it contains only the information about t
 
 All nodes cache the received snapshots, after validating the signatures.
 
-A light node can ask the network to get a snapshot created by a specific audit node. The audit nodes are not asked directly for snapshots, in order to save their bandwidth. The light node can repeat this for several random audit nodes, possibly even for the majority of them, and compare the voting weights. The voting weights from the used snapshots should be close enough; it's very unlikely that they are identical. The used snapshots should be younger than a few days.
+A light node can ask the network to get the snapshots created by several random audit nodes, possibly even by the majority of them, and compare their voting weights. The voting weights from the used snapshots should be close enough; it's very unlikely that they are identical, but this isn't crucial. The used snapshots should be younger than a few days. The audit nodes are not asked directly for snapshots, in order to save their bandwidth.
 
-It should be fine for a light node to ask the snapshots even several times a day, because the snapshots are retrieved from the network, not directly from the audit nodes, so the consumed bandwidth would be small compared to the total netwrok traffic.
+A light node should ask the snapshots only once a day in order to limit the network traffic. Since the voting weights will change little in such a small time interval, this is fine to do.
+
+A light node which wants to verify a snapshot up to the genesis block, would have to verify the stream files.
 
 --
 
