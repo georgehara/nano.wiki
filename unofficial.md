@@ -615,17 +615,31 @@ PROBLEM: Having custom data in a block might become a problem if the block is se
 
 ## SECURELY ACQUIRING THE VOTING WEIGHTS
 
-SUMMARY: Each audit node should stream its entire ledger to files, and chain them with hashes. This mechanism has two functions: the ability to verify the integrity of the ledger by downloading only the difference from the last known point, and voting weights snapshots for light nodes.
+SUMMARY: Each audit node should stream its entire ledger history to files, and chain them with hashes. This mechanism has two functions: the ability to verify the integrity of the ledger by downloading only the difference from the last known point, and voting weights snapshots for light nodes.
 
-Currently, audit nodes keep the entire transaction history, from the genesis block.
+Audit nodes keep the entire transaction history, from the genesis block.
 
 (Genesis block: https://raiblocks.net/account/index.php?acc=xrb_3t6k35gi95xu6tergt6p69ck76ogmitsa8mnijtpxm9fkcm736xtoncuohr3 )
 
-All the blocks received by the audit node have to be appended to a stream file. Only the committed frontier blocks have to be appended in order to ensure that there are no block gaps, gaps which would make it impossible to verify all the blocks up to the genesis block by using only the file.
+All the blocks received by an audit node have to be appended to a stream file. Only the committed frontier blocks have to be appended in order to ensure that there are no block gaps, gaps which would make it impossible to verify all the blocks up to the genesis block by using only the stream files.
 
 A file should contain a fixed number of blocks, in order to manage its size, and should be hashed when full. When a file is full, the next one is started.
 
 The hash of each file must start with the hash of the previous file, so as to chain the files and hashes. This way, no proof of work is required for later verification.
+
+Anyone can download the files and their hashes, starting from the last known point (which could be 0). This way, anyone can verify the integrity of the ledger by downloading only the difference from the last known point; the data from the same audit node must be used.
+
+A node which verifies the stream files of an audit node must keep the frontiers from the ledger of that audit node, so that it can verify the blocks from the next stream file. This is because each stream file may access different accounts, so there is no source account continuity in the blocks that are present in consecutive stream files.
+
+The identities (/ public keys) of the audit nodes are mostly static, so they can be hardcoded in the wallets without issues. Perhaps users should be able to add to their wallets the public keys of the audit nodes that they want to use.
+
+People who want to help maintain the integrity of the network can run audit nodes.
+
+The streaming should be done on a dedicated SSD in order to preserve the audit node's performance.
+
+
+
+### VOTING WEIGHT SNAPSHOTS
 
 When a file is hashed, a snapshot of the voting weights it created, signed and broadcast. A snapshot should include the creation time.
 
@@ -635,21 +649,9 @@ A snapshot is very small, especially if it contains only the information about t
 
 All nodes cache the received snapshots, after validating the signatures.
 
-The streaming should be done on a dedicated SSD in order to preserve the audit node's performance.
+A light node can ask the network to get a snapshot created by a specific audit node. The audit nodes are not asked directly for snapshots, in order to save their bandwidth. The light node can repeat this for several random audit nodes, possibly even for the majority of them, and compare the voting weights. The voting weights from the used snapshots should be close enough; it's very unlikely that they are identical. The used snapshots should be younger than a few days.
 
-Anyone can download the files and their hashes, starting from the last known point (which could be 0). This way, anyone can verify the integrity of the ledger by downloading only the difference from the last known point; the data from the same audit node must be used.
-
-Light nodes can ask the network to get a snapshot created by a specific audit node. The audit nodes are not asked directly for snapshots, in order to save their bandwidth. The light nodes can repeat this for several random audit nodes and compare the voting weights; these should be close enough, it's very unlikely that they are identical. A snapshot should be younger than 1 day.
-
-It should be fine for a light node to ask the snapshots even several times a day, because the snapshots are retrieved from the network, not directly from the audit nodes, so the consumed bandwidth would be small compared to the total.
-
-A slight problem is that a light node which verifies the stream files of an audit node must keep the frontiers from the ledger of that audit node, so that it can replay the blocks from the next stream file. This is because each stream file may access different accounts, so there is no continuity in the frontiers that are present in the stream files.
-
-This process is secure because each snapshot is signed by the audit node which created it.
-
-People who want to help maintain the integrity of the network can run audit nodes.
-
-The wallets must contain the public keys of the audit nodes. Users should be able to add to their wallets the public keys of the audit nodes that they want to use.
+It should be fine for a light node to ask the snapshots even several times a day, because the snapshots are retrieved from the network, not directly from the audit nodes, so the consumed bandwidth would be small compared to the total netwrok traffic.
 
 --
 
@@ -685,7 +687,7 @@ Creating a fake ledger by reverting a copy of the real ledger to a past state do
 
 However, the attacker would be able to control enough voting weight to cover the confirmation quorum only if he had already controlled it at the moment from the past where the ledger was reverted. If the confirmation quorum were a supermajority (> 65%), then the attacker must have controlled in the past the supermajority of the voting weight. This is a gameover scenario for any cryptocurrency because a single entity controls the entire confirmation quorum (or double spend resolution quorum).
 
-This means that this attack would be even more expensive than acquiring a voting weight over 30% from the maximum voting weight (133 millions) while trying to execute a "TWO QUORUMS ATTACK" in the real ledger.
+This means that this attack would be even more expensive than acquiring a voting weight over 30% from the maximum voting weight (133 millions) while trying to execute a "TWO QUORUMS ATTACK" in the real ledger. Why? Because the current representatives would not vote in the fake ledger since they have different accounts frontiers.
 
 
 
