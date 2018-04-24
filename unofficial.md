@@ -655,6 +655,8 @@ A light node should ask the snapshots only once a day in order to limit the netw
 
 A light node which wants to verify a snapshot up to the genesis block, would have to verify the stream files.
 
+Is all this better than just harcoding the voting weights in the wallets? On one hand, it's better because the voting weights are updated often, on the other hand it's not because it adds a lot of complexity. Still, since only the ledger differences have to be verified, nodes that are not online all the time can verify the entire history much easier (especially in the future, when the history will be huge).
+
 --
 
 Q: How would this provide security if a dishonest audit node creates a fake ledger and therefore controls the confirmation quorum?
