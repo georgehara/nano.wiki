@@ -615,7 +615,9 @@ PROBLEM: Having custom data in a block might become a problem if the block is se
 
 ## DISTRIBUTED VOTING WEIGHTS ACQUISITION
 
-The following is a mechanism to obtain the voting weights of the representatives, using consensus rather than cryptographic proofs that are verifiable up to the genesis block.
+SUMMARY: This is a mechanism which minimizes the influence of a central point of failure in the acquisition of the voting weights of the representatives. Currently, the voting weights of the representatives are hardcoded in the wallet.
+
+This mechanism allows a node to obtain the voting weights of the representatives, using consensus rather than cryptographic proofs that are verifiable up to the genesis block.
 
 This mechanism is particularly important for light nodes, nodes which need to be able to bootstrap very quickly. A light node would not need to download the frontiers of all the accounts from the network, it only needs the frontiers of the accounts that it uses (mainly, its own).
 
