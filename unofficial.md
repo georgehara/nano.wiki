@@ -615,43 +615,55 @@ PROBLEM: Having custom data in a block might become a problem if the block is se
 
 ## DISTRIBUTED VOTING WEIGHTS ACQUISITION
 
-The following is a method to obtain the voting weights of the representatives, using consensus rather than cryptographic proofs.
+The following is a mechanism to obtain the voting weights of the representatives, using consensus rather than cryptographic proofs that are verifiable up to the genesis block.
 
-Let's choose a value N as the number of representatives whose voting weights we want to know. Let's say that N = 100.
+This mechanism is particularly important for light nodes, nodes which need to be able to bootstrap very quickly. A light node would not need to download the frontiers of all the accounts from the network, it only needs the frontiers of the accounts that it uses (mainly, its own).
 
-Let's say that VM is 1 / N from the maximum voting weight (133 millions).
+Let's choose a value N as the largest number of representatives whose voting weights we want to know. Let's say that N = 100.
 
-Every representative with a voting weight above VM has to create a snapshot of the voting weights of the top N representatives from its ledger; the top is determined by sorting the representatives by voting weight.
+Let's say that SV = 1 / N from the maximum voting weight (133 millions).
 
-The snapshot is created daily, signed and broadcast. Rebroadcasts have to be done only for the snapshots created by the representatives with a voting weight above VM, to minimize the potential network spamming attacks from representatives which don't qualify for creating snapshots.
+Every representative with a voting weight above SV has to create a snapshot of the voting weights of the top N representatives from its ledger; the top is determined by sorting the representatives by voting weight, in descending order.
 
-Because N is small, a snapshot is also small. To identify a representative, 32 bytes are required. The account balance of the representative requires 8 bytes. The size of a snapshot is about (32 + 8) * 100 = 4 KB.
+The snapshot is created once a day, signed and broadcast. Rebroadcasts have to be done only for the snapshots created by the representatives with a voting weight above SV, to minimize the potential network spamming attacks from representatives which don't qualify for creating snapshots.
 
-Each node accumulates these snapshots into a single snapshot blob. The size of a snapshot blob is about 4 KB * 100 = 400 KB.
+Because N is small, a snapshot is also small. To identify a representative, 32 bytes are required. The voting weight requires 8 bytes, but this could be reduced to 4 because approximations are fine. The size of a snapshot is about (32 + 8) * 100 = 4 KB.
+
+Each node accumulates these snapshots, one from each representative, into a single snapshot blob. The size of a snapshot blob is about 4 KB * 100 = 400 KB.
 
 A node can request a snapshot blob from any of its peers. Since the blob contains the signatures of the creators of each snapshot, it's fine to request the blob from a single peer.
 
-A node should cache the last valid snapshot blob. When the node has no cached snapshot blob, the information which is harcoded into the wallet is used for validation.
+A node has to cache the last valid snapshot blob. When a node has no cached snapshot blob, the voting weight distribution which is harcoded into the wallet is used instead.
 
 A snapshot has to be validated:
 * The sum of the voting weights must be below the maximum (133 millions).
 
 The snapshot blob has to be validated:
-* The number of snapshots from a blob may not be above N.
-* The signature of each snapshot must have been created by a representative which is known to the validating node.
-* The sum of the voting weights of the creators of all the snapshots, known to the validating node, must be above a supermajority (65%).
+* The number of snapshots from the blob may not be above N.
+* The signature of each snapshot from the blob must have been created by a representative which is known to the node, either from the last cached snapshot blob or from the hardcoded wallet data.
+* The sum of the voting weights of the creators of all the snapshots from the blob, creators known to the node, must be above a majority threshold MT; it's preferable to have MT >= supermajority (65%).
 
-Since the snapshots from the snapshot blob will never be identical, as a way to handle the differences, a node must create an average voting weight for each representative from the snapshot blob.
+Since the snapshots from the snapshot blob will never be identical, in order to handle the differences, a node must create the voting weight distribution as an average voting weight for each representative from the snapshot blob.
 
-The average should be weighted by the voting weight of each creator of a snapshot. The average should be ordinal in order to avoid the effect of dramatic differences in just a few of the snapshots (for the same representative).
+The average should be weighted by the voting weight of each creator of a snapshot. The average should be ordinal in order to avoid the effect of dramatic differences in just a few of the snapshots from the same blob, for the same representative. Ordinal average means that the average of [1, 2, 1000] is 2.
 
-New representatives may be introduced to the validating node, if each of them is present in enough snapshots so that the sum of the voting weights of the representatives which have created the snapshots in which the new representatives are present, is above a supermajority (65%).
-
-A light node doesn't need to download the frontiers of all the accounts, it only needs the frontiers of the accounts that it uses (mainly, its own).
+New representatives may be introduced to the node, if each representative is present in enough snapshots so that the sum of the voting weights of the known representatives which have created the snapshots in which the new representatives are present, is above MT.
 
 
 
-## VALIDATING LEDGER DIFFERENCES
+### Potential problem
+
+If a node is offline for too long and the voting weight distribution that the node knows (either from the last cached data or from the hardcoded data) doesn't allow it to achieve the MT required for the validation of a snapshot blob, because in the meantime there may have been massive changes in the voting weight distribution, the node has to update the voting weight distribution from a trusted party, namely from the developers of the used wallet.
+
+Is this issue important? For most of the network it isn't because the representatives are online most of the time, so they aren't offline long enough for the voting weight distribution to change dramatically, change which could cause the representatives to become unable to validate new snapshot blobs.
+
+This issue could be avoided if the representatives keep a history of the snapshot blobs, and if a node could ask the snapshot blob from a particular day. This would allow a node to go through all the consecutive snapshot blobs starting from the last known snapshot blob, changing its known voting weight distribution little by little.
+
+It's important for the wallet software to guarantee that the voting weight distribution doesn't change dramatically between consecutive snapshot blobs. This would mean, for example, that every day less than 100% - MT of the voting weight may be moved around; otherwise, even representatives could become unable to validate consecutive snapshot blobs.
+
+
+
+## VERIFYING LEDGER DIFFERENCES UP TO GENESIS
 
 SUMMARY: Each audit node should stream its entire ledger history to files, and chain them with hashes. This mechanism has two functions: the ability to verify the integrity of the ledger by downloading only the difference from the last known point, and voting weights snapshots for light nodes.
 
