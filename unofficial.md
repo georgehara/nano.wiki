@@ -625,9 +625,9 @@ Let's choose a value N as the largest number of representatives whose voting wei
 
 Let's say that SV = 1 / N from the maximum voting weight (133 millions).
 
-Every representative with a voting weight above SV has to create a snapshot of the voting weights of the top N representatives from its ledger; the top is determined by sorting the representatives by voting weight, in descending order.
+Every representative, which had a voting weight above SV in the past week, has to create a snapshot of the voting weights of the top N representatives from its ledger; the top is determined by sorting the representatives by voting weight, in descending order. The snapshot is created once a day, signed and broadcast.
 
-The snapshot is created once a day, signed and broadcast. Rebroadcasts have to be done only for the snapshots created by the representatives with a voting weight above SV, to minimize the potential network spamming attacks from representatives which don't qualify for creating snapshots.
+Rebroadcasts have to be done only for the snapshots created by the representatives which had a voting weight above SV in the past week, to minimize the potential network spamming attacks from malicious representatives.
 
 Because N is small, a snapshot is also small. To identify a representative, 32 bytes are required. The voting weight requires 8 bytes, but this could be reduced to 4 because approximations are fine. The size of a snapshot is about (32 + 8) * 100 = 4 KB.
 
@@ -661,7 +661,17 @@ Is this issue important? For most of the network it isn't because the representa
 
 This issue could be avoided if the representatives keep a history of the snapshot blobs, and if a node could ask the snapshot blob from a particular day. This would allow a node to go through all the consecutive snapshot blobs starting from the last known snapshot blob, changing its known voting weight distribution little by little.
 
-It's important for the wallet software to guarantee that the voting weight distribution doesn't change dramatically between consecutive snapshot blobs. This would mean, for example, that every day less than 100% - MT of the voting weight may be moved around; otherwise, even representatives could become unable to validate consecutive snapshot blobs.
+---
+
+Q: What would happen if the voting weight distribution were to change dramatically between consecutive snapshot blobs?
+
+A: Let's say, for example, that all the nodes from the network know that there are only two representatives: A with 90% of the voting weight, and B with 10% of the voting weight.
+
+Let's say that the entire voting weight of A is instantly moved from A to C. Now we have: A with 0% of the voting weight, B with 10% of the voting weight, C with 90% of the voting weight.
+
+All three representatives create snapshots and braodcast them. Because the network doesn't know that C has a voting weight above 1 / N, it doesn't broadcast its snapshot. However, even though A now has 0% voting weight, the network knows that it had 90% in the past week, so it broadcasts its snapshot.
+
+Now, any node from the network has snapshots from A and B, and their known voting weight is above MT, so their snapshots are accepted. This means that A gets 0% voting weight and C gets 90% voting weight.
 
 
 
@@ -692,6 +702,8 @@ The streaming should be done on a dedicated SSD in order to preserve the audit n
 
 
 ### VOTING WEIGHT SNAPSHOTS
+
+This has been superseded by "DISTRIBUTED VOTING WEIGHTS ACQUISITION".
 
 When a file is hashed, a snapshot of the voting weights it created, signed and broadcast. A snapshot should include the creation time.
 
