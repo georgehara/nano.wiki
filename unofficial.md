@@ -18,7 +18,7 @@ This document contains what's missing from the official documentation, and is an
 
 ### SUMMARY
 
-A node treats a transaction as confirmed if the number of votes (/ confirmation weight) of the send block is at least 1 / 16 from the maximum voting weight (133 millions), not just from the voting weight of the representatives which are online; the 1 / 16 confirmation weight is called "confirmation quorum".
+A node treats a transaction as confirmed if the number of votes (/ confirmation weight) of the send block is over 50% from the voting weight of the representatives which are online (with a minimum of 45% from the maximum voting weight - 133 millions). These are the default values, and can be changed in the configuration of a node's software. This confirmation weight is called "confirmation quorum".
 
 When a transaction is confirmed, it's saved in the local ledger and the user sees it in the wallet, therefore thinking that it's "confirmed". TODO: Is the receiver's wallet also waiting for the associated receive block to have the same confirmation quorum?
 
@@ -27,6 +27,20 @@ This small confirmation quorum is required as a proof that the node is receiving
 A confirmed transaction is not necessarily final / irreversible, and can still be reverted by a double spend resolution. Double spend detection and resolution may happen regardless of how many votes the transaction has received, so they may happen even if the transaction was confirmed with a quorum. If a transaction is reverted, the user would see the transaction disappearing from the wallet.
 
 The small required confirmation quorum is what gives Nano its very low confirmation time.
+
+
+
+### CONFIRMATION QUORUM CALCULATION
+
+The confirmation quorum is calculated as:
+
+max( voting weight of online representatives, online_weight_minimum ) * online_weight_quorom / 100
+
+You can find "online_weight_minimum" and "online_weight_quorom" in the configuration file of a node's software.
+
+The default values are 60 million votes for "online_weight_minimum", and 50% for "online_weight_quorom". At the minimum, in absolute terms, this makes the default confirmation quorum about 22% from the maximum voting weight (133 millions).
+
+While "online_weight_minimum" can be over the maximum voting weight (133 millions), the calculated confirmation quorum must be achievable, that is, must be below the maximum voting weight (133 millions).
 
 
 
@@ -52,7 +66,7 @@ In order to accumulate the voting weight of a representative, the representative
 
 A double spend is an attempt to spend an amount of cryptocurrency multiple times in order for the paying account to appear to have a larger / infinite balance.
 
-Because the required confirmation quorum is small (1 / 16), below the majority, something is needed to compensate the risk of double spends: double spend detection and resolution. Even if the required quorum were to be over 50%, double spends would still be possible; see the "TWO QUORUMS ATTACK".
+Because the required confirmation quorum is small, below the majority, something is needed to compensate the risk of double spends: double spend detection and resolution. Even if the required quorum were to be over 50%, double spends would still be possible; see the "TWO QUORUMS ATTACK".
 
 A double spend is detected when a node receives at least 2 different (signed) blocks which contain the same value in the "Previous" field (which represents the hash of the previous block processed by the sender).
 
@@ -389,7 +403,7 @@ A: Nano can become one of the most widely used cryptocurrencies. Like all the ot
 
 Q: What's the maximum performance of Nano?
 
-A: It's the maximum performance of enough representative nodes which can, at any time, form the confirmation quorum (currently 1 / 16) which is required to confirm transactions. This is good enough for small to medium payments.
+A: It's the maximum performance of enough representative nodes which can, at any time, form the confirmation quorum which is required to confirm transactions. This is good enough for small to medium payments.
 
 Large payments require a majority confirmation quorum (TODO: Not yet implemented) to confirm transactions, which is slower to achieve, but such payments don't require that much of a performance.
 
@@ -425,18 +439,6 @@ Representative nodes sign blocks before broadcasting them, thereby assigning to 
 
 
 
-## CONFIRMATION QUORUM
-
-Q: Is a transaction confirmed with over 50% of the online voting weight?
-
-A: No. The current transaction confirmation quorum is 1 / 16 from the maximum voting weight (133 millions), not just from the voting weight of the representatives which are online, but there are plans to expand this in the future to allow users to choose at least a majority quorum.
-
-Because the quorum is small, below the majority, something is needed to compensate: double spend detection and resolution.
-
-Even if the required quorum were over 50%, an attacker could still execute the "TWO QUORUMS ATTACK".
-
-
-
 ## VOTING
 
 Q: How are the voting nodes chosen?
@@ -459,7 +461,7 @@ Representative nodes whose voting weight is at least 0.1% do vote on any block t
 
 Q: Is there a reason to run a node which is not a representative?
 
-A: Non-representative nodes don't vote, they just balance the network traffic and forward all blocks.
+A: Non-representative nodes don't vote, they just load-balance the network traffic and forward all blocks.
 
 Running a node improves the performance and reliability of the network, so of double spend detections, so it helps maintain the ledger integrity.
 
