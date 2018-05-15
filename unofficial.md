@@ -34,7 +34,7 @@ The small required confirmation quorum is what gives Nano its very low confirmat
 
 The confirmation quorum is calculated as:
 
-max( voting weight of online representatives, online_weight_minimum ) * online_weight_quorom / 100
+`max( voting weight of online representatives, online_weight_minimum ) * online_weight_quorom / 100`
 
 You can find "online_weight_minimum" and "online_weight_quorom" in the configuration file of a node's software.
 
