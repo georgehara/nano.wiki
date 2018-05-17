@@ -22,11 +22,7 @@ A node treats a transaction as confirmed if the number of votes (/ confirmation 
 
 When a transaction is confirmed, it's saved in the local ledger and the user sees it in the wallet, therefore thinking that it's "confirmed". TODO: Is the receiver's wallet also waiting for the associated receive block to have the same confirmation quorum?
 
-This small confirmation quorum is required as a proof that the node is receiving data from representatives, else it may be cut off from the network; still, the node may be cut off from the network right after receiving the confirmation quorum.
-
 A confirmed transaction is not necessarily final / irreversible, and can still be reverted by a double spend resolution. Double spend detection and resolution may happen regardless of how many votes the transaction has received, so they may happen even if the transaction was confirmed with a quorum. If a transaction is reverted, the user would see the transaction disappearing from the wallet.
-
-The small required confirmation quorum is what gives Nano its very low confirmation time.
 
 
 
@@ -42,6 +38,10 @@ The default values are 60 million votes for "online_weight_minimum", and 50% for
 
 While "online_weight_minimum" can be over the maximum voting weight (133 millions), the calculated confirmation quorum must be achievable, that is, must be below the maximum voting weight (133 millions).
 
+These options allow users to adjust their confirmation expectations based on the risks they face.
+
+Should people use a supermajority confirmation quorum? Ideally, they should use a 100% confirmation quorum. The problem is that some representatives may be offline and unable to vote, so a quorum would not be reached. Some representatives may be offline on purpose, in order to make it impossible for transactions to achieve a quorum. So, the lower the quorum is, the more fault tolerant it is, but at the same time the more likely it is for a "TWO QUORUMS ATTACK" to succeed. A supermajority is a good balance for large transacted amounts, since an attack would be absurdly expensive, yet the confirmation quorum would be reached fast enough.
+
 
 
 ### CONFIRMATION FLOW
@@ -52,7 +52,7 @@ The receiver receives the send block, validates it, and creates and signs a rece
 
 As they spread through the network, the blocks (sends and receives) are signed by the representatives, thereby assigning to them their voting weight as (an equal number of) votes.
 
-A block is signed only by the representatives which have a minimum voting weight, else the representatives with smaller voting weights would waste too much network resources by broadcasting their signatures. Currently, the required minimum voting weight is 0.1% from the maximum voting weight (133 millions), not just from the voting weight of the representatives which are online.
+A block is signed only by the representatives which have a minimum voting weight, else the representatives with smaller voting weights would waste too much network resources by broadcasting their signatures. Currently, the required minimum voting weight is 0.1% from the online voting weight, not just from the voting weight of the representatives which are online.
 
 A random node receives blocks that are signed by various representatives. The signatures of the representatives are not stored because they would take too much space. The voting weights of the signing representatives are accumulated in a field called "confirmation weight" which is stored for each block; the number of signing representatives is incremented and also stored (TODO: The saving of this field is not implemented, but should be for the API method described below).
 
@@ -66,25 +66,23 @@ In order to accumulate the voting weight of a representative, the representative
 
 A double spend is an attempt to spend an amount of cryptocurrency multiple times in order for the paying account to appear to have a larger / infinite balance.
 
-Because the required confirmation quorum is small, below the majority, something is needed to compensate the risk of double spends: double spend detection and resolution. Even if the required quorum were to be over 50%, double spends would still be possible; see the "TWO QUORUMS ATTACK".
+Because the required confirmation quorum is below the supermajority, something is needed to compensate the risk of double spends: double spend detection and resolution. Even if the required quorum were to be over 50%, double spends would still be possible; see the "TWO QUORUMS ATTACK".
 
 A double spend is detected when a node receives at least 2 different (signed) blocks which contain the same value in the "Previous" field (which represents the hash of the previous block processed by the sender).
 
-When a double spend is detected by a node, the node adds up the votes from the representatives who have signed the blocks involved in the detected double spend, waiting for the votes for maximum 1 minute, or until the double spend resolution quorum is achieved.
+When a double spend is detected by a node, the node adds up the votes from the representatives who have signed the blocks involved in the detected double spend, waiting for the votes for a time limit, or until the double spend resolution quorum is achieved.
 
-A double spend resolution means that the node keeps the block (involved in the double spend) which has over 50% votes from the maximum voting weight (133 millions), or has the majority of the received votes after 1 minute (but only if it has at least 1 / 16 votes from the maximum voting weight). If neither block has at least 1 / 16 votes from the maximum voting weight, both blocks are discarded and the node tries to synchronize from the network.
+A double spend resolution means that the node keeps the block (involved in the double spend) which reaches the confirmation quorum. TODO: If neither block reaches the confirmation quorum, both blocks are discarded and the node tries to synchronize from the network.
 
 A double spend resolution may revert a confirmed transaction. Double spend detection and resolution may happen regardless of how many votes the transaction has received, so they may happen even if the transaction was confirmed with a quorum. If a transaction is reverted, the user would see the transaction disappearing from the wallet.
-
-A double spend detection and resolution may happen only within 1 minute after the first block is received. TODO: Is this block cementing?
 
 --
 
 Q: Why can transactions be rolled back?
 
-A: Transactions can be rolled back because they are confirmed with only a small number of votes, not with a majority of votes (as many people would expect). This makes Nano as fast as possible since nodes don't have to wait for a majority of votes.
+A: TODO: Will be removed in the future.
 
-(A majority confirmation quorum will be added in the future, as an option.)
+Transactions can be rolled back because they are confirmed without a majority of votes. This makes Nano as fast as possible since nodes don't have to wait for a majority of votes.
 
 This, however, amplifies the possibility of a double spend, so a double spend prevention mechanism is required. Nano has this mechanism.
 
@@ -102,29 +100,9 @@ For more general information on this problem, see https://en.wikipedia.org/wiki/
 
 Q: What would happen if a double spend were to occur months later?
 
-A: The second block of the double spend would be rejected because a double spend detection and resolution may happen only within 1 minute after the first block is received.
+A: The second block of the double spend would be rejected because a double spend detection and resolution may happen only within a time limit after the first block is received.
 
 However, let's presume that the second block is accepted and a double spend resolution starts. Let's also presume that the attacker has acquired enough votes to cover the double spend resolution quorum. This is a gameover scenario for any cryptocurrency because a single entity controls the entire quorum (either for confirmation or double spend resolution). The "TWO QUORUMS ATTACK" is cheaper to execute.
-
-
-
-### CUSTOM QUORUM
-
-Double spend detection is susceptible to some attacks because a node relies on other nodes to forward all blocks. To mitigate these attacks, in the future it will be possible for nodes to wait for a majority confirmation quorum.
-
-For this, there will be an API method which can check for a custom confirmation quorum, including: minimum (like it is now), majority (> 50%), supermajority (> 65%). This method will allow users to adjust their confirmation expectations based on the risks they face.
-
-The API method to check for a custom confirmation quorum is:
-
-`bool FulfillsConfirmationWeight( blockId, requiredTotalVotingWeight, requiredNumberOfSigningRepresentatives )`
-
-"requiredNumberOfSigningRepresentatives" behaves like a requirement to have M out of N signatures. A larger number ensures that the confirmation weight is distributed throughout the network (as opposed to a single representative with a very large voting weight), and it also mitigates the effect of representatives being hacked.
-
-The achieved confirmation quorum will be displayed by the wallet and block explorer.
-
-Should people use a majority or a supermajority? Ideally, they should use a 100% confirmation quorum. The problem is that some representatives may be offline and unable to vote, so a quorum would not be reached. Some representatives may be offline on purpose, in order to make it impossible for transactions to achieve a quorum. So, the lower the quorum is, the more fault tolerant it is, but at the same time the more likely it is for a "TWO QUORUMS ATTACK" to succeed.
-
-The decision depends on the risks faced by the receiver. A supermajority is a good balance for large transacted amounts, since an attack would be absurdly expensive, yet the confirmation quorum would be reached fast enough.
 
 
 
@@ -176,7 +154,7 @@ The attacks described below try to exploit a low confirmation quorum.
 
 The "SECURITY FALLBACK ATTACK" also tries to exploit a low quorum, but a double spend resolution quorum rather than a confirmation quorum.
 
-Once a majority confirmation quorum is implemented, the only potential attack that remains is the "TWO QUORUMS ATTACK" because it doesn't depend on a low confirmation quorum.
+If a supermajority confirmation quorum is used, the only potential attack that remains is the "TWO QUORUMS ATTACK" because it doesn't depend on a low confirmation quorum.
 
 They are by no means easy to execute, but, still, are possible.
 
@@ -211,19 +189,13 @@ In order to minimize the possibility of ledger splits, the confirmation quorum s
 
 ### GENERAL SOLUTION FOR ATTACKS
 
-In order to make all the attacks listed here become absurdly expensive, the confirmation quorum and the double spend resolution quorum must be, by default, at least a supermajority (65%) of the maximum voting weight (133 millions). The votes should be coming from several representatives in order to mitigate the effects of hacked representatives.
+In order to make all the attacks listed here become absurdly expensive, the confirmation quorum and the double spend resolution quorum must be at least a supermajority (65%) of the maximum voting weight (133 millions). The votes should be coming from several representatives in order to mitigate the effects of hacked representatives.
 
 In the case of a double spend, if a block involved in the double spend had already reached a supermajority when the double spend is detected, it must be kept (not discarded).
 
 The representatives must always use a supermajority confirmation quorum in order to make it absurdly difficult for an attacker to split the ledger (see TWO QUORUMS ATTACK).
 
-Online services can use a supermajority quorum without visibly affecting the speed of their services because the waiting time would be just a few (tens of) seconds longer (than for a low confirmation quorum).
-
-A wallet should show "CONFIRMED" next to a received payment, when a supermajority confirmation quorum is reached and a double spend resolution is no longer possible (after 1 minute).
-
-In order to keep a low transaction confirmation time where it matters, like when paying at a physical shop, a wallet should show "GOOD FOR COFFEE" next to a received small payment when the conditions for "CONFIRMED" are not yet met.
-
-Developers should use the "FulfillsConfirmationWeight" API method to check if the current confirmation weight of a transaction fulfills a custom confirmation quorum.
+Online services can use a supermajority quorum without visibly affecting the speed of their services because the waiting time would be just a few (tens of) seconds.
 
 --
 
@@ -235,7 +207,7 @@ There are two aspects of performance: transactions per second, confirmation time
 
 For small to medium payments there is no need to wait for a supermajority confirmation quorum because a "NETWORK TRAFFIC FILTER ATTACK" would not be profitable for the attacker.
 
-For large payments, a supermajority confirmation quorum can be used without problems because the necessary waiting time would usually be measured in (tens of) seconds. In fact, the waiting time would be less than the time that a double spend resolution takes (which is 1 minute). In any case, large payments don't require performance, they require safety.
+For large payments, a supermajority confirmation quorum can be used without problems because the necessary waiting time would usually be measured in (tens of) seconds. In any case, large payments don't require performance, they require safety.
 
 The only potential issue for a supermajority is the uptime of enough representatives that can form the supermajority quickly enough.
 
@@ -247,7 +219,7 @@ The only potential issue for a supermajority is the uptime of enough representat
 
 ### SUMMARY
 
-Since transactions are confirmed with a small confirmation quorum (below a majority), double spend detection and resolution are required in order to maintain the integrity of the ledger. This way, transactions can have a low confirmation time and can be secure (so long as the amount involved is small).
+Since transactions are confirmed without a supermajority confirmation quorum, double spend detection and resolution are required in order to maintain the integrity of the ledger. This way, transactions can have a low confirmation time and can be secure (so long as the amount involved is small).
 
 If the transacted amount is large, it may be worthwhile for an attacker to specifically target a receiver with the "NETWORK TRAFFIC FILTER ATTACK" and "TIMING ATTACKS".
 
@@ -255,17 +227,15 @@ If the transacted amount is large, it may be worthwhile for an attacker to speci
 
 ### NETWORK TRAFFIC FILTER ATTACK
 
-A double spend detection depends on the good will of the nodes which forward all blocks, and on the good will of the representatives who form a majority of votes which is required for a double spend resolution.
+A double spend detection depends on the good will of the nodes which forward all blocks, and on the good will of the representatives who form the confirmation quorum which is required for a double spend resolution.
 
 Double spend detection can be made useless by performing a targeted attack, regardless of the waiting time involved. The attacker can highjack the network traffic of the victim, since it's not encrypted, and can remove from it all the blocks which can allow the victim to detect a double spend (meaning all the blocks involved in the double spend, except for one), so the victim has no idea of the double spend (and of the fact that other nodes detect the double spend).
 
 An attacker may be able to completely replace the (digital) reality of a victim node, that is, replace all the honest peers that are directly connected to the victim.
 
-To know that a block involved in a double spend was removed from the network traffic, the victim would have to actively check for a while if a double spend was detected by another trusted node. Performance wise, this would be no better than waiting for a majority confirmation quorum.
+To know that a block involved in a double spend was removed from the network traffic, the victim would have to actively check for a while if a double spend was detected by another trusted node. Performance wise, this would be no better than waiting for a majority confirmation quorum in the first place.
 
-Even the receivers who wait a "full network propagation" time to see if they detect a double spend, are still exposed to this attack because they can't receive the blocks which would allow them to detect a double spend. Also, performance wise, they are no better than waiting for a majority confirmation quorum.
-
-(From the Wiki: "Recipients can avoid issues by having a client designed to wait at least a full network propagation period before receiving a send in to its block chain. If a recipient sees a majority of the votes counted and there are no forks, it's statistically impossible that if a new fork was introduced it would succeed in gaining a majority vote.")
+Even the receivers who wait a few minutes to see if they detect a double spend, are still exposed to this attack because they can't receive the blocks which would allow them to detect a double spend. Also, performance wise, they are no better than waiting for a majority confirmation quorum in the first place.
 
 This type of attack can be eliminated by encrypting the blocks, to the same size (to be indistinguishable), but because each node would have to encrypt each block separately for each node from the network (otherwise they can be decrypted by the attacker), the performance penalty would be huge. It's not enough to encrypt only the network traffic between direct peers because the attacker could replace all the direct peers of the victim, and would therefore still be able to filter the traffic.
 
@@ -283,7 +253,7 @@ The attacker chooses 2 victims.
 
 The attacker acquires a small voting weight.
 
-The attacker knocks offline most representatives, so that his voting weight remains the majority for over 1 minute.
+The attacker knocks offline most representatives, so that his voting weight remains the majority for a short time.
 
 The attacker creates a double spend on purpose, but for each victim votes for the block intended for that victim.
 
@@ -341,7 +311,7 @@ If the quorum is 5% and the attacker has 1%, the maximum number of quorums that 
 
 The ledger is protected from these attacks because the node software is prepared to deal with double spend detection and resolution over some time (which users don't notice). However, the receiving entities who are unprepared to deal with double spend detection and resolution are not protected.
 
-In a timing attack, a victim (exchange or shop) sees a send which has the required low confirmation quorum (currently below the majority), says that it's confirmed, and immediately starts providing the service. The victim's node detects a double spend immediately afterwards, but this has no effect if the victim's management software isn't listening for double spend detections.
+In a timing attack, a victim (exchange or shop) sees a send which has the required low confirmation quorum (below the majority), says that it's confirmed, and immediately starts providing the service. The victim's node detects a double spend immediately afterwards, but this has no effect if the victim's management software isn't listening for double spend detections.
 
 Even if the victim would listen for double spend detections, the service may have already been provided.
 
@@ -403,9 +373,7 @@ A: Nano can become one of the most widely used cryptocurrencies. Like all the ot
 
 Q: What's the maximum performance of Nano?
 
-A: It's the maximum performance of enough representative nodes which can, at any time, form the confirmation quorum which is required to confirm transactions. This is good enough for small to medium payments.
-
-Large payments require a majority confirmation quorum (TODO: Not yet implemented) to confirm transactions, which is slower to achieve, but such payments don't require that much of a performance.
+A: It's the maximum performance of enough representative nodes which can, at any time, form the confirmation quorum which is required to confirm transactions.
 
 Sharding can, on average, improve performance [number of shards] / 2 times.
 
@@ -453,7 +421,7 @@ Q: What do nodes vote on?
 
 A: Non-representative nodes don't vote, they just balance the network traffic and forward all blocks.
 
-Representative nodes whose voting weight is at least 0.1% do vote on any block they receive and on any double spend they detect. Voting on a block is done by validating, signing and broadcasting the block.
+Representative nodes whose voting weight is at least 0.1% from the online voting weight do vote on any block they receive and on any double spend they detect. Voting on a block is done by validating, signing and broadcasting the block.
 
 
 
@@ -826,22 +794,6 @@ Q: How are pending blocks handled during pruning?
 If pending blocks can't be removed during pruning, pruning would be limited by accounts which are offline a long time (for security reasons).
 
 The section "SEPARATE KEYS FOR SEND AND RECEIVE (FOR OFFLINE SENDS)" offers a solution by making it safe for all accounts to be online to receive.
-
-
-
-## FULL NETWORK PROPAGATION
-
-Q: What does a "full network propagation" mean?
-
-Q: How can a user know when a full network propagation has completed?
-
-
-
-## VOTING
-
-Q: Does every node ask for a vote separately when they see a fork and wait for 1 minute?
-
-Q: When is the vote of a node reverted (/ switched)?
 
 
 
