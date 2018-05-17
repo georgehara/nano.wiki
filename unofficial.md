@@ -42,6 +42,10 @@ These options allow users to adjust their confirmation expectations based on the
 
 Should people use a supermajority confirmation quorum? Ideally, they should use a 100% confirmation quorum. The problem is that some representatives may be offline and unable to vote, so a quorum would not be reached. Some representatives may be offline on purpose, in order to make it impossible for transactions to achieve a quorum. So, the lower the quorum is, the more fault tolerant it is, but at the same time the more likely it is for a "TWO QUORUMS ATTACK" to succeed. A supermajority is a good balance for large transacted amounts, since an attack would be absurdly expensive, yet the confirmation quorum would be reached fast enough.
 
+Currently, the 30 largest online representatives have together about 89% from the maximum voting weight (133 millions). The 2 largest representatives have about 30%. If these are offline, about 59% remain available.
+
+Therefore, it's safe to set "online_weight_minimum" with the maximum voting weight (133 millions), and "online_weight_quorom" with 58%.
+
 
 
 ### CONFIRMATION FLOW
