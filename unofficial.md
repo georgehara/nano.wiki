@@ -18,7 +18,7 @@ This document contains what's missing from the official documentation, and is an
 
 ### SUMMARY
 
-A node treats a transaction as confirmed if the number of votes (/ confirmation weight) of the send block is over 50% from the voting weight of the representatives which are online (with a minimum of 45% from the maximum voting weight - 133 millions). These are the default values, and can be changed in the configuration of a node's software. This confirmation weight is called "confirmation quorum".
+A node treats a transaction as confirmed if the number of votes (/ confirmation weight) of the send block is over 50% from the voting weight of the representatives which are online (with a minimum of 45% from the maximum voting weight - 133 millions), so at the minimum, a transaction is confirmed with 22% from the maximum voting weight (133 millions). These are the default values, and can be changed in the configuration of a node's software. This confirmation weight is called "confirmation quorum".
 
 When a transaction is confirmed, it's saved in the local ledger and the user sees it in the wallet, therefore thinking that it's "confirmed". TODO: Is the receiver's wallet also waiting for the associated receive block to have the same confirmation quorum?
 
@@ -45,6 +45,8 @@ Should people use a supermajority confirmation quorum? Ideally, they should use 
 Currently, the 30 largest online representatives have together about 89% from the maximum voting weight (133 millions). The 2 largest representatives have about 30%. If these are offline, about 59% remain available.
 
 Therefore, it's safe to set "online_weight_minimum" with the maximum voting weight (133 millions), and "online_weight_quorom" with 58%.
+
+Because the confirmation quorum can be relative to the maximum voting weight (133 millions), not to the voting weight of the representatives which are online, knocking representatives offline can't affect the security of the confirmation process.
 
 
 
@@ -111,8 +113,6 @@ However, let's presume that the second block is accepted and a double spend reso
 
 
 ### VARIOUS
-
-Because the confirmation quorum is relative to the maximum voting weight (133 millions), not to the voting weight of the representatives which are online, knocking representatives offline can't affect the security of the confirmation process.
 
 Account balances are included in the signed blocks so that a node can store only the last block of each account, with no block history. The block history is eliminated during pruning.
 
@@ -621,7 +621,7 @@ The snapshot blob has to be validated:
 
 Since the snapshots from the snapshot blob will never be identical, in order to handle the differences, a node must create the voting weight distribution as an average voting weight for each representative from the snapshot blob.
 
-The average should be weighted by the voting weight of each creator of a snapshot. The average should be ordinal in order to avoid the effect of dramatic differences in just a few of the snapshots from the same blob, for the same representative. Ordinal average means that the average of [1, 2, 1000] is 2.
+The average should be weighted by the voting weight of each creator of a snapshot. The average should be median in order to avoid the effect of dramatic differences in just a few of the snapshots from the same blob, for the same representative. Median average means that the average of [1, 2, 1000] is 2.
 
 New representatives may be introduced to the node, if each representative is present in enough snapshots so that the sum of the voting weights of the known representatives which have created the snapshots in which the new representatives are present, is above MT.
 
