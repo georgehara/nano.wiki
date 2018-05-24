@@ -299,7 +299,7 @@ SOLUTION: A supermajority (> 65%) confirmation quorum would make this attack abs
 
 Even if the attacker were to have a supermajority confirmation quorum by himself, he would still have to combine this attack with a "NETWORK TRAFFIC FILTER ATTACK" because otherwise the victim could detect a double spend.
 
-For Nano, the attack is even harder because the node software continuously checks the online voting power (which must be at least 45% from maximum to achieve the confirmation quorum), and uses over 50% of that as confirmation quorum. This means that if an attacker splits the representative voting weight in two equal isolated groups, the confirmation quorum expected by a node is over 50% from voting weight of the group that the node is part of. This means that the attacker has to control 50% of the votes from each group, and at least 22% from the maximum voting weight (133 millions).
+For Nano, the attack is even harder because the node software continuously checks the online voting power (with a minimum of 45% from the maximum voting weight - 133 millions), and uses over 50% of that as confirmation quorum. This means that if an attacker splits the representative voting weight in two equal isolated groups, the confirmation quorum expected by a node is over 50% from voting weight of the group that the node is part of. This means that the attacker has to control 50% of the votes from each group, and at least 22% from the maximum voting weight (133 millions).
 
 --
 
