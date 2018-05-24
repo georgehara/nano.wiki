@@ -44,9 +44,7 @@ Should people use a supermajority confirmation quorum? Ideally, they should use 
 
 Currently, the 30 largest online representatives have together about 89% from the maximum voting weight (133 millions). The 2 largest representatives have about 30%. If these are offline, about 59% remain available.
 
-Therefore, it's safe to set "online_weight_minimum" with the maximum voting weight (133 millions), and "online_weight_quorom" with 58%.
-
-Because the confirmation quorum can be relative to the maximum voting weight (133 millions), not to the voting weight of the representatives which are online, knocking representatives offline can't affect the security of the confirmation process.
+Therefore, it's perhaps optimum to set "online_weight_minimum" with the maximum voting weight (133 millions), and "online_weight_quorom" with 58%. Since the confirmation quorum is therefore relative to the maximum voting weight, knocking more representatives offline doesn't affect the security of the confirmation process.
 
 
 
@@ -298,8 +296,6 @@ Would this attack be lucrative? Probably not, because of its complexity and beca
 SOLUTION: A supermajority (> 65%) confirmation quorum would make this attack absurdly expensive since the attacker would have to control over 30% from the maximum voting weight (133 millions).
 
 Even if the attacker were to have a supermajority confirmation quorum by himself, he would still have to combine this attack with a "NETWORK TRAFFIC FILTER ATTACK" because otherwise the victim could detect a double spend.
-
-For Nano, the attack is even harder because the node software continuously checks the online voting power (with a minimum of 45% from the maximum voting weight - 133 millions), and uses over 50% of that as confirmation quorum. This means that if an attacker splits the representative voting weight in two equal isolated groups, the confirmation quorum expected by a node is over 50% from voting weight of the group that the node is part of. This means that the attacker has to control 50% of the votes from each group, and at least 22% from the maximum voting weight (133 millions).
 
 --
 
