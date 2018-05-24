@@ -40,7 +40,7 @@ While "online_weight_minimum" can be over the maximum voting weight (133 million
 
 These options allow users to adjust their confirmation expectations based on the risks they face.
 
-Should people use a supermajority confirmation quorum? Ideally, they should use a 100% confirmation quorum. The problem is that some representatives may be offline and unable to vote, so a quorum would not be reached. Some representatives may be offline on purpose, in order to make it impossible for transactions to achieve a quorum. So, the lower the quorum is, the more fault tolerant it is, but at the same time the more likely it is for a "TWO QUORUMS ATTACK" to succeed. A supermajority is a good balance for large transacted amounts, since an attack would be absurdly expensive, yet the confirmation quorum would be reached fast enough.
+Should people use a supermajority (65%) confirmation quorum? Ideally, they should use a 100% confirmation quorum. The problem is that some representatives may be offline and unable to vote, so a quorum would not be reached. Some representatives may be offline on purpose, in order to make it impossible for transactions to achieve a quorum. So, the lower the quorum is, the more fault tolerant it is, but at the same time the more likely it is for a "TWO QUORUMS ATTACK" to succeed. A supermajority is a good balance for large transacted amounts, since an attack would be absurdly expensive, yet the confirmation quorum would be reached fast enough.
 
 Currently, the 30 largest online representatives have together about 89% from the maximum voting weight (133 millions). The 2 largest representatives have about 30%. If these are offline, about 59% remain available.
 
@@ -70,7 +70,7 @@ In order to accumulate the voting weight of a representative, the representative
 
 A double spend is an attempt to spend an amount of cryptocurrency multiple times in order for the paying account to appear to have a larger / infinite balance.
 
-Because the required confirmation quorum is below the supermajority, something is needed to compensate the risk of double spends: double spend detection and resolution. Even if the required quorum were to be over 50%, double spends would still be possible; see the "TWO QUORUMS ATTACK".
+Because the required confirmation quorum is below the supermajority (65%), something is needed to compensate the risk of double spends: double spend detection and resolution. Even if the required quorum were to be over 50%, double spends would still be possible; see the "TWO QUORUMS ATTACK".
 
 A double spend is detected when a node receives at least 2 different (signed) blocks which contain the same value in the "Previous" field (which represents the hash of the previous block processed by the sender).
 
@@ -156,11 +156,11 @@ The attacks described below try to exploit a low confirmation quorum.
 
 The "SECURITY FALLBACK ATTACK" also tries to exploit a low quorum, but a double spend resolution quorum rather than a confirmation quorum.
 
-If a supermajority confirmation quorum is used, the only potential attack that remains is the "TWO QUORUMS ATTACK" because it doesn't depend on a low confirmation quorum.
+If a supermajority (65%) confirmation quorum is used, the only potential attack that remains is the "TWO QUORUMS ATTACK" because it doesn't depend on a low confirmation quorum.
 
 They are by no means easy to execute, but, still, are possible.
 
-All the attacks are absurdly expensive if both the confirmation quorum and the double spend resolution quorum are at least a supermajority (65%).
+All the attacks are absurdly expensive if both the confirmation quorum and the double spend resolution quorum are at least a supermajority.
 
 The "TWO QUORUMS ATTACK" would be very difficult to execute because the attacker would have to isolate the representatives in two groups, so that each group would receive and sign only one block from a double spend of the attacker.
 
@@ -185,7 +185,7 @@ After such a moment, the representatives would not sign a send block from the sh
 
 It is critical that the ledgers of the representatives are as similar as possible. This is because only the representatives vote to confirm transactions, and they do so according to their ledgers, so their ledgers are the "correct" ones for the entire network.
 
-In order to minimize the possibility of ledger splits, the confirmation quorum should be a supermajority from the maximum voting weight (133 millions). See the "TWO QUORUMS ATTACK" to understand why this should be done.
+In order to minimize the possibility of ledger splits, the confirmation quorum should be a supermajority (65%) from the maximum voting weight (133 millions). See the "TWO QUORUMS ATTACK" to understand why this should be done.
 
 
 
@@ -201,7 +201,7 @@ Online services can use a supermajority quorum without visibly affecting the spe
 
 --
 
-Q: Would choosing a supermajority (> 65%) as the confirmation quorum affect the performance?
+Q: Would choosing a supermajority (65%) as the confirmation quorum affect the performance?
 
 A: Practically not at all.
 
@@ -221,7 +221,7 @@ The only potential issue for a supermajority is the uptime of enough representat
 
 ### SUMMARY
 
-Since transactions are confirmed without a supermajority confirmation quorum, double spend detection and resolution are required in order to maintain the integrity of the ledger. This way, transactions can have a low confirmation time and can be secure (so long as the amount involved is small).
+Since transactions are confirmed without a supermajority (65%) confirmation quorum, double spend detection and resolution are required in order to maintain the integrity of the ledger. This way, transactions can have a low confirmation time and can be secure (so long as the amount involved is small).
 
 If the transacted amount is large, it may be worthwhile for an attacker to specifically target a receiver with the "NETWORK TRAFFIC FILTER ATTACK" and "TIMING ATTACKS".
 
@@ -241,7 +241,7 @@ Even the receivers who wait a few minutes to see if they detect a double spend, 
 
 This type of attack can be eliminated by encrypting the blocks, to the same size (to be indistinguishable), but because each node would have to encrypt each block separately for each node from the network (otherwise they can be decrypted by the attacker), the performance penalty would be huge. It's not enough to encrypt only the network traffic between direct peers because the attacker could replace all the direct peers of the victim, and would therefore still be able to filter the traffic.
 
-SOLUTION: A supermajority (> 65%) confirmation quorum would make this attack absurdly expensive since the attacker would have to control over 30% from the maximum voting weight (133 millions) in order to execute the "TWO QUORUMS ATTACK".
+SOLUTION: A supermajority (65%) confirmation quorum would make this attack absurdly expensive since the attacker would have to control over 30% from the maximum voting weight (133 millions) in order to execute the "TWO QUORUMS ATTACK".
 
 
 
@@ -289,11 +289,11 @@ Once the attacker stops filtering the network traffic, long after the maximum do
 
 This attack is far more complex and expensive than a simple "NETWORK TRAFFIC FILTER ATTACK" where the expected quorum is low and where only the blocks which allow the victim to detect a double spend have to be filtered out from the network traffic of the victim.
 
-The higher the victim's expected confirmation quorum is, the more expensive it is to perform this attack. For example, if the quorum were a supermajority (> 65%), the attacker would have to control over 30% from the maximum voting weight (133 millions).
+The higher the victim's expected confirmation quorum is, the more expensive it is to perform this attack. For example, if the quorum were a supermajority (65%), the attacker would have to control over 30% from the maximum voting weight (133 millions).
 
 Would this attack be lucrative? Probably not, because of its complexity and because it would be too high profile due to the resources involved, but it can be done as a proof of power. Still, there are much simpler and cheaper attacks, like a DDOS.
 
-SOLUTION: A supermajority (> 65%) confirmation quorum would make this attack absurdly expensive since the attacker would have to control over 30% from the maximum voting weight (133 millions).
+SOLUTION: A supermajority (65%) confirmation quorum would make this attack absurdly expensive since the attacker would have to control over 30% from the maximum voting weight (133 millions).
 
 Even if the attacker were to have a supermajority confirmation quorum by himself, he would still have to combine this attack with a "NETWORK TRAFFIC FILTER ATTACK" because otherwise the victim could detect a double spend.
 
@@ -445,7 +445,7 @@ A: The most concerning attack, regarding to the possibility of tricking people a
 
 Highjacking a node's network traffic isn't easy, but it's far more plausible than highjacking it for the intended victim and for all the representatives (that's needed for the "TWO QUORUMS ATTACK").
 
-When the users will be able to choose a supermajority (> 65%) as the confirmation quorum, this type of attack will be absurdly expensive both in the necessary voting weight (> 30%) and in the necessary resources required to highjacking and filter the network traffic of many geographically-distributed nodes.
+If the nodes were to use a supermajority (65%) as the confirmation quorum, this type of attack becomes absurdly expensive both in the necessary voting weight (30%) and in the necessary resources required to highjacking and filter the network traffic of many geographically-distributed nodes.
 
 
 
@@ -725,7 +725,7 @@ Q: But what if the attacker would create a fake ledger by reverting the real led
 
 Creating a fake ledger by reverting a copy of the real ledger to a past state doesn't require the attacker to control the genesis account in order to succeed.
 
-However, the attacker would be able to control enough voting weight to cover the confirmation quorum only if he had already controlled it at the moment from the past where the ledger was reverted. If the confirmation quorum were a supermajority (> 65%), then the attacker must have controlled in the past the supermajority of the voting weight. This is a gameover scenario for any cryptocurrency because a single entity controls the entire confirmation quorum (or double spend resolution quorum).
+However, the attacker would be able to control enough voting weight to cover the confirmation quorum only if he had already controlled it at the moment from the past where the ledger was reverted. If the confirmation quorum were a supermajority (65%), then the attacker must have controlled in the past the supermajority of the voting weight. This is a gameover scenario for any cryptocurrency because a single entity controls the entire confirmation quorum (or double spend resolution quorum).
 
 This means that this attack would be even more expensive than acquiring a voting weight over 30% from the maximum voting weight (133 millions) while trying to execute a "TWO QUORUMS ATTACK" in the real ledger. Why? Because the current representatives would not vote in the fake ledger since they have different accounts frontiers.
 
