@@ -297,6 +297,8 @@ Would this attack be lucrative? Probably not, because of its complexity and beca
 
 SOLUTION: A supermajority (> 65%) confirmation quorum would make this attack absurdly expensive since the attacker would have to control over 30% from the maximum votes (133 millions).
 
+For Nano, it's even harder because the node software continuously checks the online voting power (which must be at least 45% from maximum to achieve the confirmation quorum), and uses over 50% of that as confirmation quorum. This means that if an attacker splits the representative voting weight in two equal isolated groups, the confirmation quorum expected by a node is over 50% from voting weight of the group that the node is part of.
+
 Even if the attacker were to have a supermajority confirmation quorum by himself, he would still have to combine this attack with a "NETWORK TRAFFIC FILTER ATTACK" because otherwise the victim could detect a double spend.
 
 --
