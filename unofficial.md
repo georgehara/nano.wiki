@@ -243,7 +243,7 @@ Even the receivers who wait a few minutes to see if they detect a double spend, 
 
 This type of attack can be eliminated by encrypting the blocks, to the same size (to be indistinguishable), but because each node would have to encrypt each block separately for each node from the network (otherwise they can be decrypted by the attacker), the performance penalty would be huge. It's not enough to encrypt only the network traffic between direct peers because the attacker could replace all the direct peers of the victim, and would therefore still be able to filter the traffic.
 
-SOLUTION: A supermajority (> 65%) confirmation quorum would make this attack absurdly expensive since the attacker would have to control over 30% from the maximum votes (133 millions) in order to execute the "TWO QUORUMS ATTACK".
+SOLUTION: A supermajority (> 65%) confirmation quorum would make this attack absurdly expensive since the attacker would have to control over 30% from the maximum voting weight (133 millions) in order to execute the "TWO QUORUMS ATTACK".
 
 
 
@@ -291,15 +291,15 @@ Once the attacker stops filtering the network traffic, long after the maximum do
 
 This attack is far more complex and expensive than a simple "NETWORK TRAFFIC FILTER ATTACK" where the expected quorum is low and where only the blocks which allow the victim to detect a double spend have to be filtered out from the network traffic of the victim.
 
-The higher the victim's expected confirmation quorum is, the more expensive it is to perform this attack. For example, if the quorum were a supermajority (> 65%), the attacker would have to control over 30% from the maximum votes (133 millions).
+The higher the victim's expected confirmation quorum is, the more expensive it is to perform this attack. For example, if the quorum were a supermajority (> 65%), the attacker would have to control over 30% from the maximum voting weight (133 millions).
 
 Would this attack be lucrative? Probably not, because of its complexity and because it would be too high profile due to the resources involved, but it can be done as a proof of power. Still, there are much simpler and cheaper attacks, like a DDOS.
 
-SOLUTION: A supermajority (> 65%) confirmation quorum would make this attack absurdly expensive since the attacker would have to control over 30% from the maximum votes (133 millions).
+SOLUTION: A supermajority (> 65%) confirmation quorum would make this attack absurdly expensive since the attacker would have to control over 30% from the maximum voting weight (133 millions).
 
 Even if the attacker were to have a supermajority confirmation quorum by himself, he would still have to combine this attack with a "NETWORK TRAFFIC FILTER ATTACK" because otherwise the victim could detect a double spend.
 
-For Nano, the attack is even harder because the node software continuously checks the online voting power (which must be at least 45% from maximum to achieve the confirmation quorum), and uses over 50% of that as confirmation quorum. This means that if an attacker splits the representative voting weight in two equal isolated groups, the confirmation quorum expected by a node is over 50% from voting weight of the group that the node is part of.
+For Nano, the attack is even harder because the node software continuously checks the online voting power (which must be at least 45% from maximum to achieve the confirmation quorum), and uses over 50% of that as confirmation quorum. This means that if an attacker splits the representative voting weight in two equal isolated groups, the confirmation quorum expected by a node is over 50% from voting weight of the group that the node is part of. This means that the attacker has to control 50% of the votes from each group, and at least 22% from the maximum voting weight (133 millions).
 
 --
 
