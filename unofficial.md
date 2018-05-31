@@ -585,7 +585,7 @@ PROBLEM: Having custom data in a block might become a problem if the block is se
 
 
 
-##PROOF OF TIME (TIMESTAMPS FOR SMARTCONTRACTS)
+## PROOF OF TIME (TIMESTAMPS FOR SMARTCONTRACTS)
 
 The representatives (with a minimum voting weight) must publish a signed timestamp message every few minutes, referencing the current frontier of the representative account (to make sure the timestamp messages are ordered and aren't reused later).
 
@@ -595,7 +595,7 @@ Since all timestamp messages can be delayed in the network, a node can't exactly
 
 Malicious nodes could delay the propagation of some timestamps, so they could possibly delay the moment when the proof of time is assembled by a node, but this has a limited effect.
 
-A smartcontract can execute a specific method that requires a proof of time, only *after* the proof of time is created. The smartcontract can include the proof of time in its output, for anyone else to verify. This proves that the smartcontract could not have executed the method before the time from the proof.
+A smartcontract can execute a specific method that requires a proof of time, only **after** the proof of time is created. The smartcontract can include the proof of time in its output, for anyone else to verify. This proves that the smartcontract could not have executed the method before the time from the proof.
 
 
 
