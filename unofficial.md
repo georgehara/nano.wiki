@@ -585,6 +585,20 @@ PROBLEM: Having custom data in a block might become a problem if the block is se
 
 
 
+##PROOF OF TIME (TIMESTAMPS FOR SMARTCONTRACTS)
+
+The representatives (with a minimum voting weight) must publish a signed timestamp message every few minutes, referencing the current frontier of the representative account (to make sure the timestamp messages are ordered and aren't reused later).
+
+A node keeps tallying the voting weights of the representatives from which it has received timestamp messages with the same time (give or take a minute). Once the tally exceeds a threshold, the node has a proof of time. This is crucial because a node can't possibly have proof of a specific time before this moment.
+
+Since all timestamp messages can be delayed in the network, a node can't exactly know what's the delay between the moments when a timestamp message was created (by the representative) and when it is received (by the node). However, if the required time precision is low, since these messages are rebroadcasted by all the peers, even if some peers always withhold such messages, the messages will still spread through the network, going through other peers. Even if one of these messages doesn't spread through the network at all, it doesn't matter because each message isn't critical, and a future message will spread.
+
+Malicious nodes could delay the propagation of some timestamps, so they could possibly delay the moment when the proof of time is assembled by a node, but this has a limited effect.
+
+A smartcontract can execute a specific method that requires a proof of time, only *after* the proof of time is created. The smartcontract can include the proof of time in its output, for anyone else to verify. This proves that the smartcontract could not have executed the method before the time from the proof.
+
+
+
 ## DISTRIBUTED VOTING WEIGHTS ACQUISITION
 
 SUMMARY: This is a mechanism which minimizes the influence of a central point of failure in the acquisition of the voting weights of the representatives. Currently, the voting weights of the representatives are hardcoded in the wallet.
