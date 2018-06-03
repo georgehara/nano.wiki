@@ -233,7 +233,7 @@ A double spend detection depends on the good will of the nodes which forward all
 
 Double spend detection can be made useless by performing a targeted attack, regardless of the waiting time involved. The attacker can highjack the network traffic of the victim, since it's not encrypted, and can remove from it all the blocks which can allow the victim to detect a double spend (meaning all the blocks involved in the double spend, except for one), so the victim has no idea of the double spend (and of the fact that other nodes detect the double spend).
 
-An attacker may be able to completely replace the (digital) reality of a victim node, that is, replace all the honest peers that are directly connected to the victim.
+An attacker may be able to partly replace the digital reality of a victim node, that is, replace all the honest peers that are directly connected to the victim.
 
 To know that a block involved in a double spend was removed from the network traffic, the victim would have to actively check for a while if a double spend was detected by another trusted node. Performance wise, this would be no better than waiting for a majority confirmation quorum in the first place.
 
