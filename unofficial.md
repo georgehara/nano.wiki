@@ -435,6 +435,8 @@ A: Non-representative nodes don't vote, they just load-balance the network traff
 
 Running a node improves the performance and reliability of the network, so of double spend detections, so it helps maintain the ledger integrity.
 
+However, they also increase the overall network traffic because all the nodes are asking for blocks when bootstraping and when solving block gaps.
+
 
 
 ## MOST CONCERNING ATTACK VECTOR
