@@ -56,7 +56,7 @@ The receiver receives the send block, validates it, and creates and signs a rece
 
 As they spread through the network, the blocks (sends and receives) are signed by the representatives, thereby assigning to them their voting weight as (an equal number of) votes.
 
-A block is signed only by the representatives which have a minimum voting weight, else the representatives with smaller voting weights would waste too much network resources by broadcasting their signatures. Currently, the required minimum voting weight is 0.1% from the online voting weight, not just from the voting weight of the representatives which are online.
+A block is signed only by the representatives which have a minimum voting weight, else the representatives with smaller voting weights would waste too much network resources by broadcasting their signatures. Currently, the required minimum voting weight is 0.1% from the voting weight of the representatives which are online.
 
 A random node receives blocks that are signed by various representatives. The signatures of the representatives are not stored because they would take too much space. The voting weights of the signing representatives are accumulated in a field called "confirmation weight" which is stored for each block; the number of signing representatives is incremented and also stored (TODO: The saving of this field is not implemented, but should be for the API method described below).
 
@@ -423,7 +423,7 @@ Q: What do nodes vote on?
 
 A: Non-representative nodes don't vote, they just balance the network traffic and forward all blocks.
 
-Representative nodes whose voting weight is at least 0.1% from the online voting weight do vote on any block they receive and on any double spend they detect. Voting on a block is done by validating, signing and broadcasting the block.
+Representative nodes whose voting weight is at least 0.1% from the voting weight of the representatives which are online, do vote on any block they receive and on any double spend they detect. Voting on a block is done by validating, signing and broadcasting the block.
 
 
 
