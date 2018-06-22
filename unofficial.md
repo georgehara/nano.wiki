@@ -301,12 +301,17 @@ Even if the attacker were to have a supermajority confirmation quorum by himself
 
 Q: With a confirmation quorum below 50%, does the attacker need a negative voting weight?
 
-Below 50% the attacker may be able to create more than 2 quorums, depending on how low the quorum is.
+A: Below 50% the attacker may be able to create more than 2 quorums, depending on how low the quorum is.
 
 If the quorum is 1% and the attacker has 1%, the number of isolated quorums that the attacker can create is unlimited because he controls the whole quorum, so he can vote differently for every node from the network.
 
 If the quorum is 5% and the attacker has 1%, the maximum number of quorums that he can create is (100% - 1%) / (5% - 1%) = 24.
 
+--
+
+Q: Let's say that an attacker successfully splits the network in two and double spends in both parts. What happens when the partitioning ends?
+
+A: When the partitioning ends, the quorum becomes unachievable for the accounts involved in the double spend, and that has to be solved manually in the ledgers of enough representatives that can produce the new quorum. However, if you want to avoid the described problem, just increase the quorum as recommended in CONFIRMATION QUORUM CALCULATION.
 
 
 ## TIMING ATTACKS
