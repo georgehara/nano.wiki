@@ -132,7 +132,7 @@ This has a downside: right after the bootstrap, the bootstrapping node can't be 
 
 Q: Why is bootstrapping secure considering that the real-time voting weight changes constantly?
 
-There will only ever be a few tens of representatives that form the vast majority of the maximum voting weight (133 millions), and these are hardcoded in the wallet. This is because as time passes, fewer nodes will have the necessary resources to handle all the network load.
+A: There will only ever be a few tens of representatives that form the vast majority of the maximum voting weight (133 millions), and these are hardcoded in the wallet. This is because as time passes, fewer nodes will have the necessary resources to handle all the network load.
 
 The maximum number of representatives (that can vote) is 1000.
 
@@ -312,6 +312,7 @@ If the quorum is 5% and the attacker has 1%, the maximum number of quorums that 
 Q: Let's say that an attacker successfully splits the network in two and double spends in both parts. What happens when the partitioning ends?
 
 A: When the partitioning ends, the quorum becomes unachievable for the accounts involved in the double spend, and that has to be solved manually in the ledgers of enough representatives that can produce the new quorum. However, if you want to avoid the described problem, just increase the quorum as recommended in CONFIRMATION QUORUM CALCULATION.
+
 
 
 ## TIMING ATTACKS
@@ -744,7 +745,7 @@ This means that the attack can succeed only if the victim opens a new account di
 
 Q: But what if the attacker would create a fake ledger by reverting the real ledger to a past state?
 
-Creating a fake ledger by reverting a copy of the real ledger to a past state doesn't require the attacker to control the genesis account in order to succeed.
+A: Creating a fake ledger by reverting a copy of the real ledger to a past state doesn't require the attacker to control the genesis account in order to succeed.
 
 However, the attacker would be able to control enough voting weight to cover the confirmation quorum only if he had already controlled it at the moment from the past where the ledger was reverted. If the confirmation quorum were a supermajority (65%), then the attacker must have controlled in the past the supermajority of the voting weight. This is a gameover scenario for any cryptocurrency because a single entity controls the entire confirmation quorum (or double spend resolution quorum).
 
