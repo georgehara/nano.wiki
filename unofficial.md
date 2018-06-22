@@ -185,7 +185,7 @@ After such a moment, the representatives would not sign a send block from the sh
 
 It is critical that the ledgers of the representatives are as similar as possible. This is because only the representatives vote to confirm transactions, and they do so according to their ledgers, so their ledgers are the "correct" ones for the entire network.
 
-In order to minimize the possibility of ledger splits, the confirmation quorum should be a supermajority (65%) from the maximum voting weight (133 millions). See the "TWO QUORUMS ATTACK" to understand why this should be done.
+In order to minimize the possibility of ledger splits, the confirmation quorum should be a supermajority (65%) from the maximum voting weight (133 millions); see the recommendations from the "CONFIRMATION QUORUM CALCULATION". See the "TWO QUORUMS ATTACK" to understand why this should be done.
 
 
 
@@ -311,7 +311,9 @@ If the quorum is 5% and the attacker has 1%, the maximum number of quorums that 
 
 Q: Let's say that an attacker successfully splits the network in two and double spends in both parts. What happens when the partitioning ends?
 
-A: When the partitioning ends, the quorum becomes unachievable for the accounts involved in the double spend, and that has to be solved manually in the ledgers of enough representatives that can produce the new quorum. However, if you want to avoid the described problem, just increase the quorum as recommended in CONFIRMATION QUORUM CALCULATION.
+A: When the partitioning ends, the quorum becomes unachievable for the accounts involved in the double spend, and that has to be solved manually in the ledgers of enough representatives that can produce the new quorum. For details about a ledger split, see the "LEDGER SPLIT".
+
+In order to mitigate this attack, increase the quorum as recommended in the "CONFIRMATION QUORUM CALCULATION".
 
 
 
