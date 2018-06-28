@@ -437,13 +437,25 @@ If a node were to use a supermajority (65%) as the confirmation quorum, this typ
 
 
 
+## BYZANTINE FAULT TOLERANCE
+
+Q: Is Nano byzantine fault tolerant?
+
+A: The confirmation quorum can make Nano byzantine fault tolerant. If some representatives decide to act maliciously, they need a combined voting weight which exceeds the confirmation quorum of the other representatives.
+
+Byzantine fault tolerance (see https://en.wikipedia.org/wiki/Byzantine_fault_tolerance ) normally requires that 2 / 3 of the participants be honest.
+
+The Nano protocol is theoretically byzantine fault tolerant, but the default deployment is not because the confirmation quorum is, by default, set way below 2 / 3 of the maximum voting weight (133 millions).
+
+
+
 ## HISTORY DESTROYED
 
 Q: What happens if all the audit nodes are destroyed and only pruned nodes remain?
 
 A: If the history of blocks vanishes overnight, the network would continue to work normally.
 
-However, a node which is out of sync would hang indefinitely because it would be unable to get the blocks in between the newest block it has and the newest block received from an account. This happens because all blocks are chained and must be processed in the order in which they were chained. Such nodes have to bootstrap again.
+However, a node which is out of sync would hang indefinitely because it would be unable to get the blocks in between the newest block it has and the newest block received from an account. This happens because all blocks are chained and must be processed in the order in which they were chained. To fix this, such nodes have to bootstrap again.
 
 
 
