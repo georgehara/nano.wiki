@@ -18,7 +18,7 @@ This document contains what's missing from the official documentation, and is an
 
 ### SUMMARY
 
-A node treats a transaction as confirmed if the number of votes (/ confirmation weight) of the send block is over 50% from the voting weight of the representatives which are online (with a minimum of 45% from the maximum voting weight - 133 millions), so at the minimum, a transaction is confirmed with 22% from the maximum voting weight (133 millions). These are the default values, and can be changed in the configuration of a node's software. This confirmation weight is called "confirmation quorum".
+A node treats a transaction as confirmed only if the number of votes (/ confirmation weight) of the send block is over 50% from the voting weight of the representatives which are online (with a minimum of 45% from the maximum voting weight - 133 millions), so at the minimum, a transaction is confirmed with 22% from the maximum voting weight (133 millions). These are the default values, and can be changed in the configuration of a node's software. This confirmation weight is called "confirmation quorum".
 
 When a transaction is confirmed, it's saved in the local ledger and the user sees it in the wallet, therefore thinking that it's "confirmed". TODO: Is the receiver's wallet also waiting for the associated receive block to have the same confirmation quorum?
 
@@ -56,13 +56,11 @@ The receiver receives the send block, validates it, and creates and signs a rece
 
 As they spread through the network, the blocks (sends and receives) are signed by the representatives, thereby assigning to them their voting weight as (an equal number of) votes.
 
-A block is signed only by the representatives which have a minimum voting weight, else the representatives with smaller voting weights would waste too much network resources by broadcasting their signatures. Currently, the required minimum voting weight is 0.1% from the voting weight of the representatives which are online.
+A block is signed only by the representatives which have a minimum voting weight, else the representatives with smaller voting weights would waste too much network resources by broadcasting their votes. Currently, the required minimum voting weight is 0.1% from the voting weight of the representatives which are online.
 
-A random node receives blocks that are signed by various representatives. The signatures of the representatives are not stored because they would take too much space. The voting weights of the signing representatives are accumulated in a field called "confirmation weight" which is stored for each block; the number of signing representatives is incremented and also stored (TODO: The saving of this field is not implemented, but should be for the API method described below).
+A random node receives blocks that are signed by various representatives. The votes of the representatives are not stored because they would take too much space. The voting weights of the signing representatives are accumulated in a field called "confirmation weight", which is also not stored. In order for a transaction to be considered confirmed, the confirmation weight must exceed the confirmation quorum.
 
-In order to accumulate the voting weight of a representative, the representative must have the same minimum voting weight as specified above. TODO: Is this implemented? This is essential for the proper operation of the "requiredNumberOfSigningRepresentatives" parameter of the "FulfillsConfirmationWeight" API method which is described below.
-
-In order to accumulate the voting weight of a representative, the representative's voting weight must be stored for a minimum time in the local ledger. If this time hasn't passed, the representative's voting weight which is hardcoded in the wallet is used. TODO: Is this implemented? This ensures that the voting weight is not quickly moved around from representative to representative to make it appear as if there are a lot of representatives (with large voting weights) which have signed a block in good faith.
+TODO: In order to accumulate the voting weight of a representative, the representative's voting weight must be stored for a minimum time in the local ledger. If this time hasn't yet passed, the representative's voting weight which is hardcoded in the wallet is used instead. This ensures that the voting weight is not quickly moved around from representative to representative to make it appear as if there are a lot of representatives (with large voting weights) which have signed a block in good faith.
 
 
 
@@ -126,15 +124,13 @@ When a block is received from the network, its "Previous" field has to match the
 
 The received block must go through the normal confirmation process. The confirmation quorum is verified using the voting weights of the representatives which are hardcoded in the wallet. At this point, the information of the account which has sent the block is trustworthy.
 
-This has a downside: right after the bootstrap, the bootstrapping node can't be immediately certain of the account balances from the downloaded ledger. To be certain, the node must either wait for a new block with the required confirmation quorum, for the desired account, or query the network for the representative signatures of the known block of the desired account.
+This has a downside: right after the bootstrap, the bootstrapping node can't be immediately certain of the account balances from the downloaded ledger. To be certain, the node must either wait for a new block with the required confirmation quorum, for the desired account, or query the network for the representative votes for the (last) known block of the desired account.
 
 --
 
 Q: Why is bootstrapping secure considering that the real-time voting weight changes constantly?
 
 A: There will only ever be a few tens of representatives that form the vast majority of the maximum voting weight (133 millions), and these are hardcoded in the wallet. This is because as time passes, fewer nodes will have the necessary resources to handle all the network load.
-
-The maximum number of representatives (that can vote) is 1000.
 
 When nano moves around from account to account, the voting weight moves mostly among these few representatives who are trusted by most of the network, so individual changes to the voting weights don't matter much, at least not enough to be relevant.
 
@@ -319,25 +315,9 @@ In order to mitigate this attack, increase the quorum as recommended in the "CON
 
 ## TIMING ATTACKS
 
-The ledger is protected from these attacks because the node software is prepared to deal with double spend detection and resolution over some time (which users don't notice). However, the receiving entities who are unprepared to deal with double spend detection and resolution are not protected.
+Timing attacks can occur because transactions can be rolled back. TODO: Transaction roll backs will be removed in the future.
 
-In a timing attack, a victim (exchange or shop) sees a send which has the required low confirmation quorum (below the majority), says that it's confirmed, and immediately starts providing the service. The victim's node detects a double spend immediately afterwards, but this has no effect if the victim's management software isn't listening for double spend detections.
-
-Even if the victim would listen for double spend detections, the service may have already been provided.
-
-
-
-### DOUBLE SPENDS AT A SHOP ATTACK
-
-This is a timing attack.
-
-The attacker sends some nano to an account he controls, and then double spends the nano by buying from a shop.
-
-The shop's accounting system sees the send which has the required low confirmation quorum (below the majority), says "okay, this payment is confirmed" and ships the products to the attacker.
-
-The shop's node may detect a double spend immediately afterwards, but it could be a nanosecond too late if the shop's management software doesn't check again to see whether there was a double spend, before shipping.
-
-This means that the shop must be prepared for this scenario. The shop can do two confirmation verifications, one at the start of an order, then another one before the products are shipped. During the time required to prepare the package, more confirmations have arrived and the desired confirmation quorum was likely achieved.
+In a timing attack, a victim (exchange or shop) sees a send, says that it's confirmed, and immediately starts providing the service. The victim's node may detect and roll back a double spend immediately afterwards, but this has no effect if the victim's management software isn't listening for double spend detections, or detects them a nanosecond after providing the service.
 
 
 
@@ -345,17 +325,15 @@ This means that the shop must be prepared for this scenario. The shop can do two
 
 This is a timing attack.
 
-The attacker can double spend the same amount of nano to multiple exchanges, if the exchanges don't use a majority confirmation quorum.
-
-An attacker creates an account on exchanges X and Y.
-
-The attacker deposits nano in the account from exchange X. The attacker double spends a deposit (of the same amount of nano) in the account from exchange Y.
-
-The attacker exchanges the nano for another currency and withdraws everything. The attacker has now doubled his money. The double spend detection is useless at this point since the withdrawn currency is not Nano, so rolling the blocks back doesn't affect the attacker.
-
 This attack may be possible because the large exchanges allow now (or maybe in the future) very fast deposits and withdrawals, and the time required to detect a double spend may be longer than the attack time.
 
 When distributed exchanges will be a thing, such an attack will be amplified because the trade from a currency to another will happen much faster, and there will be no "verified" exchange accounts to slow the attacker down.
+
+An attacker creates an account on exchanges X and Y.
+
+The attacker deposits nano in the account from exchange X. The attacker double spends the same nano in the form of a deposit in the account from exchange Y.
+
+The attacker exchanges the nano for another currency and withdraws everything, on both exchanges. The attacker has now doubled his money. Nano's double spend detection is useless at this point since the withdrawn currency is not Nano, so rolling the blocks back doesn't affect the attacker, but only the exchange for which the deposit was rolled back.
 
 ***
 
@@ -367,7 +345,7 @@ When distributed exchanges will be a thing, such an attack will be amplified bec
 
 Q: What type of cryptocurrency is Nano?
 
-A: Nano is a delegated voting cryptocurrency which uses digital signatures (to prevent forgery), voting (to provide consensus), double spend detection (to allow quick confirmations while maintaining ledger integrity), DAG (to chain the blocks), block lattice (to provide ledger integrity starting from the genesis block), peer to peer networking (to balance the network traffic).
+A: Nano is a delegated voting cryptocurrency which uses digital signatures (to prevent forgery), voting (to provide consensus), double spend detection (to maintain ledger integrity), DAG (to chain the blocks), block lattice (to provide ledger integrity starting from the genesis block), peer to peer networking (to balance the network traffic).
 
 
 
@@ -443,7 +421,7 @@ A: Non-representative nodes don't vote, they just load-balance the network traff
 
 Running a node improves the performance and reliability of the network, so of double spend detections, so it helps maintain the ledger integrity.
 
-However, they also increase the overall network traffic because all the nodes are asking for blocks when bootstraping and when solving block gaps.
+However, they also increase the overall network traffic because all the nodes are asking for blocks when bootstrapping and when solving block gaps.
 
 
 
@@ -779,7 +757,7 @@ The consensus in a shard doesn't depend on the consensus in other shards. The vo
 
 When a send is made, the send block is broadcast to the shards of the sender and of the receiver. If the sender double spends in another shard, the double spend would be detected in the sender's shard by various nodes, nodes which would then broadcast a double spend notification to the shard of the receiver of each block involved in the double spend.
 
-The maximum voting weight in each shard, relative to which the confirmation quorum percentage is determined, should be the maximum voting weight that was ever online in that shard. If the maximum voting weight were the maximum possible (133 millions) for every shard then transactions could end up stalling in the shards with not enough representatives to cover the desired number votes (like 51%).
+The maximum voting weight in each shard, relative to which the confirmation quorum percentage is determined, should be the maximum voting weight that was ever online in that shard. If the maximum voting weight were the maximum possible (133 millions) for every shard then transactions could end up stalling in the shards with not enough representatives to cover the confirmation quorum.
 
 Shards don't have to be in sync, and no locks are necessary at shard level.
 
