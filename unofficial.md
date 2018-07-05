@@ -42,9 +42,9 @@ These options allow users to adjust their confirmation expectations based on the
 
 Should nodes use a supermajority (65%) confirmation quorum? Ideally, they should use a 100% confirmation quorum. The problem is that some representatives may be offline and unable to vote, so a quorum would not be reached. Some representatives may be offline on purpose, in order to make it impossible for transactions to achieve a quorum. So, the lower the quorum is, the more fault tolerant it is, but at the same time the more likely it is for a "TWO QUORUMS ATTACK" to succeed. A supermajority is a good balance for large transacted amounts, since an attack would be absurdly expensive, yet the confirmation quorum would be reached fast enough.
 
-Currently, the 30 largest online representatives have together about 89% from the maximum voting weight (133 millions). The 2 largest representatives have about 30%. If these are offline, about 59% remain available.
+Currently, there are 43 representatives with a voting weight above 0.1% from the maximum voting weight (133 millions), which vote at least 99% of the time. Together, these have a voting weight of about 84% from the maximum voting weight (133 millions). The largest representative has a voting weight of about 21%. If this is offline, a voting weight of about 63% remains available.
 
-Therefore, it's perhaps optimum to set "online_weight_minimum" with the maximum voting weight (133 millions), and "online_weight_quorom" with 58%. Since the confirmation quorum is therefore relative to the maximum voting weight, knocking more representatives offline doesn't affect the security of the confirmation process.
+Therefore, it's perhaps optimum to set "online_weight_minimum" with the maximum voting weight (133 millions), and "online_weight_quorom" with 60%. Since the confirmation quorum is therefore relative to the maximum voting weight, knocking more representatives offline doesn't affect the security of the confirmation process, only its availability.
 
 
 
@@ -187,7 +187,7 @@ In order to minimize the possibility of ledger splits, the confirmation quorum s
 
 ### GENERAL SOLUTION FOR ATTACKS
 
-In order to make all the attacks listed here become absurdly expensive, the confirmation quorum and the double spend resolution quorum must be at least a supermajority (65%) of the maximum voting weight (133 millions). The votes should be coming from several representatives in order to mitigate the effects of hacked representatives.
+In order to make all the attacks listed here become absurdly expensive, the confirmation quorum and the double spend resolution quorum must be at least a supermajority (65%) from the maximum voting weight (133 millions). The votes should be coming from several representatives in order to mitigate the effects of hacked representatives.
 
 In the case of a double spend, if a block involved in the double spend had already reached a supermajority when the double spend is detected, it must be kept (not discarded).
 
@@ -237,7 +237,7 @@ Even the receivers who wait a few minutes to see if they detect a double spend, 
 
 This type of attack can be eliminated by encrypting the blocks, to the same size (to be indistinguishable), but because each node would have to encrypt each block separately for each node from the network (otherwise they can be decrypted by the attacker), the performance penalty would be huge. It's not enough to encrypt only the network traffic between direct peers because the attacker could replace all the direct peers of the victim, and would therefore still be able to filter the traffic.
 
-SOLUTION: A supermajority (65%) confirmation quorum would make this attack absurdly expensive since the attacker would have to control over 30% from the maximum voting weight (133 millions) in order to execute the "TWO QUORUMS ATTACK".
+SOLUTION: A confirmation quorum of at least a supermajority (65%) from the maximum voting weight (133 millions) would make this attack absurdly expensive since the attacker would have to control over 30% from the maximum voting weight (133 millions) in order to execute the "TWO QUORUMS ATTACK".
 
 
 
@@ -271,7 +271,7 @@ This attack involves an attacker who double spends to an account he controls and
 
 This attack can work only in combination with a "NETWORK TRAFFIC FILTER ATTACK", where the attacker highjacks the network traffic of the victim, since it's not encrypted, and removes from it whatever blocks he needs to hide from both the in and out traffic. The attacker would also have to highjack the network traffic of all the representatives, effectively splitting the representative voting weight in two equal isolated groups.
 
-In order for this attack to succeed, it's necessary to have A >= 2 * Q - 100, since he can vote with A votes for both blocks of the double spend. "A" is the attacker's voting weight (as percentage from the maximum voting weight), and "Q" is the transaction confirmation quorum (as percentage from the maximum voting weight, which the victim requires in order to consider a transaction as confirmed). This equation is for an ideal case since in reality the voting weight of the representatives isn't perfectly splitable in two.
+In order for this attack to succeed, it's necessary to have A >= 2 * Q - 100, since he can vote with A votes for both blocks of the double spend. "A" is the attacker's voting weight (as percentage from the maximum voting weight of 133 millions), and "Q" is the transaction confirmation quorum (as percentage from the maximum voting weight, which the victim requires in order to consider a transaction as confirmed). This equation is for an ideal case since in reality the voting weight of the representatives isn't perfectly splitable in two.
 
 If this condition is not fulfilled, the attacker can't create two quorums, one for each of the blocks of his double spend.
 
@@ -285,11 +285,11 @@ Once the attacker stops filtering the network traffic, long after the maximum do
 
 This attack is far more complex and expensive than a simple "NETWORK TRAFFIC FILTER ATTACK" where the expected quorum is low and where only the blocks which allow the victim to detect a double spend have to be filtered out from the network traffic of the victim.
 
-The higher the victim's expected confirmation quorum is, the more expensive it is to perform this attack. For example, if the quorum were a supermajority (65%), the attacker would have to control over 30% from the maximum voting weight (133 millions).
+The higher the victim's expected confirmation quorum is, the more expensive it is to perform this attack. For example, if the quorum were a supermajority (65%) from the maximum voting weight (133 millions), the attacker would have to control over 30% from the maximum voting weight (133 millions).
 
 Would this attack be lucrative? Probably not, because of its complexity and because it would be too high profile due to the resources involved, but it can be done as a proof of power. Still, there are much simpler and cheaper attacks, like a DDOS.
 
-SOLUTION: A supermajority (65%) confirmation quorum would make this attack absurdly expensive since the attacker would have to control over 30% from the maximum voting weight (133 millions).
+SOLUTION: A confirmation quorum of at least a supermajority (65%) from the maximum voting weight (133 millions) would make this attack absurdly expensive since the attacker would have to control over 30% from the maximum voting weight (133 millions).
 
 Even if the attacker were to have a supermajority confirmation quorum by himself, he would still have to combine this attack with a "NETWORK TRAFFIC FILTER ATTACK" because otherwise the victim could detect a double spend.
 
@@ -346,6 +346,32 @@ The attacker exchanges the nano for another currency and withdraws everything, o
 Q: What type of cryptocurrency is Nano?
 
 A: Nano is a delegated voting cryptocurrency which uses digital signatures (to prevent forgery), voting (to provide consensus), double spend detection (to maintain ledger integrity), DAG (to chain the blocks), block lattice (to provide ledger integrity starting from the genesis block), peer to peer networking (to balance the network traffic).
+
+
+
+## PROOF OF STAKE
+
+Q: Is Nano's consensus mechanism "Proof of Stake"?
+
+A: The phrase "Proof of Stake" may make people falsely believe that nano coins have to be used as stake.
+
+Nano's consensus mechanism is based on a delegated voting system. Each account has a voting weight equal with the account balance, but this power is delegated to another account, called representative, and the representative could have a 0 account balance (so no stake in the system, yet it influences consensus).
+
+Why does Nano work? Because most of the representatives are honest. This is why, in the beginning, vote-based cryptocurrencies own the consensus-producing nodes / accounts, and they move the voting weight slowly to others, as others show themselves to be honest enough.
+
+Byzantine fault tolerance (see https://en.wikipedia.org/wiki/Byzantine_fault_tolerance ) requires that 2 / 3 of the participants be honest. That's it. It does not require a stake in the system, it does not require incentives.
+
+
+
+## BYZANTINE FAULT TOLERANCE
+
+Q: Is Nano byzantine fault tolerant?
+
+A: The confirmation quorum can make Nano byzantine fault tolerant. If some representatives decide to act maliciously, they need a combined voting weight which exceeds the confirmation quorum of the other representatives.
+
+Byzantine fault tolerance (see https://en.wikipedia.org/wiki/Byzantine_fault_tolerance ) normally requires that 2 / 3 of the participants be honest.
+
+The Nano protocol is theoretically byzantine fault tolerant, but the default deployment is not because the confirmation quorum is, by default, set way below 2 / 3 from the maximum voting weight (133 millions).
 
 
 
@@ -437,18 +463,6 @@ If a node were to use a supermajority (65%) as the confirmation quorum, this typ
 
 
 
-## BYZANTINE FAULT TOLERANCE
-
-Q: Is Nano byzantine fault tolerant?
-
-A: The confirmation quorum can make Nano byzantine fault tolerant. If some representatives decide to act maliciously, they need a combined voting weight which exceeds the confirmation quorum of the other representatives.
-
-Byzantine fault tolerance (see https://en.wikipedia.org/wiki/Byzantine_fault_tolerance ) normally requires that 2 / 3 of the participants be honest.
-
-The Nano protocol is theoretically byzantine fault tolerant, but the default deployment is not because the confirmation quorum is, by default, set way below 2 / 3 of the maximum voting weight (133 millions).
-
-
-
 ## HISTORY DESTROYED
 
 Q: What happens if all the audit nodes are destroyed and only pruned nodes remain?
@@ -537,7 +551,7 @@ Using representatives allows the network to use almost all possible votes in a d
 
 Also, there is the matter of node security. Voting nodes must be online, so the stakes would also be available online (since there is only one private key for voting, receiving and sending). This exposes very large amounts of money to very high risks, which in turn would make a lot of people avoid staking. This problem can be avoided by having a separate private key for sending, like described in "SEPARATE KEYS FOR SEND AND RECEIVE (FOR OFFLINE SENDS)".
 
-Currently, the top 8 representatives by voting weight have very few nano in them, so they don't risk much.
+The representative accounts can have even 0 nano.
 
 ***
 
