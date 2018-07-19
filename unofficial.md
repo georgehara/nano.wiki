@@ -148,7 +148,7 @@ See "SECURELY ACQUIRING THE VOTING WEIGHTS" for a way to make bootstrapping even
 
 ## SUMMARY
 
-The attacks described below try to exploit a low confirmation quorum.
+The attacks described below try to exploit a low confirmation quorum, one significantly below the supermajority (65%) from the maximum voting weight (133 millions). See "CONFIRMATION QUORUM CALCULATION" for what the default confirmation quorum is currently, and for recommendations on how to change it.
 
 The "SECURITY FALLBACK ATTACK" also tries to exploit a low quorum, but a double spend resolution quorum rather than a confirmation quorum.
 
@@ -162,9 +162,9 @@ The "TWO QUORUMS ATTACK" would be very difficult to execute because the attacker
 
 If the attacker would not isolate the representatives, the representatives would detect the double spend and reject the second block of the double spend, making the attack useless. In the meantime, the first block, the one with the quorum reached, remains valid and is in the ledger of the recipient.
 
-However, for a 50% quorum, that's all the attacker needs. The higher the quorum is above 50%, the more voting weight the attacker would have to control. The attacker's required voting weight is A >= 2 * Q - 100, since he can vote with "A" votes for both blocks of the double spend. So, at 50%, the attacker needs to control 0 voting weight. At 65%, the attacker needs to control 30% of the voting weight (on top of being able to isolate the representatives).
+However, for a 50% quorum, all the attacker needs is to isolate the representatives in two groups. The attacker would not need to be invested in Nano (to acquire voting weight). The higher the quorum is above 50%, the more voting weight the attacker would have to control. The attacker's required voting weight is A >= 2 * Q - 100, since he can vote with "A" votes for both blocks of the double spend. So, at 50%, the attacker needs to control 0 voting weight. At 65%, the attacker needs to control 30% of the voting weight (on top of being able to isolate the representatives).
 
-These attacks can be applied to any cryptocurrency which uses voting; some also require a low quorum (either for confirmation or double spend resolution). The "TWO QUORUMS ATTACK" doesn't require a low confirmation quorum.
+These attacks can be applied to any cryptocurrency which uses voting. The "TWO QUORUMS ATTACK" doesn't require a low confirmation quorum.
 
 
 ### LEDGER SPLIT
@@ -175,7 +175,7 @@ Because the network (both Internet and Nano) is working asynchronously, the ledg
 
 The Nano network can't function as a whole if there is a ledger split. If there is a ledger split, in order for the network to work again as a whole, some nodes would have to discard their ledgers and download them from elsewhere, by bootstrapping from other nodes. However, doing so means losing their known account balances, which may mean that some financial losses may be incurred by the users who have relied on these nodes for transaction confirmations.
 
-To understand a ledger split, consider a shop which treats a block as confirmed, but a double spend occurs and the representatives choose to keep the other block of the double spend. This can happen because the shop's node is attacked or because the shop's network gets disconnected before it detects a double spend. At that point, the ledger is split between the shop and the representatives.
+To understand a ledger split, consider a shop which treats a block as confirmed, but a double spend occurs afterward and the representatives choose to keep the other block of the double spend. This can happen, for example, if the shop's node gets disconnected from the network before it detects the double spend. At that point, the ledger is split between the shop and the representatives.
 
 After such a moment, the representatives would not sign a send block from the shop because they have a different frontier for the shop's account. The only way for the shop to continue to use its account is to discard its ledger and bootstrap from a ledger that the representatives use. But this means discarding the last payment received by the shop.
 
