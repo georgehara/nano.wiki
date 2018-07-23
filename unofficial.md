@@ -371,6 +371,8 @@ A: The confirmation quorum can make Nano byzantine fault tolerant. If some repre
 
 Byzantine fault tolerance (see https://en.wikipedia.org/wiki/Byzantine_fault_tolerance ) normally requires that 2 / 3 of the participants be honest.
 
+At this point, it's possible for representatives to roll back double spent transactions. This isn't byzantine fault tolerant because it doesn't guarantee which block involved in a double spent will be kept. The intention is to remove roll backs in the future.
+
 The Nano protocol is theoretically byzantine fault tolerant, but the default deployment is not because the confirmation quorum is, by default, set way below 2 / 3 from the maximum voting weight (133 millions).
 
 
