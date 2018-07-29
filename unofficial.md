@@ -30,7 +30,9 @@ A confirmed transaction is not necessarily final / irreversible, and can still b
 
 The confirmation quorum is calculated as:
 
-`max( voting weight of online representatives, online_weight_minimum ) * online_weight_quorom / 100`
+`quorum = max( voting weight of online representatives, online_weight_minimum ) * online_weight_quorom / 100`
+
+NOTE: A transaction is confirmed when the difference between the voting weights received by the 2 top blocks (with the same root block, ordered descendingly by the received voting weight) is over "quorum". Since this condition is too complicated to carry throughout this document, the simpler "transaction is confirmed with X% quorum" is used.
 
 You can find "online_weight_minimum" and "online_weight_quorom" in the configuration file of a node's software.
 
@@ -59,6 +61,8 @@ As they spread through the network, the blocks (sends and receives) are signed b
 A block is signed only by the representatives which have a minimum voting weight, else the representatives with smaller voting weights would waste too much network resources by broadcasting their votes. Currently, the required minimum voting weight is 0.1% from the voting weight of the representatives which are online.
 
 A random node receives blocks that are signed by various representatives. The votes of the representatives are not stored because they would take too much space. The voting weights of the signing representatives are accumulated in a field called "confirmation weight", which is also not stored. In order for a transaction to be considered confirmed, the confirmation weight must exceed the confirmation quorum.
+
+NOTE: A transaction is confirmed when the difference between the voting weights received by the 2 top voted blocks (with the same root block, ordered descendingly by the received voting weight) is over "quorum". Since this condition is too complicated to carry throughout this document, the simpler "transaction is confirmed with X% quorum" is used.
 
 TODO: In order to accumulate the voting weight of a representative, the representative's voting weight must be stored for a minimum time in the local ledger. If this time hasn't yet passed, the representative's voting weight which is hardcoded in the wallet is used instead. This ensures that the voting weight is not quickly moved around from representative to representative to make it appear as if there are a lot of representatives (with large voting weights) which have signed a block in good faith.
 
@@ -385,7 +389,7 @@ The default quorum in Nano is 50% from the online voting weight, hence it's not 
 
 Furthermore, Nano isn't currently byzantine fault tolerant because it allows transaction rollbacks, which means that there is no guarantee that a transaction will remain in the ledger after its quorum is reached. (Rollbacks will be removed in the future.)
 
-A node which requires a high level of security, can set its confirmation quorum to a supermajority (65%) from the maximum voting weight (133 millions); for how to do this, see the recommendations from "CONFIRMATION QUORUM CALCULATION". Even in this case, there could still be a ledger split among the representatives, but this is easy to fix by hand because a supermajority of them have the same frontiers for the acounts involved in the double spend. The problem is that since rollbacks are possible, the node still has no guarantee that its receives are final.
+A node which requires a high level of security, can set its confirmation quorum to a supermajority (65%) from the maximum voting weight (133 millions); for how to do this, see the recommendations from "CONFIRMATION QUORUM CALCULATION". Even in this case, there could still be a ledger split among the representatives, but a supermajority of them have the same frontiers for the acounts involved in the double spend, since that's what the node has waited for. The problem is that since rollbacks are possible, the node still has no guarantee that its receives are final.
 
 You can read more about Byzantine fault tolerance at https://medium.com/@alexandratran/a-cursory-introduction-to-byzantine-fault-tolerance-and-alternative-consensus-1155a5594f18
 
