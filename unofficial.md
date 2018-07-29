@@ -32,7 +32,7 @@ The confirmation quorum is calculated as:
 
 `quorum = max( voting weight of online representatives, online_weight_minimum ) * online_weight_quorom / 100`
 
-NOTE: A transaction is confirmed when the difference between the voting weights received by the 2 top blocks (with the same root block, ordered descendingly by the received voting weight) is over "quorum". Since this condition is too complicated to carry throughout this document, the simpler "transaction is confirmed with X% quorum" is used.
+NOTE: A transaction is confirmed when the difference between the voting weights received by two successive blocks (with the same root block) is over "quorum". Since this condition is too complicated to carry throughout this document, the simpler "transaction is confirmed with X% quorum" is used.
 
 You can find "online_weight_minimum" and "online_weight_quorom" in the configuration file of a node's software.
 
@@ -62,7 +62,7 @@ A block is signed only by the representatives which have a minimum voting weight
 
 A random node receives blocks that are signed by various representatives. The votes of the representatives are not stored because they would take too much space. The voting weights of the signing representatives are accumulated in a field called "confirmation weight", which is also not stored. In order for a transaction to be considered confirmed, the confirmation weight must exceed the confirmation quorum.
 
-NOTE: A transaction is confirmed when the difference between the voting weights received by the 2 top voted blocks (with the same root block, ordered descendingly by the received voting weight) is over "quorum". Since this condition is too complicated to carry throughout this document, the simpler "transaction is confirmed with X% quorum" is used.
+NOTE: A transaction is confirmed when the difference between the voting weights received by two successive blocks (with the same root block) is over "quorum". Since this condition is too complicated to carry throughout this document, the simpler "transaction is confirmed with X% quorum" is used.
 
 TODO: In order to accumulate the voting weight of a representative, the representative's voting weight must be stored for a minimum time in the local ledger. If this time hasn't yet passed, the representative's voting weight which is hardcoded in the wallet is used instead. This ensures that the voting weight is not quickly moved around from representative to representative to make it appear as if there are a lot of representatives (with large voting weights) which have signed a block in good faith.
 
