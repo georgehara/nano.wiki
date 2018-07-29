@@ -375,6 +375,20 @@ At this point, it's possible for representatives to roll back double spent trans
 
 The Nano protocol is theoretically byzantine fault tolerant, but the default deployment is not because the confirmation quorum is, by default, set way below 2 / 3 from the maximum voting weight (133 millions).
 
+--
+
+Q: Isn't Nano's 50% confirmation quorum byzantine fault tolerant?
+
+Byzantine fault tolerance must be resilient to partitioning, which means that the confirmation quorum has to be relative to the maximum number of votes. In a Byzantine fault tolerant system, less than one third of the participants may be malicious.
+
+The default quorum in Nano is 50% from the *online* voting weight, hence it's not resilient to partitioning. This is because if conflicting transactions (like a double spend) occur in multiple partitions, once the partitions join together, it can't resolve the conflicts and you get a ledger split (and the consequent inability to continue to transact with the involved accounts). See "LEDGER SPLIT".
+
+Furthermore, Nano isn't currently byzantine fault tolerant because it allows transaction rollbacks, which means that there is no guarantee that a transaction will remain in the ledger after its quorum is reached. (Rollbacks will be removed in the future.)
+
+A node which requires a high level of security, can set its confirmation quorum to a supermajority (65%) from the maximum voting weight (133 millions); for how to do this, see the recommendations from "CONFIRMATION QUORUM CALCULATION". Even in this case, there could still be a ledger split among the representatives (but easy to fix by hand). The problem is that since rollbacks are possible, the node still has no guarantee that its receives are final.
+
+You can read more about Byzantine fault tolerance at https://medium.com/@alexandratran/a-cursory-introduction-to-byzantine-fault-tolerance-and-alternative-consensus-1155a5594f18
+
 
 
 ## NANO'S FUTURE
