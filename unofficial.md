@@ -389,7 +389,9 @@ The default quorum in Nano is 50% from the online voting weight, hence it's not 
 
 Furthermore, Nano isn't currently byzantine fault tolerant because it allows transaction rollbacks, which means that there is no guarantee that a transaction will remain in the ledger after its quorum is reached. (Rollbacks will be removed in the future.)
 
-A node which requires a high level of security, can set its confirmation quorum to a supermajority (65%) from the maximum voting weight (133 millions); for how to do this, see the recommendations from "CONFIRMATION QUORUM CALCULATION". Even in this case, there could still be a ledger split among the representatives, but a supermajority of them have the same frontiers for the acounts involved in the double spend, since that's what the node has waited for. The problem is that since rollbacks are possible, the node still has no guarantee that its receives are final.
+A node which requires a high level of security, can set its confirmation quorum to a supermajority (65%) from the maximum voting weight (133 millions); for how to do this, see the recommendations from "CONFIRMATION QUORUM CALCULATION". The problem is that since rollbacks are possible, the node still has no guarantee that its receives are final.
+
+Even in the case of waiting for a supermajority, there could still be a ledger split among the representatives, but a supermajority of them have the same frontiers for the acounts involved in the double spend, since that's what the node has waited for (= a supermajority), so the network can continue to work properly. The nodes in the remaining minority of 35%, which has the other blocks as frontiers, will have to bootstrap again because they were using a less secure smaller confirmation quorum.
 
 You can read more about Byzantine fault tolerance at https://medium.com/@alexandratran/a-cursory-introduction-to-byzantine-fault-tolerance-and-alternative-consensus-1155a5594f18
 
