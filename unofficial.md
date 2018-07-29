@@ -177,13 +177,15 @@ Unlike cryptocurrencies which have a single global ledger, in Nano each node has
 
 Because the network (both Internet and Nano) is working asynchronously, the ledgers can differ significantly among the nodes, and can present unreconcilable accounting realities to their users and to the nodes which bootstrap from them. This is known as a split ledger.
 
-The Nano network can't function as a whole if there is a ledger split. If there is a ledger split, in order for the network to work again as a whole, some nodes would have to discard their ledgers and download them from elsewhere, by bootstrapping from other nodes. However, doing so means losing their known account balances, which may mean that some financial losses may be incurred by the users who have relied on these nodes for transaction confirmations.
-
 To understand a ledger split, consider a shop which treats a block as confirmed, but a double spend occurs afterward and the representatives choose to keep the other block of the double spend. This can happen, for example, if the shop's node gets disconnected from the network before it detects the double spend. At that point, the ledger is split between the shop and the representatives.
 
 After such a moment, the representatives would not sign a send block from the accounts involved in the double spend because they have a different frontier for those accounts. The only way for the shop to continue to use its account is to discard its ledger and bootstrap from a ledger that the representatives use. But this means discarding the last payment(s) received by the shop.
 
-It is critical that the ledgers of the representatives are as similar as possible. This is because only the representatives vote to confirm transactions, and they do so according to their ledgers, so their ledgers are the "correct" ones for the entire network.
+The ledger split affects only the accounts involved in a double spend (not all the accounts in the ledger), including those that are later indirectly linked to the double spend (by receiving new spends). The accounts that were involved in the double spend would have to discard their ledgers and download them from elsewhere, by bootstrapping from other nodes. However, doing so means losing their known account balances, which may mean that some financial losses may be incurred by the users who have relied on these nodes for transaction confirmations.
+
+A ledger split matters most if it affects the representatives. A representative ledger split can occur if the representatives are split in 2 groups during a "TWO QUORUMS ATTACK", and a double spend is performed.
+
+In the case of a ledger split, a representative should never bootstrap the entire ledger, but only the affected accounts. This is because there may have been in the past another double spend to an account which has waited for a supermajority (65%) confirmation quorum. Obviously, if the entire ledger were to be bootstrapped, that spend that waited for a supermajority would be lost as well, and if the representative which performs the bootstrap has enough voting weight, it might become impossible for the this last account to ever receive again a supermajority confirmation quorum.
 
 In order to minimize the possibility of ledger splits, the confirmation quorum should be a supermajority (65%) from the maximum voting weight (133 millions); see the recommendations from the "CONFIRMATION QUORUM CALCULATION". See the "TWO QUORUMS ATTACK" to understand why this should be done.
 
@@ -311,7 +313,7 @@ If the quorum is 5% and the attacker has 1%, the maximum number of quorums that 
 
 Q: Let's say that an attacker successfully splits the network in two and double spends in both parts. What happens when the partitioning ends?
 
-A: When the partitioning ends, the quorum becomes unachievable for the accounts involved in the double spend, and that has to be solved manually in the ledgers of enough representatives that can produce the new quorum. For details about a ledger split, see the "LEDGER SPLIT".
+A: When the partitioning ends, the quorum becomes unachievable in the future for the accounts involved in the double spend, and that has to be solved in the ledgers of enough representatives that can produce the quorum. For details about a ledger split, see the "LEDGER SPLIT".
 
 In order to mitigate this attack, increase the quorum as recommended in the "CONFIRMATION QUORUM CALCULATION".
 
@@ -385,13 +387,13 @@ Q: Isn't Nano's 50% confirmation quorum byzantine fault tolerant?
 
 Byzantine fault tolerance must be resilient to partitioning, which means that the confirmation quorum has to be relative to the maximum number of votes. In a Byzantine fault tolerant system, less than one third of the participants may be malicious.
 
-The default quorum in Nano is 50% from the online voting weight, hence it's not resilient to partitioning. This is because if conflicting transactions (like a double spend) occur in multiple partitions, once the partitions join together, the network can't resolve the conflicts and you get a ledger split (and the consequent inability to continue to transact with the involved accounts).  For details about a ledger split, see the "LEDGER SPLIT".
+The default quorum in Nano is 50% from the online voting weight, hence it's not resilient to partitioning. This is because if conflicting transactions (like a double spend) occur in multiple partitions (see "TWO QUORUMS ATTACK"), once the partitions join together, the network can't resolve the conflicts and a ledger split exists (this includes the inability to continue to transact with the involved accounts). For details about a ledger split, see the "LEDGER SPLIT".
 
 Furthermore, Nano isn't currently byzantine fault tolerant because it allows transaction rollbacks, which means that there is no guarantee that a transaction will remain in the ledger after its quorum is reached. (Rollbacks will be removed in the future.)
 
 A node which requires a high level of security, can set its confirmation quorum to a supermajority (65%) from the maximum voting weight (133 millions); for how to do this, see the recommendations from "CONFIRMATION QUORUM CALCULATION". The problem is that since rollbacks are possible, the node still has no guarantee that its receives are final.
 
-Even in the case of waiting for a supermajority, there could still be a ledger split among the representatives, but a supermajority of them have the same frontiers for the acounts involved in the double spend, since that's what the node has waited for (= a supermajority), so the network can continue to work properly. The nodes in the remaining minority of 35%, which has the other blocks as frontiers, will have to bootstrap again because they were using a less secure smaller confirmation quorum.
+Even in the case of waiting for a supermajority, there could still be a ledger split among the representatives, but a supermajority of them have the same frontiers for the acounts involved in the double spend, since that's what the node has waited for (= a supermajority), so the network can continue to work properly (for the involved accounts).
 
 You can read more about Byzantine fault tolerance at https://medium.com/@alexandratran/a-cursory-introduction-to-byzantine-fault-tolerance-and-alternative-consensus-1155a5594f18
 
