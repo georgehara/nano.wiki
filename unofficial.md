@@ -177,7 +177,7 @@ The Nano network can't function as a whole if there is a ledger split. If there 
 
 To understand a ledger split, consider a shop which treats a block as confirmed, but a double spend occurs afterward and the representatives choose to keep the other block of the double spend. This can happen, for example, if the shop's node gets disconnected from the network before it detects the double spend. At that point, the ledger is split between the shop and the representatives.
 
-After such a moment, the representatives would not sign a send block from the shop because they have a different frontier for the shop's account. The only way for the shop to continue to use its account is to discard its ledger and bootstrap from a ledger that the representatives use. But this means discarding the last payment received by the shop.
+After such a moment, the representatives would not sign a send block from the accounts involved in the double spend because they have a different frontier for those accounts. The only way for the shop to continue to use its account is to discard its ledger and bootstrap from a ledger that the representatives use. But this means discarding the last payment(s) received by the shop.
 
 It is critical that the ledgers of the representatives are as similar as possible. This is because only the representatives vote to confirm transactions, and they do so according to their ledgers, so their ledgers are the "correct" ones for the entire network.
 
@@ -381,11 +381,11 @@ Q: Isn't Nano's 50% confirmation quorum byzantine fault tolerant?
 
 Byzantine fault tolerance must be resilient to partitioning, which means that the confirmation quorum has to be relative to the maximum number of votes. In a Byzantine fault tolerant system, less than one third of the participants may be malicious.
 
-The default quorum in Nano is 50% from the *online* voting weight, hence it's not resilient to partitioning. This is because if conflicting transactions (like a double spend) occur in multiple partitions, once the partitions join together, it can't resolve the conflicts and you get a ledger split (and the consequent inability to continue to transact with the involved accounts). See "LEDGER SPLIT".
+The default quorum in Nano is 50% from the online voting weight, hence it's not resilient to partitioning. This is because if conflicting transactions (like a double spend) occur in multiple partitions, once the partitions join together, the network can't resolve the conflicts and you get a ledger split (and the consequent inability to continue to transact with the involved accounts).  For details about a ledger split, see the "LEDGER SPLIT".
 
 Furthermore, Nano isn't currently byzantine fault tolerant because it allows transaction rollbacks, which means that there is no guarantee that a transaction will remain in the ledger after its quorum is reached. (Rollbacks will be removed in the future.)
 
-A node which requires a high level of security, can set its confirmation quorum to a supermajority (65%) from the maximum voting weight (133 millions); for how to do this, see the recommendations from "CONFIRMATION QUORUM CALCULATION". Even in this case, there could still be a ledger split among the representatives (but easy to fix by hand). The problem is that since rollbacks are possible, the node still has no guarantee that its receives are final.
+A node which requires a high level of security, can set its confirmation quorum to a supermajority (65%) from the maximum voting weight (133 millions); for how to do this, see the recommendations from "CONFIRMATION QUORUM CALCULATION". Even in this case, there could still be a ledger split among the representatives, but this is easy to fix by hand because a supermajority of them have the same frontiers for the acounts involved in the double spend. The problem is that since rollbacks are possible, the node still has no guarantee that its receives are final.
 
 You can read more about Byzantine fault tolerance at https://medium.com/@alexandratran/a-cursory-introduction-to-byzantine-fault-tolerance-and-alternative-consensus-1155a5594f18
 
