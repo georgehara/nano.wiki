@@ -643,15 +643,15 @@ SUMMARY: This is a mechanism which minimizes the influence of a central point of
 
 This mechanism allows a node to obtain the voting weights of the representatives, using consensus rather than cryptographic proofs that are verifiable up to the genesis block.
 
-This mechanism is particularly important for light nodes, nodes which need to be able to bootstrap very quickly. A light node would not need to download the frontiers of all the accounts from the network, it only needs the frontiers of the accounts that it uses (mainly, its own).
+This mechanism is particularly important for light nodes, nodes which need to be able to bootstrap very quickly. A light node would not need to download the frontiers of all the accounts from the network, it only needs the frontiers of the accounts that it uses (mainly, its own) and the voting weights of the representatives whose voting weights are used for transaction confirmations.
 
-Let's choose a value N as the largest number of representatives whose voting weights we want to know. Let's say that N = 100.
+A representative's voting weight is used for transaction confirmations if it's at least 0.1% from the maximum voting weight (133 millions). Currently, there are 43 such representatives.
 
-Let's say that SV = 1 / N from the maximum voting weight (133 millions).
+Let's choose a value MVW = 0.03%, as a percentage from the maximum voting weight (133 millions), so that the number of representatives whose voting weight is at least MVW is much higher than 43. Currently, there are about 100 such representatives; this number is called N.
 
-Every representative, which had a voting weight above SV in the past week, has to create a snapshot of the voting weights of the top N representatives from its ledger; the top is determined by sorting the representatives by voting weight, in descending order. The snapshot is created once a day, signed and broadcast.
+Every representative whose voting weight was at least MVW in the past week, has to create a snapshot of the voting weights of the representatives (from its ledger) whose voting weight was at least MVW in the past week. The snapshot is created once a day, signed and broadcast.
 
-Rebroadcasts have to be done only for the snapshots created by the representatives which had a voting weight above SV in the past week, to minimize the potential network spamming attacks from malicious representatives.
+Rebroadcasts have to be done only for the snapshots created by the representatives whose voting weight was at least MVW in the past week, in order to minimize the potential network spamming attacks from malicious representatives.
 
 Because N is small, a snapshot is also small. To identify a representative, 32 bytes are required. The voting weight requires 8 bytes, but this could be reduced to 4 because approximations are fine. The size of a snapshot is about (32 + 8) * 100 = 4 KB.
 
@@ -662,18 +662,19 @@ A node can request a snapshot blob from any of its peers. Since the blob contain
 A node has to cache the last valid snapshot blob. When a node has no cached snapshot blob, the voting weight distribution which is harcoded into the wallet is used instead.
 
 A snapshot has to be validated:
-* The sum of the voting weights must be below the maximum (133 millions).
+* It must be signed by a representative which is known to the node either from the hardcoded wallet data or from the cached snapshot blobs received in the past week.
+* The voting weight of the signer must have been at least MVW either in the hardcoded wallet data or in the cached snapshot blobs received in the past week.
+* The signer must be a representative contained in the snapshot.
+* The sum of the voting weights of the contained representatives must be below the maximum (133 millions).
 
 The snapshot blob has to be validated:
-* The number of snapshots from the blob may not be above N.
-* The signature of each snapshot from the blob must have been created by a representative which is known to the node, either from the last cached snapshot blob or from the hardcoded wallet data.
-* The sum of the voting weights of the creators of all the snapshots from the blob, creators known to the node, must be above a majority threshold MT; it's preferable to have MT >= supermajority (65%).
+* The sum of the voting weights of the signers of all the snapshots from the blob, should be at least the supermajority (65%) from the maximum voting weight (133 millions).
 
 Since the snapshots from the snapshot blob will never be identical, in order to handle the differences, a node must create the voting weight distribution as an average voting weight for each representative from the snapshot blob.
 
-The average should be weighted by the voting weight of each creator of a snapshot. The average should be median in order to avoid the effect of dramatic differences in just a few of the snapshots from the same blob, for the same representative. Median average means that the average of [1, 2, 1000] is 2.
+The average should be weighted by the voting weight of each signer of a snapshot. The average should be median in order to avoid the effect of dramatic differences in just a few of the snapshots from the same blob, for the same representative. Median average means that the average of [1, 2, 1000] is 2.
 
-New representatives may be introduced to the node, if each representative is present in enough snapshots so that the sum of the voting weights of the known representatives which have created the snapshots in which the new representatives are present, is above MT.
+A node may add the new / unknown representatives from a snapshot blob if each such representative is voted, in the blob, with a supermajority (65%) from the maximum voting weight (133 millions). The number of votes received by a new representative, in the blob, is equal with the sum of the voting weights of the known representatives which have signed the snapshots in which the new representative is present.
 
 
 
