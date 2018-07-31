@@ -371,31 +371,41 @@ Byzantine fault tolerance (see https://en.wikipedia.org/wiki/Byzantine_fault_tol
 
 ## BYZANTINE FAULT TOLERANCE
 
-Q: Is Nano byzantine fault tolerant?
+Q: Is Nano Byzantine fault tolerant?
 
-A: The confirmation quorum can make Nano byzantine fault tolerant. If some representatives decide to act maliciously, they need a combined voting weight which exceeds the confirmation quorum of the other representatives.
+A: The confirmation quorum can make Nano Byzantine fault tolerant. If some representatives decide to act maliciously, they need a combined voting weight which exceeds the confirmation quorum of the other representatives.
 
 Byzantine fault tolerance (see https://en.wikipedia.org/wiki/Byzantine_fault_tolerance ) normally requires that 2 / 3 of the participants be honest.
 
-At this point, it's possible for representatives to roll back double spent transactions. This isn't byzantine fault tolerant because it doesn't guarantee which block involved in a double spent will be kept. The intention is to remove roll backs in the future.
+At this point, it's possible for representatives to roll back double spent transactions. This isn't Byzantine fault tolerant because it doesn't guarantee which block involved in a double spent will be kept. The intention is to remove roll backs in the future.
 
-The Nano protocol is theoretically byzantine fault tolerant, but the default deployment is not because the confirmation quorum is, by default, set way below 2 / 3 from the maximum voting weight (133 millions).
+The Nano protocol is theoretically Byzantine fault tolerant, but the default deployment is not because the confirmation quorum is, by default, set way below 2 / 3 from the maximum voting weight (133 millions).
 
 --
 
-Q: Isn't Nano's 50% confirmation quorum byzantine fault tolerant?
+Q: Isn't Nano's 50% confirmation quorum Byzantine fault tolerant?
 
 Byzantine fault tolerance must be resilient to partitioning, which means that the confirmation quorum has to be relative to the maximum number of votes. In a Byzantine fault tolerant system, less than one third of the participants may be malicious.
 
 The default quorum in Nano is 50% from the online voting weight, hence it's not resilient to partitioning. This is because if conflicting transactions (like a double spend) occur in multiple partitions (see "TWO QUORUMS ATTACK"), once the partitions join together, the network can't resolve the conflicts and a ledger split exists (this includes the inability to continue to transact with the involved accounts). For details about a ledger split, see the "LEDGER SPLIT".
 
-Furthermore, Nano isn't currently byzantine fault tolerant because it allows transaction rollbacks, which means that there is no guarantee that a transaction will remain in the ledger after its quorum is reached. (Rollbacks will be removed in the future.)
+Furthermore, Nano isn't currently Byzantine fault tolerant because it allows transaction rollbacks, which means that there is no guarantee that a transaction will remain in the ledger after its quorum is reached. (Rollbacks will be removed in the future.)
 
 A node which requires a high level of security, can set its confirmation quorum to a supermajority (65%) from the maximum voting weight (133 millions); for how to do this, see the recommendations from "CONFIRMATION QUORUM CALCULATION". The problem is that since rollbacks are possible, the node still has no guarantee that its receives are final.
 
 Even in the case of waiting for a supermajority, there could still be a ledger split among the representatives, but a supermajority of them have the same frontiers for the acounts involved in the double spend, since that's what the node has waited for (= a supermajority), so the network can continue to work properly (for the involved accounts).
 
 You can read more about Byzantine fault tolerance at https://medium.com/@alexandratran/a-cursory-introduction-to-byzantine-fault-tolerance-and-alternative-consensus-1155a5594f18
+
+--
+
+Q: Isn't decentralized Byzantine fault tolerance possible only in a Proof-of-Work system, not in a Proof-of-Stake system?
+
+In Nano, transactions are confirmed by representatives. The critical thing for a node to know in order to be able to confirm transactions is the distribution of the voting weights of a few tens of representatives. Currently, this list of voting weights is in the wallets, so it's provided by the wallet developers, so it's partly centralized; it's only "partly" because a user can choose from the wallets made by different developers.
+
+The section "DISTRIBUTED VOTING WEIGHTS ACQUISITION" describes a (non-Proof-of-Work) solution for getting this list of voting weights in a decentralized manner, instead of getting them from the wallet. This solution shows how Proof-of-Stake can be Byzantine fault tolerant in a decentralized system, at least to the extent that the user has to trust the voting weights from the wallets only the first time they use it. Since the user has to trust the wallet every time he uses and update it, it's perfectly fine to trust once the list of voting weights from the wallet.
+
+In contrast, in Proof-of-Work the user can never know which chain is the longest, and if this longest chain is honest. It may be easy for someone to obtain over 50% of the hashrate that's necessary to break Proof-of-Work. This is how easy it is: https://www.crypto51.app
 
 
 
