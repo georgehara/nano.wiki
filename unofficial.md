@@ -371,19 +371,19 @@ Byzantine fault tolerance (see https://en.wikipedia.org/wiki/Byzantine_fault_tol
 
 Q: Is Nano Byzantine fault tolerant?
 
-A: Byzantine fault tolerance means that a system must reach an agreement in the presence of faults that may appear as non-faults. Byzantine fault tolerance doesn't necessarily involve malicious human interference.
+A: Byzantine fault tolerance means that a system must reach an agreement in the presence of faults that may appear as non-faults, where the faults aren't necessarily the consequence of malicious human action.
 
 You can read about Byzantine fault tolerance at https://en.wikipedia.org/wiki/Byzantine_fault_tolerance and https://medium.com/@alexandratran/a-cursory-introduction-to-byzantine-fault-tolerance-and-alternative-consensus-1155a5594f18
 
 The Nano protocol can be Byzantine fault tolerant, but, currently, double spend transactions can be rolled back. Rollbacks aren't Byzantine fault tolerant because they don't guarantee which block involved in a double spend will  remain in the ledger after its quorum is reached. The intention is to remove rollbacks in the future, so Nano will be Byzantine fault tolerant.
 
-Nano's Byzantine fault tolerance is not resilient to network partitioning (see "TWO QUORUMS ATTACK") because the default confirmation quorum is much smaller than the supermajority (65%) from the maximum voting weight (133 millions).
+Nano's Byzantine fault tolerance is not resilient to malicious network partitioning (see "TWO QUORUMS ATTACK") because the default confirmation quorum is much smaller than the supermajority (65%) from the maximum voting weight (133 millions).
 
 This means that if conflicting transactions (like a double spend) occur in multiple partitions (see "TWO QUORUMS ATTACK"), once the partitions join together, the network can't resolve the conflicts and a ledger split occurs (which includes the inability to continue to transact with the involved accounts). For details about a ledger split, see the "LEDGER SPLIT".
 
 A node which requires a high level of security, can set its confirmation quorum to a supermajority (65%) from the maximum voting weight (133 millions); for how to do this, see the recommendations from "CONFIRMATION QUORUM CALCULATION". The problem is that since rollbacks are currently possible, the node still has no guarantee that its receives are final.
 
-Even in the case of waiting for a supermajority, there could still be a ledger split among the representatives, and this split will have to be fixed by some representatives by discarding the frontiers of the accounts that don't match to the majority of the network. This effectively behaves as a roll back and could be theoretically exploited by attackers. However, this type of attack is even more difficult than a "TWO QUORUMS ATTACK".
+Even in the case of waiting for a supermajority, there could still be a ledger split among the representatives, and this split will have to be fixed by some representatives by discarding the frontiers of the accounts that don't match to the rest of the network. This effectively behaves as a roll back and could be theoretically exploited by attackers. However, this type of attack is even more difficult than a "TWO QUORUMS ATTACK". It's still very important for representatives with a large voting weight to be very careful if they ever discard their current ledger and bootstrap again (because the newly boostrapped ledger may be missing some transactions that had a supermajority in the previous ledger).
 
 --
 
