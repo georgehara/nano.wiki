@@ -12,6 +12,30 @@ This document contains what's missing from the official documentation, and is an
 
 ***
 
+## OVERVIEW
+
+
+
+### CRYPTOCURRENCY TYPE
+
+Nano is a delegated voting cryptocurrency which uses digital signatures (to prevent forgery), voting (to provide consensus), double spend detection (to maintain ledger integrity), DAG (to chain the blocks), block lattice (to provide ledger integrity starting from the genesis block), peer to peer networking (to balance the network traffic).
+
+
+
+### CONSENSUS
+
+When an account A is created, another account is automatically chosen (from a curated list) to be A's delegate; A can later change the delegate.
+
+The delegate is automatically assigned a voting weight equal with the balance of the account A. The sum of the voting weights that are assigned to a delegate from all delegating accounts A is the voting weight of the delegate.
+
+Delegates can choose to be representatives. A representative whose voting weight is at least 0.1% from the maximum voting weight (133 millions) participates in the confirmation of transactions.
+
+To confirm a transaction initiated by A, the system adds together the voting weights of all the representatives that are online, and if the total exceeds a minimum threshold (which is configurable) then the transaction is considered confirmed.
+
+If a double spend is detected, the difference between the voting weights received by the blocks involved in the double spend must be over 50% in favor of one of the blocks.
+
+
+
 ## CONFIRMATION PROCESS
 
 
@@ -358,14 +382,6 @@ The attacker exchanges the nano for another currency and withdraws everything, o
 ***
 
 # QA
-
-
-
-## CRYPTOCURRENCY TYPE
-
-Q: What type of cryptocurrency is Nano?
-
-A: Nano is a delegated voting cryptocurrency which uses digital signatures (to prevent forgery), voting (to provide consensus), double spend detection (to maintain ledger integrity), DAG (to chain the blocks), block lattice (to provide ledger integrity starting from the genesis block), peer to peer networking (to balance the network traffic).
 
 
 
