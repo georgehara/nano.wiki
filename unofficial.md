@@ -189,6 +189,30 @@ In order to minimize the possibility of ledger splits, the confirmation quorum s
 
 
 
+#### NETWORK PARTITIONING
+
+Nano's is not resilient to malicious network partitioning (see "TWO QUORUMS ATTACK") because the default confirmation quorum is much smaller than the supermajority (65%) from the maximum voting weight (133 millions).
+
+Nano is resilient to non-malicious network partitioning so long as an account doesn't (accidentally) spend / receive in multiple partitions. If an account were to do this, its frontier would no longer match among the partitions, so its blockchain would remain split after the partitions merge.
+
+(Bitcoin is also not resilient to malicious network partitioning.)
+
+This means that if conflicting transactions (like a double spend) occur in multiple partitions (see "TWO QUORUMS ATTACK"), once the partitions join together, the network can't resolve the conflicts and a ledger split occurs (which includes the inability to continue to transact with the involved accounts). For details about a ledger split, see the "LEDGER SPLIT".
+
+A node which requires a high level of security, can set its confirmation quorum to a supermajority (65%) from the maximum voting weight (133 millions); for how to do this, see the recommendations from "CONFIRMATION QUORUM CALCULATION". The problem is that since rollbacks are currently possible, the node still has no guarantee that its receives are final.
+
+Even in the case of waiting for a supermajority, there could still be a ledger split among the representatives, and this split will have to be fixed by some representatives by discarding the frontiers of the accounts that don't match to the rest of the network. This effectively behaves as a roll back and could be theoretically exploited by attackers. However, this type of attack is even more difficult than a "TWO QUORUMS ATTACK". It's still very important for representatives with a large voting weight to be very careful if they ever discard their current ledger and bootstrap again (because the newly boostrapped ledger may be missing some transactions that had a supermajority in the previous ledger).
+
+--
+
+Q: Let's say that an attacker successfully partitions the representatives in two and double spends in both partitions. What happens when the partitioning ends?
+
+A: When the partitioning ends, the quorum becomes unachievable in the future for the accounts involved in the double spend, and that has to be solved in the ledgers of enough representatives that can produce the quorum. For details about a ledger split, see the "LEDGER SPLIT".
+
+In order to mitigate this attack, increase the quorum as recommended in the "CONFIRMATION QUORUM CALCULATION".
+
+
+
 ### GENERAL SOLUTION FOR ATTACKS
 
 In order to make all the attacks listed here become absurdly expensive, the confirmation quorum and the double spend resolution quorum must be at least a supermajority (65%) from the maximum voting weight (133 millions). The votes should be coming from several representatives in order to mitigate the effects of hacked representatives.
@@ -307,14 +331,6 @@ If the quorum is 1% and the attacker has 1%, the number of isolated quorums that
 
 If the quorum is 5% and the attacker has 1%, the maximum number of quorums that he can create is (100% - 1%) / (5% - 1%) = 24.
 
---
-
-Q: Let's say that an attacker successfully splits the network in two and double spends in both parts. What happens when the partitioning ends?
-
-A: When the partitioning ends, the quorum becomes unachievable in the future for the accounts involved in the double spend, and that has to be solved in the ledgers of enough representatives that can produce the quorum. For details about a ledger split, see the "LEDGER SPLIT".
-
-In order to mitigate this attack, increase the quorum as recommended in the "CONFIRMATION QUORUM CALCULATION".
-
 
 
 ## TIMING ATTACKS
@@ -376,16 +392,6 @@ A: Byzantine fault tolerance means that a system must reach an agreement in the 
 You can read about Byzantine fault tolerance at https://en.wikipedia.org/wiki/Byzantine_fault_tolerance and https://medium.com/@alexandratran/a-cursory-introduction-to-byzantine-fault-tolerance-and-alternative-consensus-1155a5594f18
 
 The Nano protocol can be Byzantine fault tolerant, but, currently, double spend transactions can be rolled back. Rollbacks aren't Byzantine fault tolerant because they don't guarantee which block involved in a double spend will  remain in the ledger after its quorum is reached. The intention is to remove rollbacks in the future, so Nano will be Byzantine fault tolerant.
-
-Nano's Byzantine fault tolerance is not resilient to malicious network partitioning (see "TWO QUORUMS ATTACK") because the default confirmation quorum is much smaller than the supermajority (65%) from the maximum voting weight (133 millions).
-
-(To be clear, Bitcoin is not resilient to malicious network partitioning.)
-
-This means that if conflicting transactions (like a double spend) occur in multiple partitions (see "TWO QUORUMS ATTACK"), once the partitions join together, the network can't resolve the conflicts and a ledger split occurs (which includes the inability to continue to transact with the involved accounts). For details about a ledger split, see the "LEDGER SPLIT".
-
-A node which requires a high level of security, can set its confirmation quorum to a supermajority (65%) from the maximum voting weight (133 millions); for how to do this, see the recommendations from "CONFIRMATION QUORUM CALCULATION". The problem is that since rollbacks are currently possible, the node still has no guarantee that its receives are final.
-
-Even in the case of waiting for a supermajority, there could still be a ledger split among the representatives, and this split will have to be fixed by some representatives by discarding the frontiers of the accounts that don't match to the rest of the network. This effectively behaves as a roll back and could be theoretically exploited by attackers. However, this type of attack is even more difficult than a "TWO QUORUMS ATTACK". It's still very important for representatives with a large voting weight to be very careful if they ever discard their current ledger and bootstrap again (because the newly boostrapped ledger may be missing some transactions that had a supermajority in the previous ledger).
 
 --
 
