@@ -34,6 +34,8 @@ To confirm a transaction initiated by A, the system adds together the voting wei
 
 If a double spend is detected, the difference between the voting weights received by the blocks involved in the double spend must be over 50% in favor of one of the blocks.
 
+In order to ensure that account's A blockchain is not maliciously altered, each transaction (send and receive) made from account A must contain the hash of the previous transaction (made from account A), hash called root. Each representative has in its database the last transaction of account A, transaction called frontier. When a representative receives a transaction from account A, it checks that its root equals the root from the frontier of account A; if the check fails, the transaction is rejected.
+
 
 
 ## CONFIRMATION PROCESS
