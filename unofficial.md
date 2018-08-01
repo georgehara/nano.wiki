@@ -100,8 +100,6 @@ But even though having a majority of votes is a significant improvement, it's no
 
 This is the indeterministic nature of vote-based cryptocurrencies: you can't know which votes are honest and which are malicious.
 
-For more general information on this problem, see https://en.wikipedia.org/wiki/Byzantine_fault_tolerance
-
 --
 
 Q: What would happen if a double spend were to occur months later?
@@ -197,7 +195,7 @@ In order to make all the attacks listed here become absurdly expensive, the conf
 
 In the case of a double spend, if a block involved in the double spend had already reached a supermajority when the double spend is detected, it must be kept (not discarded).
 
-The representatives must always use a supermajority confirmation quorum in order to make it absurdly difficult for an attacker to split the ledger (see TWO QUORUMS ATTACK).
+The representatives must always use a supermajority confirmation quorum in order to make it absurdly difficult for an attacker to split the ledger (see "TWO QUORUMS ATTACK").
 
 Online services can use a supermajority quorum without visibly affecting the speed of their services because the waiting time would be just a few (tens of) seconds.
 
@@ -373,29 +371,17 @@ Byzantine fault tolerance (see https://en.wikipedia.org/wiki/Byzantine_fault_tol
 
 Q: Is Nano Byzantine fault tolerant?
 
-A: The confirmation quorum can make Nano Byzantine fault tolerant. If some representatives decide to act maliciously, they need a combined voting weight which exceeds the confirmation quorum of the other representatives.
+A: You can read about Byzantine fault tolerance at https://en.wikipedia.org/wiki/Byzantine_fault_tolerance and https://medium.com/@alexandratran/a-cursory-introduction-to-byzantine-fault-tolerance-and-alternative-consensus-1155a5594f18
 
-Byzantine fault tolerance (see https://en.wikipedia.org/wiki/Byzantine_fault_tolerance ) normally requires that 2 / 3 of the participants be honest.
+The Nano protocol can be Byzantine fault tolerant, but, currently, double spend transactions can be rolled back. Rollbacks aren't Byzantine fault tolerant because they don't guarantee which block involved in a double spend will  remain in the ledger after its quorum is reached. The intention is to remove rollbacks in the future, so Nano will be Byzantine fault tolerant.
 
-At this point, it's possible for representatives to roll back double spent transactions. This isn't Byzantine fault tolerant because it doesn't guarantee which block involved in a double spent will be kept. The intention is to remove roll backs in the future.
+Nano's Byzantine fault tolerance is not resilient to network partitioning (see "TWO QUORUMS ATTACK") because the default confirmation quorum is much smaller than the supermajority (65%) from the maximum voting weight (133 millions).
 
-The Nano protocol is theoretically Byzantine fault tolerant, but the default deployment is not because the confirmation quorum is, by default, set way below 2 / 3 from the maximum voting weight (133 millions).
+This means that if conflicting transactions (like a double spend) occur in multiple partitions (see "TWO QUORUMS ATTACK"), once the partitions join together, the network can't resolve the conflicts and a ledger split occurs (which includes the inability to continue to transact with the involved accounts). For details about a ledger split, see the "LEDGER SPLIT".
 
---
+A node which requires a high level of security, can set its confirmation quorum to a supermajority (65%) from the maximum voting weight (133 millions); for how to do this, see the recommendations from "CONFIRMATION QUORUM CALCULATION". The problem is that since rollbacks are currently possible, the node still has no guarantee that its receives are final.
 
-Q: Isn't Nano's 50% confirmation quorum Byzantine fault tolerant?
-
-Byzantine fault tolerance must be resilient to partitioning, which means that the confirmation quorum has to be relative to the maximum number of votes. In a Byzantine fault tolerant system, less than one third of the participants may be malicious.
-
-The default quorum in Nano is 50% from the online voting weight, hence it's not resilient to partitioning. This is because if conflicting transactions (like a double spend) occur in multiple partitions (see "TWO QUORUMS ATTACK"), once the partitions join together, the network can't resolve the conflicts and a ledger split exists (this includes the inability to continue to transact with the involved accounts). For details about a ledger split, see the "LEDGER SPLIT".
-
-Furthermore, Nano isn't currently Byzantine fault tolerant because it allows transaction rollbacks, which means that there is no guarantee that a transaction will remain in the ledger after its quorum is reached. (Rollbacks will be removed in the future.)
-
-A node which requires a high level of security, can set its confirmation quorum to a supermajority (65%) from the maximum voting weight (133 millions); for how to do this, see the recommendations from "CONFIRMATION QUORUM CALCULATION". The problem is that since rollbacks are possible, the node still has no guarantee that its receives are final.
-
-Even in the case of waiting for a supermajority, there could still be a ledger split among the representatives, but a supermajority of them have the same frontiers for the acounts involved in the double spend, since that's what the node has waited for (= a supermajority), so the network can continue to work properly (for the involved accounts).
-
-You can read more about Byzantine fault tolerance at https://medium.com/@alexandratran/a-cursory-introduction-to-byzantine-fault-tolerance-and-alternative-consensus-1155a5594f18
+Even in the case of waiting for a supermajority, there could still be a ledger split among the representatives, and this split will have to be fixed by some representatives by discarding the frontiers of the accounts that don't match to the majority of the network. This effectively behaves as a roll back and could be theoretically exploited by attackers. However, this type of attack is even more difficult than a "TWO QUORUMS ATTACK".
 
 --
 
