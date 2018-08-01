@@ -371,7 +371,9 @@ Byzantine fault tolerance (see https://en.wikipedia.org/wiki/Byzantine_fault_tol
 
 Q: Is Nano Byzantine fault tolerant?
 
-A: You can read about Byzantine fault tolerance at https://en.wikipedia.org/wiki/Byzantine_fault_tolerance and https://medium.com/@alexandratran/a-cursory-introduction-to-byzantine-fault-tolerance-and-alternative-consensus-1155a5594f18
+A: Byzantine fault tolerance means that a system must reach an agreement in the presence of faults that may appear as non-faults. Byzantine fault tolerance doesn't necessarily involve malicious human interference.
+
+You can read about Byzantine fault tolerance at https://en.wikipedia.org/wiki/Byzantine_fault_tolerance and https://medium.com/@alexandratran/a-cursory-introduction-to-byzantine-fault-tolerance-and-alternative-consensus-1155a5594f18
 
 The Nano protocol can be Byzantine fault tolerant, but, currently, double spend transactions can be rolled back. Rollbacks aren't Byzantine fault tolerant because they don't guarantee which block involved in a double spend will  remain in the ledger after its quorum is reached. The intention is to remove rollbacks in the future, so Nano will be Byzantine fault tolerant.
 
