@@ -18,7 +18,9 @@ This document contains what's missing from the official documentation, and is an
 
 ### CRYPTOCURRENCY TYPE
 
-Nano is a delegated voting cryptocurrency which uses digital signatures (to prevent forgery), voting (to provide consensus), double spend detection (to maintain ledger integrity), DAG (to chain the blocks), block lattice (to provide ledger integrity starting from the genesis block), peer to peer networking (to balance the network traffic).
+Nano is a delegated voting cryptocurrency which uses digital signatures (to prevent forgery), voting (to provide consensus), vote delegation (to provide consensus availability), double spend detection (to maintain ledger integrity), DAG (to chain the blocks), block lattice (to provide ledger integrity starting from the genesis block), peer to peer networking (to balance the network traffic).
+
+Nano doesn't use Proof-of-Work for confirming transactions.
 
 
 
@@ -30,9 +32,9 @@ The delegate is automatically assigned a voting weight equal with the balance of
 
 Delegates can choose to be representatives. A representative whose voting weight is at least 0.1% from the maximum voting weight (133 millions) participates in the confirmation of transactions.
 
-To confirm a transaction initiated by A, the system adds together the voting weights of all the representatives that are online, and if the total exceeds a minimum threshold (which is configurable) then the transaction is considered confirmed.
+To confirm a transaction initiated by A, the system adds together the voting weights of all the representatives that are online, and if the total exceeds a threshold (which is configurable) then the transaction is considered confirmed.
 
-If a double spend is detected, the difference between the voting weights received by the blocks involved in the double spend must be over 50% in favor of one of the blocks.
+If a double spend is detected, the difference between the voting weights received by the blocks involved in the double spend must be over a threshold (which is configurable) in favor of one of the blocks.
 
 In order to ensure that account's A blockchain is not maliciously altered, each transaction (send and receive) made from account A must contain the hash of the previous transaction (made from account A), hash called root. Each representative has in its database the last transaction of account A, transaction called frontier. When a representative receives a transaction from account A, it checks that its root equals the root from the frontier of account A; if the check fails, the transaction is rejected.
 
@@ -217,7 +219,7 @@ In order to minimize the possibility of ledger splits, the confirmation quorum s
 
 #### NETWORK PARTITIONING
 
-Nano's is not resilient to malicious network partitioning (see "TWO QUORUMS ATTACK") because the default confirmation quorum is much smaller than the supermajority (65%) from the maximum voting weight (133 millions).
+Nano isn't resilient to malicious network partitioning (see "TWO QUORUMS ATTACK") because the default confirmation quorum is much smaller than the supermajority (65%) from the maximum voting weight (133 millions).
 
 Nano is resilient to non-malicious network partitioning so long as an account doesn't (accidentally) spend / receive in multiple partitions. If an account were to do this, its frontier would no longer match among the partitions, so its blockchain would remain split after the partitions merge.
 
@@ -393,7 +395,9 @@ Q: Is Nano's consensus mechanism "Proof of Stake"?
 
 A: The phrase "Proof of Stake" may make people falsely believe that nano coins have to be used as stake.
 
-Nano's consensus mechanism is based on a delegated voting system. Each account has a voting weight equal with the account balance, but this power is delegated to another account, called representative, and the representative could have a 0 account balance (so no stake in the system, yet it influences consensus).
+Nano's consensus mechanism is based on a delegated voting system.
+
+Each account has a voting weight equal with the account balance, but this power is delegated to another account, called representative, and the representative could have a 0 account balance (so no stake in the system, yet it influences consensus). Neither the delegating account, nor the representative lock a stake in the system.
 
 Why does Nano work? Because most of the representatives are honest. This is why, in the beginning, vote-based cryptocurrencies own the consensus-producing nodes / accounts, and they move the voting weight slowly to others, as others show themselves to be honest enough.
 
@@ -411,13 +415,15 @@ You can read about Byzantine fault tolerance at https://en.wikipedia.org/wiki/By
 
 The Nano protocol can be Byzantine fault tolerant, but, currently, double spend transactions can be rolled back. Rollbacks aren't Byzantine fault tolerant because they don't guarantee which block involved in a double spend will  remain in the ledger after its quorum is reached. The intention is to remove rollbacks in the future, so Nano will be Byzantine fault tolerant.
 
+Nano, like Bitcoin, isn't resilient to malicious network partitioning. See "NETWORK PARTITIONING" for details.
+
 --
 
 Q: Isn't decentralized Byzantine fault tolerance possible only in a Proof-of-Work system, not in a Proof-of-Stake system?
 
 In Nano, transactions are confirmed by representatives. The critical thing for a node to know in order to be able to confirm transactions is the distribution of the voting weights of a few tens of representatives. Currently, this list of voting weights is in the wallets, so it's provided by the wallet developers, so it's partly centralized; it's only "partly" because a user can choose from the wallets made by different developers.
 
-The section "DISTRIBUTED VOTING WEIGHTS ACQUISITION" describes a (non-Proof-of-Work) solution for getting this list of voting weights in a decentralized manner, instead of getting them from the wallet. This solution shows how Proof-of-Stake can be Byzantine fault tolerant in a decentralized system, at least to the extent that the user has to trust the voting weights from the wallets only the first time they use it. Since the user has to trust the wallet every time he uses and update it, it's perfectly fine to trust once the list of voting weights from the wallet.
+The section "DISTRIBUTED VOTING WEIGHTS ACQUISITION" describes a (non-Proof-of-Work) solution for getting this list of voting weights in a decentralized manner, instead of getting them from the wallet. This solution shows how Proof-of-Stake can be Byzantine fault tolerant in a decentralized system, at least to the extent that the user has to trust the voting weights from the wallets only the first time they use it. Since the user has to trust the wallet every time he updates it, it's perfectly fine to trust once the list of voting weights from the wallet.
 
 In contrast, in Proof-of-Work the user can never know which chain is the longest, and if this longest chain is honest. It may be easy for someone to obtain over 50% of the hashrate that's necessary to break Proof-of-Work. This is how easy it is: https://www.crypto51.app
 
