@@ -736,7 +736,7 @@ SUMMARY: Each audit node should stream its entire ledger history to files, and c
 
 Audit nodes keep the entire transaction history, from the genesis block.
 
-(Genesis block: https://raiblocks.net/account/index.php?acc=xrb_3t6k35gi95xu6tergt6p69ck76ogmitsa8mnijtpxm9fkcm736xtoncuohr3 )
+(Genesis block: https://www.nanode.co/block/991CF190094C00F0B68E2E5F75F6BEE95A2E0BD93CEAA4A6734DB9F19B728948 )
 
 All the blocks received by an audit node have to be appended to a stream file. Only the committed frontier blocks have to be appended in order to ensure that there are no block gaps, gaps which would make it impossible to verify all the blocks up to the genesis block by using only the stream files.
 
