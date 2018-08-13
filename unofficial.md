@@ -423,7 +423,7 @@ Q: Isn't decentralized Byzantine fault tolerance possible only in a Proof-of-Wor
 
 In Nano, transactions are confirmed by representatives. The critical thing for a node to know in order to be able to confirm transactions is the distribution of the voting weights of a few tens of representatives. Currently, this list of voting weights is in the wallets, so it's provided by the wallet developers, so it's partly centralized; it's only "partly" because a user can choose from the wallets made by different developers.
 
-The section "DISTRIBUTED VOTING WEIGHTS ACQUISITION" describes a (non-Proof-of-Work) solution for getting this list of voting weights in a decentralized manner, instead of getting them from the wallet. This solution shows how Proof-of-Stake can be Byzantine fault tolerant in a decentralized system, at least to the extent that the user has to trust the voting weights from the wallets only the first time they use it. Since the user has to trust the wallet every time he updates it, it's perfectly fine to trust once the list of voting weights from the wallet.
+The section "DISTRIBUTED VOTING WEIGHTS ACQUISITION" describes a (non-Proof-of-Work) solution for getting this list of voting weights in a decentralized manner, instead of getting them from the wallet. This mechanism makes a decentralized delegated-trust system work, in the absence of Proof of Work, at least to the extent that the users have to trust the voting weights from the wallets only the first time they use it. Since the users have to trust the wallet every time they update it, it's perfectly fine to trust once the list of voting weights from the wallet.
 
 In contrast, in Proof-of-Work the user can never know which chain is the longest, and if this longest chain is honest. It may be easy for someone to obtain over 50% of the hashrate that's necessary to break Proof-of-Work. This is how easy it is: https://www.crypto51.app
 
@@ -669,11 +669,15 @@ A smartcontract can execute a specific method that requires a proof of time, onl
 
 ## DISTRIBUTED VOTING WEIGHTS ACQUISITION
 
-SUMMARY: This is a mechanism which minimizes the influence of a central point of failure in the acquisition of the voting weights of the representatives. Currently, the voting weights of the representatives are hardcoded in the wallet. Periodically, the top 100 representatives (by voting weight) create snapshots of the voting weight distribution of the top 100 nodes (by voting weight), and broadcast the snapshots. Any (light) node from the network can then "replay" these snapshots starting from the last time it replayed them, so that it ultimately ends up being able to cryptographically verify the voting weight distribution that's agreed by the supermajority of the network.
+PURPOSE: This is a mechanism which minimizes the influence of a central point of failure in the acquisition of the voting weights of the representatives. Currently, the voting weights of the representatives are hardcoded in the wallet.
 
-This mechanism allows a node to obtain the voting weights of the representatives, using consensus rather than cryptographic proofs that are verifiable up to the genesis block.
+This mechanism allows a node to obtain the voting weights of the representatives using consensus rather than cryptographic proofs that are verifiable up to the genesis block.
 
-This mechanism is particularly important for light nodes, nodes which need to be able to bootstrap very quickly. A light node would not need to download the frontiers of all the accounts from the network, it only needs the frontiers of the accounts that it uses (mainly, its own) and the voting weights of the representatives whose voting weights are used for transaction confirmations.
+This mechanism is particularly important for light nodes, nodes which need to be able to bootstrap very quickly. In order to extract the voting weights of the representatives, a light node doesn't need to download the entire ledger, and doesn't need to download the frontiers of all the accounts, it only needs the frontiers of the accounts that it uses (mainly, its own) and the voting weights of the representatives (whose voting weights are used for transaction confirmations).
+
+This mechanism makes a decentralized delegated-trust system work, in the absence of Proof of Work, at least to the extent that the users have to trust the voting weights from the wallets only the first time they use it. Since the users have to trust the wallet every time they update it, it's perfectly fine to trust once the list of voting weights from the wallet.
+
+SUMMARY: Periodically, the top 100 representatives (by voting weight) create snapshots of the voting weight distribution of the top 100 nodes (by voting weight), and broadcast the snapshots. A snapshot is very small, so it can be downloaded in real time. Any light node from the network can "replay" these snapshots starting from the last time it replayed snapshots, so that it ultimately ends up being able to cryptographically verify the voting weight distribution that's agreed by the supermajority of the network. Most of the time, "replaying" just the last snapshot would work, which means that light nodes can get up to speed in real time.
 
 A representative's voting weight is used for transaction confirmations if it's at least 0.1% from the maximum voting weight (133 millions). Currently, there are 43 such representatives.
 
