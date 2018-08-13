@@ -673,6 +673,8 @@ PURPOSE: This is a mechanism which minimizes the influence of a central point of
 
 This mechanism allows a node to obtain the voting weights of the representatives using consensus rather than cryptographic proofs that are verifiable up to the genesis block.
 
+(Genesis block: https://www.nanode.co/block/991CF190094C00F0B68E2E5F75F6BEE95A2E0BD93CEAA4A6734DB9F19B728948 )
+
 This mechanism is particularly important for light nodes, nodes which need to be able to bootstrap very quickly. In order to extract the voting weights of the representatives, a light node doesn't need to download the entire ledger, and doesn't need to download the frontiers of all the accounts, it only needs the frontiers of the accounts that it uses (mainly, its own) and the voting weights of the representatives (whose voting weights are used for transaction confirmations).
 
 This mechanism makes a decentralized delegated-trust system work, in the absence of Proof of Work, at least to the extent that the users have to trust the voting weights from the wallets only the first time they use it. Since the users have to trust the wallet every time they update it, it's perfectly fine to trust once the list of voting weights from the wallet.
@@ -714,11 +716,11 @@ A node may add the new / unknown representatives from a snapshot blob if each su
 
 ### Potential problem
 
-If a node is offline for too long and the voting weight distribution that the node knows (either from the last cached data or from the hardcoded data) doesn't allow it to achieve the MT required for the validation of a snapshot blob, because in the meantime there may have been massive changes in the voting weight distribution, the node has to update the voting weight distribution from a trusted party, namely from the developers of the used wallet.
+If a node is offline for too long and the voting weight distribution that the node knows (either from the last cached data or from the hardcoded data) doesn't allow it to achieve the required supermajority for the validation of a snapshot blob, because in the meantime there may have been massive changes in the voting weight distribution, the node has to update the voting weight distribution from a trusted party, namely from the developers of the used wallet.
 
 Is this issue important? For most of the network it isn't because the representatives are online most of the time, so they aren't offline long enough for the voting weight distribution to change dramatically, change which could cause the representatives to become unable to validate new snapshot blobs.
 
-This issue could be avoided if the representatives keep a history of the snapshot blobs, and if a node could ask the snapshot blob from a particular day. This would allow a node to go through all the consecutive snapshot blobs starting from the last known snapshot blob, changing its known voting weight distribution little by little.
+This issue can be avoided if the representatives keep a history of the snapshot blobs, and if a node can ask the snapshot blobs starting from a particular date (when they last processed the snapshot blobs). This allows a node to go through all the consecutive snapshot blobs starting from the last known snapshot blob, changing its known voting weight distribution little by little.
 
 ---
 
@@ -728,13 +730,15 @@ A: Let's say, for example, that all the nodes from the network know that there a
 
 Let's say that the entire voting weight of A is instantly moved from A to C. Now we have: A with 0% of the voting weight, B with 10% of the voting weight, C with 90% of the voting weight.
 
-All three representatives create snapshots and braodcast them. Because the network doesn't know that C has a voting weight above 1 / N, it doesn't broadcast its snapshot. However, even though A now has 0% voting weight, the network knows that it had 90% in the past week, so it broadcasts its snapshot.
+All three representatives create snapshots and broadcast them. Because the network doesn't know that C has a voting weight above MVW = 0.03%, it doesn't broadcast its snapshot. However, even though A now has 0% voting weight, the network knows that it had 90% in the past week, so it broadcasts its snapshot.
 
-Now, any node from the network has snapshots from A and B, and their known voting weight is above MT, so their snapshots are accepted. This means that A gets 0% voting weight and C gets 90% voting weight.
+Now, any node from the network has snapshots from A and B, and their known combined voting weight allows any node to achieve the required supermajority for the validation of a snapshot, so their snapshots are accepted. Therefore, the network updates properly, and A gets 0% voting weight and C gets 90% voting weight.
 
 
 
 ## VERIFYING LEDGER DIFFERENCES UP TO GENESIS
+
+This has been superseded by "DISTRIBUTED VOTING WEIGHTS ACQUISITION".
 
 SUMMARY: Each audit node should stream its entire ledger history to files, and chain them with hashes. This mechanism has two functions: the ability to verify the integrity of the ledger by downloading only the difference from the last known point, and voting weights snapshots for light nodes.
 
@@ -761,8 +765,6 @@ The streaming should be done on a dedicated SSD in order to preserve the audit n
 
 
 ### VOTING WEIGHT SNAPSHOTS
-
-This has been superseded by "DISTRIBUTED VOTING WEIGHTS ACQUISITION".
 
 When a file is hashed, a snapshot of the voting weights it created, signed and broadcast. A snapshot should include the creation time.
 
