@@ -669,7 +669,7 @@ A smartcontract can execute a specific method that requires a proof of time, onl
 
 ## DISTRIBUTED VOTING WEIGHTS ACQUISITION
 
-SUMMARY: This is a mechanism which minimizes the influence of a central point of failure in the acquisition of the voting weights of the representatives. Currently, the voting weights of the representatives are hardcoded in the wallet.
+SUMMARY: This is a mechanism which minimizes the influence of a central point of failure in the acquisition of the voting weights of the representatives. Currently, the voting weights of the representatives are hardcoded in the wallet. Periodically, the top 100 representatives (by voting weight) create snapshots of the voting weight distribution of the top 100 nodes (by voting weight), and broadcast the snapshots. Any (light) node from the network can then "replay" these snapshots starting from the last time it replayed them, so that it ultimately ends up being able to cryptographically verify the voting weight distribution that's agreed by the supermajority of the network.
 
 This mechanism allows a node to obtain the voting weights of the representatives, using consensus rather than cryptographic proofs that are verifiable up to the genesis block.
 
