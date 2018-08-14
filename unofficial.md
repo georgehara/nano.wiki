@@ -653,20 +653,6 @@ PROBLEM: Having custom data in a block might become a problem if the block is se
 
 
 
-## PROOF OF TIME (TIMESTAMPS FOR SMARTCONTRACTS)
-
-The representatives (with a minimum voting weight) must publish a signed timestamp message every few minutes, referencing the current frontier of the representative account (to make sure the timestamp messages are ordered and aren't reused later).
-
-A node keeps tallying the voting weights of the representatives from which it has received timestamp messages with the same time (give or take a minute). Once the tally exceeds a threshold, the node has a proof of time. This is crucial because a node can't possibly have proof of a specific time before this moment.
-
-Since all timestamp messages can be delayed in the network, a node can't exactly know what's the delay between the moments when a timestamp message was created (by the representative) and when it is received (by the node). However, if the required time precision is low, since these messages are rebroadcasted by all the peers, even if some peers always withhold such messages, the messages will still spread through the network, going through other peers. Even if one of these messages doesn't spread through the network at all, it doesn't matter because each message isn't critical, and a future message will spread.
-
-Malicious nodes could delay the propagation of some timestamps, so they could possibly delay the moment when the proof of time is assembled by a node, but this has a limited effect.
-
-A smartcontract can execute a specific method that requires a proof of time, only **after** the proof of time is created. The smartcontract can include the proof of time in its output, for anyone else to verify. This proves that the smartcontract could not have executed the method before the time from the proof.
-
-
-
 ## DISTRIBUTED VOTING WEIGHTS ACQUISITION
 
 PURPOSE: This is a mechanism which minimizes the influence of a central point of failure in the acquisition of the voting weights of the representatives. Currently, the voting weights of the representatives are hardcoded in the wallet.
@@ -736,55 +722,9 @@ Now, any node from the network has snapshots from A and B, and their known combi
 
 
 
-## VERIFYING LEDGER DIFFERENCES UP TO GENESIS
+## FAKING LEDGER FOR BOOTSTRAPPING
 
-This has been superseded by "DISTRIBUTED VOTING WEIGHTS ACQUISITION".
-
-SUMMARY: Each audit node should stream its entire ledger history to files, and chain them with hashes. This mechanism has two functions: the ability to verify the integrity of the ledger by downloading only the difference from the last known point, and voting weights snapshots for light nodes.
-
-Audit nodes keep the entire transaction history, from the genesis block.
-
-(Genesis block: https://www.nanode.co/block/991CF190094C00F0B68E2E5F75F6BEE95A2E0BD93CEAA4A6734DB9F19B728948 )
-
-All the blocks received by an audit node have to be appended to a stream file. Only the committed frontier blocks have to be appended in order to ensure that there are no block gaps, gaps which would make it impossible to verify all the blocks up to the genesis block by using only the stream files.
-
-A file should contain a fixed number of blocks, in order to manage its size, and should be hashed when full. When a file is full, the next one is started.
-
-The hash of each file must start with the hash of the previous file, so as to chain the files and hashes. This way, no proof of work is required for later verification.
-
-Anyone can download the files and their hashes, starting from the last known point (which could be 0). This way, anyone can verify the integrity of the ledger by downloading only the difference from the last known point; the data from the same audit node must be used.
-
-A node which verifies the stream files of an audit node must keep the frontiers from the ledger of that audit node, so that it can verify the blocks from the next stream file. This is because each stream file may access different accounts, so there is no source account continuity in the blocks that are present in consecutive stream files.
-
-The identities (/ public keys) of the audit nodes are mostly static, so they can be hardcoded in the wallets without issues. Perhaps users should be able to add to their wallets the public keys of the audit nodes that they want to use.
-
-People who want to help maintain the integrity of the network can run audit nodes.
-
-The streaming should be done on a dedicated SSD in order to preserve the audit node's performance.
-
-
-
-### VOTING WEIGHT SNAPSHOTS
-
-When a file is hashed, a snapshot of the voting weights it created, signed and broadcast. A snapshot should include the creation time.
-
-Broadcasting is done in order to reduce the bandwidth requirements on the audit nodes, later, when other nodes ask for the snapshots.
-
-A snapshot is very small, especially if it contains only the information about the top 100 representatives (by voting weight), who hold the overwhelming majority of the voting weights, so they can be easily broadcast even several times a day.
-
-All nodes cache the received snapshots, after validating the signatures.
-
-A light node can ask the network to get the snapshots created by several random audit nodes, possibly even by the majority of them, and compare their voting weights. The voting weights from the used snapshots should be close enough; it's very unlikely that they are identical, but this isn't crucial. The used snapshots should be younger than a few days. The audit nodes are not asked directly for snapshots, in order to save their bandwidth.
-
-A light node should ask the snapshots only once a day in order to limit the network traffic. Since the voting weights will change little in such a small time interval, this is fine to do.
-
-A light node which wants to verify a snapshot up to the genesis block, would have to verify the stream files.
-
-Is all this better than just harcoding the voting weights in the wallets? On one hand, it's better because the voting weights are updated often, on the other hand it's not because it adds a lot of complexity. Still, since only the ledger differences have to be verified, nodes that are not online all the time can verify the entire history much easier (especially in the future, when the history will be huge).
-
---
-
-Q: How would this provide security if a dishonest audit node creates a fake ledger and therefore controls the confirmation quorum?
+Q: What would happen if a malicious node creates a fake ledger in which he controls the confirmation quorum, and sends this to others for bootstrapping?
 
 A: In order to be able to create a fake ledger starting from the genesis block, an attacker would have to be able to send from the genesis account (which is hardcoded in the wallet), which means that the attacker would have to be able to sign the send blocks of the genesis account.
 
@@ -804,7 +744,7 @@ Because the attacker can't simply copy the open block of the victim, he would ha
 
 If the attacker has the private key (for signing) of the victim, he doesn't need to create the fake ledger since he would just make a payment in the real ledger.
 
-If the attacker can't sign the open block of the victim, the victim would be unable to validate the fake ledger's stream because his own open block, with his own signature, would have to be in the fake there, somewhere.
+If the attacker can't sign the open block of the victim, the victim would be unable to validate the fake ledger's stream because his own open block, with his own signature, would have to be in the fake ledger, somewhere.
 
 This means that the attack can succeed only if the victim opens a new account directly in the fake ledger. What's the worst that can happen, considering that the victim's account is empty? The attacker could send a payment from an account he controls (this doesn't affect the real ledger, so the attacker keeps his money), the victim receives it and provides a service in exchange.
 
