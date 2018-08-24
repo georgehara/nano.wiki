@@ -389,11 +389,11 @@ The attacker exchanges the nano for another currency and withdraws everything, o
 
 
 
-## PROOF OF STAKE
+## PROOF-OF-STAKE
 
-Q: Is Nano's consensus mechanism "Proof of Stake"?
+Q: Is Nano's consensus mechanism Proof-of-Stake?
 
-A: The phrase "Proof of Stake" may make people falsely believe that nano coins have to be used as stake.
+A: The phrase Proof-of-Stake may make people falsely believe that nano coins have to be used as stake.
 
 Nano's consensus mechanism is based on a delegated voting system.
 
@@ -405,7 +405,7 @@ Byzantine fault tolerance (see https://en.wikipedia.org/wiki/Byzantine_fault_tol
 
 --
 
-Q: I've heard that "Proof of Stake" is not secure because of the "Nothing at Stake" principle. In "Proof of Stake", what ensures that double spends don't occur?
+Q: I've heard that Proof-of-Stake is not secure because of the "Nothing at Stake" principle. In Proof-of-Stake, what ensures that double spends don't occur?
 
 A: Decentralization does, or, in other words, the voting weight held by the honest actors versus the voting weight held by the malicious actors.
 
@@ -435,7 +435,7 @@ Q: Isn't decentralized Byzantine fault tolerance possible only in a Proof-of-Wor
 
 In Nano, transactions are confirmed by representatives. The critical thing for a node to know in order to be able to confirm transactions is the distribution of the voting weights of a few tens of representatives. Currently, this list of voting weights is in the wallets, so it's provided by the wallet developers, so it's partly centralized; it's only "partly" because a user can choose from the wallets made by different developers.
 
-The section "DISTRIBUTED VOTING WEIGHTS ACQUISITION" describes a (non-Proof-of-Work) solution for getting this list of voting weights in a decentralized manner, instead of getting them from the wallet. This mechanism makes a decentralized delegated-trust system work, in the absence of Proof of Work, at least to the extent that the users have to trust the voting weights from the wallets only the first time they use it. Since the users have to trust the wallet every time they update it, it's perfectly fine to trust once the list of voting weights from the wallet.
+The section "DISTRIBUTED VOTING WEIGHTS ACQUISITION" describes a (non-Proof-of-Work) solution for getting this list of voting weights in a decentralized manner, instead of getting them from the wallet. This mechanism makes a decentralized delegated-trust system work, in the absence of Proof-of-Work, at least to the extent that the users have to trust the voting weights from the wallets only the first time they use it. Since the users have to trust the wallet every time they update it, it's perfectly fine to trust once the list of voting weights from the wallet.
 
 In contrast, in Proof-of-Work the user can never know which chain is the longest, and if this longest chain is honest. It may be easy for someone to obtain over 50% of the hashrate that's necessary to break Proof-of-Work. This is how easy it is: https://www.crypto51.app
 
@@ -669,7 +669,7 @@ PROBLEM: Having custom data in a block might become a problem if the block is se
 
 PURPOSE: This is a mechanism which minimizes the influence of a central point of failure in the acquisition of the voting weights of the representatives. Currently, the voting weights of the representatives are hardcoded in the wallet.
 
-This mechanism makes a decentralized delegated-trust system work, in the absence of Proof of Work, at least to the extent that the users have to trust the voting weights from the wallets only the first time they use it. Since the users have to trust the wallet every time they update it, it's perfectly fine to trust once the list of voting weights from the wallet.
+This mechanism makes a decentralized delegated-trust system work, in the absence of Proof-of-Work, at least to the extent that the users have to trust the voting weights from the wallets only the first time they use it. Since the users have to trust the wallet every time they update it, it's perfectly fine to trust once the list of voting weights from the wallet.
 
 This mechanism allows a node to obtain information about representatives, like voting weight (and uptime), through the existing dPoS consensus, rather than through cryptographic proofs that are verifiable up to the genesis block.
 
