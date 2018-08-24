@@ -403,6 +403,18 @@ Why does Nano work? Because most of the representatives are honest. This is why,
 
 Byzantine fault tolerance (see https://en.wikipedia.org/wiki/Byzantine_fault_tolerance ) requires that 2 / 3 of the participants be honest. That's it. It does not require a stake in the system, it does not require incentives.
 
+--
+
+Q: I've heard that "Proof of Stake" is not secure because of the "Nothing at Stake" principle. In "Proof of Stake", what ensures that double spends don't occur?
+
+A: Decentralization does, or, in other words, the voting weight held by the honest actors versus the voting weight held by the malicious actors.
+
+A single malicious actor is irrelevant. To break a voting based consensus (like used in Nano), the malicious actors must collude and must together control a minimum percentage from the total voting weight available for consensus; this percentage depends on how secure the system was designed to be.
+
+In order to break a standard Byzantine fault tolerant system, the malicious voting weight must be at least 1 / 3 from the total.
+
+For Nano, this percentage is a difference of 50% between two blocks involved in a double spend (so a distribution like 75% for one block and 25% for the other block), but can't be lower than about 22% from the maximum voting weight (133 millions).
+
 
 
 ## BYZANTINE FAULT TOLERANCE
