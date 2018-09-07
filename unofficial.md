@@ -100,7 +100,7 @@ TODO: In order to accumulate the voting weight of a representative, the represen
 
 A double spend is an attempt to spend an amount of cryptocurrency multiple times in order for the paying account to appear to have a larger / infinite balance.
 
-Because the required confirmation quorum is below the supermajority (65%), something is needed to compensate the risk of double spends: double spend detection and resolution. Even if the required quorum were to be over 50%, double spends would still be possible; see the "TWO QUORUMS ATTACK".
+Because the required confirmation quorum is below the supermajority (65%) from the maximum voting weight (133 millions), something is needed to compensate the risk of double spends: double spend detection and resolution. Even if the required quorum were to be over 50%, double spends would still be possible; see the "TWO QUORUMS ATTACK".
 
 A double spend is detected when a node receives at least 2 different (signed) blocks which contain the same value in the "Previous" field (which represents the hash of the previous block processed by the sender).
 
@@ -355,7 +355,7 @@ Q: With a confirmation quorum below 50%, does the attacker need a negative votin
 
 A: Below 50% the attacker may be able to create more than 2 quorums, depending on how low the quorum is.
 
-If the quorum is 1% and the attacker has 1%, the number of isolated quorums that the attacker can create is unlimited because he controls the whole quorum, so he can vote differently for every node from the network.
+If the quorum is 1% and the attacker has 1%, the number of isolated quorums that the attacker can create is unlimited because he controls the whole quorum, so he can vote differently for every node from the network (presuming he can filter double spend messages from the network traffic of that node).
 
 If the quorum is 5% and the attacker has 1%, the maximum number of quorums that he can create is (100% - 1%) / (5% - 1%) = 24.
 
