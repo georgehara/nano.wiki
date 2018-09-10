@@ -196,6 +196,14 @@ However, for a 50% quorum, all the attacker needs is to isolate the representati
 
 These attacks can be applied to any cryptocurrency which uses voting. The "TWO QUORUMS ATTACK" doesn't require a low confirmation quorum.
 
+--
+
+Q: What's the short version for potential severe attacks on Nano?
+
+A: A double spend may be performed if an attacker has a voting power over 22% from the maximum voting weight (133 millions), not from the voting weight that's available online, and the attacker has the ability to filter the network traffic of the victim. If the attacker's voting weight is smaller, the attacker must also have the ability to filter the network traffic of the representatives, so that it can split them in two groups that can't communicate with each other.
+
+High risk nodes can virtually eliminate the possibility of a such an attack by setting their confirmation quorum to a supermajority (65%) from the maximum voting weight (133 millions); see the recommendations from the "CONFIRMATION QUORUM CALCULATION". See the "TWO QUORUMS ATTACK" to understand why this should be done.
+
 
 ### LEDGER SPLIT
 
@@ -291,7 +299,7 @@ To know that a block involved in a double spend was removed from the network tra
 
 Even the receivers who wait a few minutes to see if they detect a double spend, are still exposed to this attack because they can't receive the blocks which would allow them to detect a double spend. Also, performance wise, they are no better than waiting for a majority confirmation quorum in the first place.
 
-This type of attack can be eliminated by encrypting the blocks, to the same size (to be indistinguishable), but because each node would have to encrypt each block separately for each node from the network (otherwise they can be decrypted by the attacker), the performance penalty would be huge. It's not enough to encrypt only the network traffic between direct peers because the attacker could replace all the direct peers of the victim, and would therefore still be able to filter the traffic.
+This type of attack can be eliminated by encrypting the blocks, to the same size (to be indistinguishable), but because each node would have to encrypt each block separately for each node from the network (otherwise they can be decrypted by the attacker, since the network is public), the performance penalty would be huge. It's not enough to encrypt only the network traffic between direct peers because the attacker could replace all the direct peers of the victim (since the network is public), and would therefore still be able to filter the traffic.
 
 SOLUTION: A confirmation quorum of at least a supermajority (65%) from the maximum voting weight (133 millions) would make this attack absurdly expensive since the attacker would have to control over 30% from the maximum voting weight (133 millions) in order to execute the "TWO QUORUMS ATTACK".
 
@@ -414,6 +422,23 @@ A single malicious actor is irrelevant. To break a voting based consensus (like 
 In order to break a standard Byzantine fault tolerant system, the malicious voting weight must be at least 1 / 3 from the total.
 
 For Nano, this percentage is a difference of 50% between two blocks involved in a double spend (so a distribution like 75% for one block and 25% for the other block), but can't be lower than about 22% from the maximum voting weight (133 millions).
+
+--
+
+Q: The representatives are visible targets for hacking, bribing, coercing, and man-in-the-middle attacks. So, isn't Proof-of-Work more secure than Proof-of-Stake / Delegated Voting?
+
+A: The listed potential weaknesses of the representatives are just as true for the miners in Proof-of-Work. Miners are visible targets for hacking, bribing, coercing.
+
+In Proof-of-Work, nodes are susceptible to man-in-the-middle attacks because, if an attacker filters the network traffic of victims, the victims see only what the attacker lets them see. This means that the nodes can never know which chain is the longest, and if this longest chain is honest. See "eclipse attack" and "routing attack" for details:
+* Bitcoin eclipse attack: https://www.usenix.org/node/190891
+* Bitcoin routing attack: https://btc-hijack.ethz.ch/files/btc_hijack.pdf
+* Ethereum eclipse attack: https://eprint.iacr.org/2018/236.pdf
+
+(Encrypting the network traffic in a peer-to-peer network doesn't protect the nodes from network traffic filtering because the peers of a node are public, so they can be replaced by the attacker.)
+
+It's easy for an attacker to obtain over 50% of the hashrate that's necessary to break Proof-of-Work. For details, see https://www.crypto51.app
+
+Proof-of-Work (in general, Bitcoin, in particular) is not resilient to malicious partitioning of the network. See the above "eclipse attack" and "routing attack" for details. See "NETWORK PARTITIONING" for details.
 
 
 
