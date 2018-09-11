@@ -423,9 +423,11 @@ In order to break a standard Byzantine fault tolerant system, the malicious voti
 
 For Nano, this percentage is a difference of 50% between two blocks involved in a double spend (so a distribution like 75% for one block and 25% for the other block), but can't be lower than about 22% from the maximum voting weight (133 millions).
 
---
 
-Q: The representatives are visible targets for hacking, bribing, coercing, and man-in-the-middle attacks. So, isn't Proof-of-Work more secure than Proof-of-Stake / Delegated Voting?
+
+## PROOF-OF-STAKE versus PROOF-OF-WORK
+
+Q: Nano's representatives are visible targets for hacking, bribing, coercing, and man-in-the-middle attacks. So, isn't Proof-of-Work more secure than Proof-of-Stake?
 
 A: The listed potential weaknesses of the representatives are just as true for the miners in Proof-of-Work. Miners are visible targets for hacking, bribing, coercing.
 
