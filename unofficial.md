@@ -430,6 +430,7 @@ Q: The representatives are visible targets for hacking, bribing, coercing, and m
 A: The listed potential weaknesses of the representatives are just as true for the miners in Proof-of-Work. Miners are visible targets for hacking, bribing, coercing.
 
 In Proof-of-Work, nodes are susceptible to man-in-the-middle attacks because, if an attacker filters the network traffic of victims, the victims see only what the attacker lets them see. This means that the nodes can never know which chain is the longest, and if this longest chain is honest. See "eclipse attack" and "routing attack" for details:
+* Bitcoin timejacking: http://culubas.blogspot.com/2011/05/timejacking-bitcoin_802.html
 * Bitcoin eclipse attack: https://www.usenix.org/node/190891
 * Bitcoin routing attack: https://btc-hijack.ethz.ch/files/btc_hijack.pdf
 * Ethereum eclipse attack: https://eprint.iacr.org/2018/236.pdf
