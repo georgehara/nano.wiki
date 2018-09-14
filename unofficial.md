@@ -469,6 +469,20 @@ In contrast, in Proof-of-Work the user can never know which chain is the longest
 
 
 
+## QUANTIFYING DECENTRALIZATION
+
+Decentralization is represented by the degree of difficulty that an organized group encounters in controlling the confirmation quorum. Decentralization is not represented represented by the number of nodes of a cryptocurrency's network.
+
+In order to quantify the degree of decentralization (D) in a practical way, we need an asymptote that depends on the number of entities that can collude in order to control the confirmation quorum. For example, for 1 entity we can have D = 0%, for 2 we can have D = 5%, for 10 we can have D = 50%, for 50 we can have D = 90%, for 100 we can have D = 99%, with the asymptotic maximum of 100%.
+
+--
+
+Q: There are tens of thousands of nodes in the Bitcoin network. Does this mean that Bitcoin is highly decentralized?
+
+A: The number of nodes from Bitcoin's network doesn't represent decentralization because it only takes a few of the top miners to go over the 50% hashrate. You can see the distribution of the hashrate at https://btc.com/stats/pool ; note that Bitmain controls the BTC.com and AntPool mining pools.
+
+
+
 ## NANO'S FUTURE
 
 Q: Can Nano be a game changer?
