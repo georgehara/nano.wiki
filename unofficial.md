@@ -439,7 +439,7 @@ In Proof-of-Work, nodes are susceptible to man-in-the-middle attacks because, if
 
 (Encrypting the network traffic in a peer-to-peer network doesn't protect the nodes from network traffic filtering because the peers of a node are public, so they can be replaced by the attacker.)
 
-It's easy for an attacker to obtain over 50% of the hashrate that's necessary to break Proof-of-Work. For details, see https://www.crypto51.app
+It may be easy for an attacker to obtain over 50% of the hashrate that's necessary to break Proof-of-Work. For details, see https://www.crypto51.app
 
 Proof-of-Work (in general, Bitcoin, in particular) is not resilient to malicious partitioning of the network. See the above "eclipse attack" and "routing attack" for details. See "NETWORK PARTITIONING" for details.
 
@@ -465,7 +465,7 @@ In Nano, transactions are confirmed by representatives. The critical thing for a
 
 The section "DISTRIBUTED VOTING WEIGHTS ACQUISITION" describes a (non-Proof-of-Work) solution for getting this list of voting weights in a decentralized manner, instead of getting them from the wallet. This mechanism makes a decentralized delegated-trust system work, in the absence of Proof-of-Work, at least to the extent that the users have to trust the voting weights from the wallets only the first time they use it. Since the users have to trust the wallet every time they update it, it's perfectly fine to trust once the list of voting weights from the wallet.
 
-In contrast, in Proof-of-Work the user can never know which chain is the longest, and if this longest chain is honest. It may be easy for someone to obtain over 50% of the hashrate that's necessary to break Proof-of-Work. This is how easy it is: https://www.crypto51.app
+In contrast, in Proof-of-Work the user can never know which chain is the longest, and if this longest chain is honest. It may be easy for an attacker to obtain over 50% of the hashrate that's necessary to break Proof-of-Work. For details, see https://www.crypto51.app
 
 
 
@@ -473,7 +473,7 @@ In contrast, in Proof-of-Work the user can never know which chain is the longest
 
 Decentralization is represented by the degree of difficulty that an organized group encounters in controlling the confirmation quorum. Decentralization is not represented by the number of nodes from a cryptocurrency's network.
 
-In order to quantify the degree of decentralization (D) in a practical way, we need an asymptote that depends on the number of entities that can collude in order to control the confirmation quorum. For example, for 1 entity we can have D = 0%, for 2 D = 5%, for 10 D = 50%, for 50 D = 90%, for 100 D = 99%, with the asymptotic maximum of 100%.
+In order to quantify the degree of decentralization (D) in a practical way, we need an asymptote that depends on the number of entities that can collude in order to control the confirmation quorum. For example, for 1 entity we can have D = 0%, for 2 D = 5%, for 10 D = 50%, for 50 D = 90%, for 100 D = 99%, with the asymptotic limit of 100%.
 
 An asymptote is used because the doubling of a low number of nodes (say from 5 to 10) has a much higher effect on decentralization than the doubling of a high number of nodes (say from 1000 to 2000), because it's much easier to seize control of 5 entities than of 1000.
 
