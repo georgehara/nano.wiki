@@ -605,19 +605,15 @@ See "Block gap synchronization" from https://github.com/nanocurrency/raiblocks/w
 
 ## RECEIVE BLOCKS
 
-Q: Why are receive blocks necessary? If all the other nodes in the network have the signed send (which can only increase the balance of the receiver), why do they need a confirmation from the receiver?
+Q: Why are receive blocks necessary? If all the other nodes in the network have the signed send block (which can only increase the balance of the receiver), why do they need a confirmation from the receiver?
 
-A: Receive blocks must be signed because it's the only way to inform the network in an authoritative manner about the chaining of blocks for each account.
+A: A receive block contains the account balance and the hash of the previous block, and is signed by the account owner. In this way, the network is informed in an authoritative manner about the balance and the chaining of blocks for each account.
 
-The chaining of the blocks of an account, is a crucial requirement of the protocol because it allows any node from the network to see if a newly received block can be processed, or there is something missing in between the received block and the last processed block.
+Since a receive block must be signed by the account owner, the balance and the last block hash of the account can't be faked by the representatives with a majority of voting weight, hence, the ledger is much more secure. If the receive blocks were not signed by the account owner, the representatives could collude (to achieve the confirmation quorum together) and spend any amount from the account.
 
-If receives were not signed, anyone could fake the "Previous" field of any account.
+The hash of the previous block is used to achieve the chaining of the blocks of an account, the DAG structure.
 
-To achieve the chaining, each block contains the hash of the previous block, in the "Previous" field.
-
-The chaining of blocks removes the need to store the history of an account. Only the last block has to be stored.
-
-A receive block contains the account balance signed by the account owner, so the history of an account can't be faked by the representatives with a majority of voting weight.
+The chaining of the blocks of an account is a crucial requirement of the protocol because it allows any node from the network to see if a newly received block can be processed, or there is something missing in between the newly received block and the last processed block.
 
 The processing of receives is commutative, that is, if there are several pending sends that have to be processed as receives, they may be processed in any order.
 
