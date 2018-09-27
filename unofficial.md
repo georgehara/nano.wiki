@@ -562,7 +562,6 @@ Running a node improves the performance and reliability of the network, so of do
 However, they also increase the overall network traffic because all the nodes are asking for blocks when bootstrapping and when solving block gaps.
 
 
-
 ## MOST CONCERNING ATTACK VECTOR
 
 Q: What is the most concerning attack vector?
@@ -646,6 +645,22 @@ If one block of the double spend is kept, it's most likely that the block with t
 If all the blocks involved in a double spend would be discarded, the attacker could double spend a bit later and force the block with the original payment to be discarded as well. This means that the victim would not get paid.
 
 The disadvantage of keeping one block and having to vote to solve the double spend could be that the network is more exposed to DDOS attacks where an attacker could force the network to send around a lot of messages with votes (especially if vote switching is involved).
+
+
+
+## LOST COINS
+
+Q: How would consensus work if only 1 nano remains accessible (or others are lost)?
+
+A: It's not possible to know if an account is accessible or not, but it may be possible to force account owners to periodically perform an account operation that proves accessibility.
+
+It's theoretically possible to include in the protocol some sort of expiration conditions for the delegation of the voting weight of an account toward a representative.
+
+Every account would then have to periodically update its representative (could remain the same, but a new signed block must be added to the account's blockchain).
+
+If an account were to not perform this operation would have its voting weight not counted toward its representative's voting weight. Since the total voting weight of the representatives would slowly decline over time, due to lost coins, the minimum required (absolute) voting weight for the quorum must also be decreased (in the protocol).
+
+In order to avoid attacks by people who would purposefully avoid updating their representative so as to force a reduction of the minimum required (absolute) voting weight for the quorum, the way this minimum is calculated must be changed.
 
 
 
