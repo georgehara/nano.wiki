@@ -471,11 +471,15 @@ In contrast, in Proof-of-Work the user can never know which chain is the longest
 
 ## QUANTIFYING DECENTRALIZATION
 
-Decentralization is represented by the degree of difficulty that an organized group encounters in controlling the confirmation quorum. Decentralization is not represented by the number of nodes from a cryptocurrency's network.
+The level of decentralization is represented by the degree of difficulty that an organized group encounters in controlling the consensus, that is, the confirmation of transactions. Decentralization is not represented by the number of nodes from a cryptocurrency's network.
 
-In order to quantify the degree of decentralization (D) in a practical way, we need an asymptote that depends on the number of entities that can collude in order to control the confirmation quorum. For example, for 1 entity we can have D = 0%, for 2 D = 5%, for 10 D = 50%, for 50 D = 90%, for 100 D = 99%, with the asymptotic limit of 100%.
+In order to quantify the degree of decentralization (D) in a practical way, we need an asymptote that depends on the number of entities that can collude in order to control the consensus. For example, for 1 entity we can have D = 0%, for 2 D = 5%, for 10 D = 50%, for 50 D = 90%, for 100 D = 99%, with the asymptotic limit of 100%.
 
 An asymptote is used because the doubling of a low number of nodes (say from 5 to 10) has a much higher effect on decentralization than the doubling of a high number of nodes (say from 1000 to 2000), because it's much easier to seize control of 5 entities than of 1000.
+
+If a single entity can control the consensus, the currency is not a decentralized cryptocurrency, but a centralized digital currency.
+
+A cryptocurrency is always built on a Distributed Consensus Technology.
 
 --
 
