@@ -483,7 +483,9 @@ It's true that Nano's strength comes partly from the DAG / block lattice, but th
 
 Nano doesn't have block producers (like in Proof-of-Work) to slow its performance, but this choice is independent of the DAG / block lattice.
 
-Let's consider a simpler design: remove the DAG / block lattice and have a simpler system where several entities vote on each transaction. This works just fine, still based on voting, and is also fast due to its asynchronicity, but the ledger is less secure because it's not possible to check an account's balance up to the genesis block, and the voting entities could collude (easier) to revert the state of individual accounts (because they would only have to revert the state of each individual account, since the blockchains of the accounts would not be mixed by the DAG / block lattice).
+There is no need for the block lattice in order to have a fast cryptocurrency. You can have a fast (decentralized) cryptocurrency without the block lattice, where the representatives simply perform accounting for each transaction. This is possible because all the representatives have to do is perform addition and subtraction on account balances, operations which are commutative, hence the system can be asynchronous and therefore fast. All that's needed is to ensure that each operation is performed only once (which is easy to do with a counter since transactions are signed).
+
+However, the ledger would be less secure since it would not be possible to check an account's balance up to the genesis block, and it would be easier for the representatives to collude in order to revert the state of an individual account (because they would only have to revert the state of that account, since the blockchains of the accounts would not be mixed by the DAG / block lattice).
 
 
 
