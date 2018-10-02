@@ -72,7 +72,7 @@ These options allow users to adjust their confirmation expectations based on the
 
 Should nodes use a supermajority (65%) confirmation quorum? Ideally, they should use a 100% confirmation quorum. The problem is that some representatives may be offline and unable to vote, so a quorum would not be reached. Some representatives may be offline on purpose, in order to make it impossible for transactions to achieve a quorum. So, the lower the quorum is, the more fault tolerant it is, but at the same time the more likely it is for a "TWO QUORUMS ATTACK" to succeed. A supermajority is a good balance for large transacted amounts, since an attack would be absurdly expensive, yet the confirmation quorum would be reached fast enough.
 
-There are a few tens of representatives with a voting weight above 0.1% from the maximum voting weight (133 millions), which vote in the overwhelming majority of cases. Currently, the online voting weight is about 80% from the maximum voting weight (133 millions); see https://nanonode.ninja/active
+There are a few tens of representatives with a voting weight above 0.1% from the maximum voting weight (133 millions), which vote in the overwhelming majority of cases. Currently, the online voting weight is about 80% from the maximum voting weight (133 millions); see https://mynano.ninja/active
 
 Taking into consideration that some of these representatives may sometimes be offline, it's perhaps optimum to set "online_weight_minimum" with the maximum voting weight (133 millions), and "online_weight_quorom" with 60%. Since the confirmation quorum is therefore relative to the maximum voting weight, knocking more representatives offline doesn't affect the security of the confirmation process, only its availability.
 
