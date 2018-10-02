@@ -469,6 +469,24 @@ In contrast, in Proof-of-Work the user can never know which chain is the longest
 
 
 
+## DAG / BLOCK LATTICE
+
+Q: Is the "DAG / block lattice" critical to Nano's security and performance?
+
+A: The DAG / block lattice is only a piece of the puzzle. It's the way Nano orders transaction in the ledger, so that the malleability of the ledger is minimized. See https://en.wikipedia.org/wiki/Malleability_(cryptography)
+
+This ordering also allows for transactions to be validated up to the genesis block.
+
+The potential performance of Nano is due to the fact that it doesn't require Proof-of-Work for transaction confirmations, that is, it's security is not based on symmetric cryptographic operations (where a brute-force attack is as expensive as the protection), but on asymmetric ones (where a brute-force attack is exponentially more expensive than the protection).
+
+It's true that Nano's strength comes partly from the DAG / block lattice, but the DAG / block lattice affects its security, not its performance.
+
+Nano doesn't have block producers (like in Proof-of-Work) to slow its performance, but this choice is independent of the DAG / block lattice.
+
+Let's consider a simpler design: remove the DAG / block lattice and have a simpler system where several entities vote on each transaction. This works just fine, still based on voting, and is also fast due to its asynchronicity, but the ledger is less secure because it's not possible to check an account's balance up to the genesis block, and the voting entities could collude (easier) to revert the state of individual accounts (because they would only have to revert the state of each individual account, since the blockchains of the accounts would not be mixed by the DAG / block lattice).
+
+
+
 ## QUANTIFYING DECENTRALIZATION
 
 The level of decentralization is represented by the degree of difficulty that an organized group encounters in controlling the consensus, that is, the confirmation of transactions. Decentralization is not represented by the number of nodes from a cryptocurrency's network.
