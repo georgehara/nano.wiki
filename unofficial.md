@@ -399,6 +399,14 @@ The attacker exchanges the nano for another currency and withdraws everything, o
 
 
 
+## NANO'S FUTURE
+
+Q: Can Nano be a game changer?
+
+A: Nano can become one of the most widely used cryptocurrencies. Like all the other cryptocurrencies, it's a work in progress and may change as the game changes.
+
+
+
 ## PROOF-OF-STAKE
 
 Q: Is Nano's consensus mechanism Proof-of-Stake?
@@ -471,28 +479,6 @@ In contrast, in Proof-of-Work the user can never know which chain is the longest
 
 
 
-## DAG / BLOCK LATTICE
-
-Q: Is the "DAG / block lattice" critical to Nano's security and performance?
-
-A: The DAG / block lattice is only a piece of the puzzle. It's the way Nano orders transaction in the ledger, so that the malleability of the ledger is minimized. See https://en.wikipedia.org/wiki/Malleability_(cryptography)
-
-This ordering also allows for transactions to be validated up to the genesis block, for individual accounts.
-
-The potential performance of Nano is due to the fact that it doesn't require Proof-of-Work for transaction confirmations, that is, it's security is not based on symmetric cryptographic operations (where a brute-force attack is as expensive as the protection), but on asymmetric ones (where a brute-force attack is exponentially more expensive than the protection).
-
-It's true that Nano's strength comes partly from the DAG / block lattice, but the DAG / block lattice affects its security, not its performance.
-
-Nano doesn't have block producers (like in Proof-of-Work) to slow its performance, but this choice is independent of the DAG / block lattice.
-
-There is no need for the block lattice in order to have a fast cryptocurrency. You can have a fast (decentralized) cryptocurrency without the block lattice, where the representatives simply perform accounting for each transaction. This is possible because all the representatives have to do is perform addition and subtraction on account balances, operations which are commutative, hence the system can be asynchronous and therefore fast. All that's needed is to ensure that each operation is performed only once (which is easy to do with a counter since transactions are signed).
-
-However, the ledger would be less secure since it would be easier for the representatives to collude in order to revert the state of an individual account (because they would only have to revert the state of that account, since the blockchains of the accounts would not be mixed by the DAG / block lattice).
-
-Alos, while it would not be possible to check an individual account's balance up to the genesis block, it would be possible to replay all transactions up to the genesis block, which would prove that the ledger has started from the genesis.
-
-
-
 ## QUANTIFYING DECENTRALIZATION
 
 The level of decentralization is represented by the degree of difficulty that an organized group encounters in controlling the consensus, that is, the confirmation of transactions. Decentralization is not represented by the number of nodes from a cryptocurrency's network.
@@ -510,14 +496,6 @@ Q: There are tens of thousands of nodes in the Bitcoin network. Does this mean t
 A: The number of nodes from Bitcoin's network doesn't represent decentralization because it only takes a few of the top miners to control the confirmation quorum (over 50% hashrate). You can see the distribution of the hashrate at https://btc.com/stats/pool ; note that Bitmain controls the BTC.com and AntPool mining pools.
 
 Also consider that most of Bitcoin's miners are in China, so it only takes a single entity, the Chinese government, to control Bitcoin's confirmation quorum.
-
-
-
-## NANO'S FUTURE
-
-Q: Can Nano be a game changer?
-
-A: Nano can become one of the most widely used cryptocurrencies. Like all the other cryptocurrencies, it's a work in progress and may change as the game changes.
 
 
 
@@ -588,6 +566,45 @@ Running a node improves the performance and reliability of the network, so of do
 However, they also increase the overall network traffic because all the nodes are asking for blocks when bootstrapping and when solving block gaps.
 
 
+
+## RECEIVE BLOCKS
+
+Q: Why are receive blocks necessary? If all the other nodes in the network have the signed send block (which can only increase the balance of the receiver), why do they need a confirmation from the receiver?
+
+A: A receive block contains the account balance and the hash of the previous block, and is signed by the account owner. In this way, the network is informed in an authoritative manner about the balance and the chaining of blocks for each account.
+
+Since a receive block must be signed by the account owner, the balance and the last block hash of the account can't be faked by the representatives with a majority of voting weight, hence, the ledger is much more secure. If the receive blocks were not signed by the account owner, the representatives could collude (to achieve the confirmation quorum together) and spend any amount from the account.
+
+The hash of the previous block is used to achieve the chaining of the blocks of an account, the DAG structure. This is because the receive blocks include the hash of the send transaction of the sender account, not the hash of the last send transaction of the recipient account, and this intertwines the blockchains of two accounts, fact which reduces the malleability of the ledger; see https://en.wikipedia.org/wiki/Malleability_(cryptography)
+
+The chaining of the blocks of an account is a crucial requirement of the protocol because it allows any node from the network to see if a newly received block can be processed, or there is something missing in between the newly received block and the last processed block.
+
+The processing of receives is commutative, that is, if there are several pending sends that have to be processed as receives, they may be processed in any order.
+
+
+
+## DAG / BLOCK LATTICE
+
+Q: Is the "DAG / block lattice" critical to Nano's security and performance?
+
+A: The DAG / block lattice is only a piece of the puzzle. It's the way Nano orders transaction in the ledger, so that the malleability of the ledger is minimized. See https://en.wikipedia.org/wiki/Malleability_(cryptography)
+
+This ordering also allows for transactions to be validated up to the genesis block, for individual accounts.
+
+The potential performance of Nano is due to the fact that it doesn't require Proof-of-Work for transaction confirmations, that is, it's security is not based on symmetric cryptographic operations (where a brute-force attack is as expensive as the protection), but on asymmetric ones (where a brute-force attack is exponentially more expensive than the protection).
+
+It's true that Nano's strength comes partly from the DAG / block lattice, but the DAG / block lattice affects its security, not its performance.
+
+Nano doesn't have block producers (like in Proof-of-Work) to slow its performance, but this choice is independent of the DAG / block lattice.
+
+There is no need for the block lattice in order to have a fast cryptocurrency. You can have a fast (decentralized) cryptocurrency without the block lattice, where the representatives simply perform accounting for each transaction. This is possible because all the representatives have to do is perform addition and subtraction on account balances, operations which are commutative, hence the system can be asynchronous and therefore fast. All that's needed is to ensure that each operation is performed only once (which is easy to do with a counter since transactions are signed).
+
+However, the ledger would be less secure since it would be easier for the representatives to collude in order to revert the state of an individual account (because they would only have to revert the state of that account, since the blockchains of the accounts would not be mixed by the DAG / block lattice).
+
+Alos, while it would not be possible to check an individual account's balance up to the genesis block, it would be possible to replay all transactions up to the genesis block, which would prove that the ledger has started from the genesis.
+
+
+
 ## MOST CONCERNING ATTACK VECTOR
 
 Q: What is the most concerning attack vector?
@@ -625,22 +642,6 @@ Q: What would happen if an attacker were to generate a block with a "Previous" f
 A: There is a timeout for waiting for the blocks in between.
 
 See "Block gap synchronization" from https://github.com/nanocurrency/raiblocks/wiki/Attacks
-
-
-
-## RECEIVE BLOCKS
-
-Q: Why are receive blocks necessary? If all the other nodes in the network have the signed send block (which can only increase the balance of the receiver), why do they need a confirmation from the receiver?
-
-A: A receive block contains the account balance and the hash of the previous block, and is signed by the account owner. In this way, the network is informed in an authoritative manner about the balance and the chaining of blocks for each account.
-
-Since a receive block must be signed by the account owner, the balance and the last block hash of the account can't be faked by the representatives with a majority of voting weight, hence, the ledger is much more secure. If the receive blocks were not signed by the account owner, the representatives could collude (to achieve the confirmation quorum together) and spend any amount from the account.
-
-The hash of the previous block is used to achieve the chaining of the blocks of an account, the DAG structure.
-
-The chaining of the blocks of an account is a crucial requirement of the protocol because it allows any node from the network to see if a newly received block can be processed, or there is something missing in between the newly received block and the last processed block.
-
-The processing of receives is commutative, that is, if there are several pending sends that have to be processed as receives, they may be processed in any order.
 
 
 
