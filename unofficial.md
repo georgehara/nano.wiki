@@ -311,7 +311,7 @@ SOLUTION: A confirmation quorum of at least a supermajority (65%) from the maxim
 
 A system is only as secure as its weakest link is. Nano is only as secure as the minimum between the confirmation quorum and the double spend resolution quorum.
 
-This attack works if the double spend resolution is achieved, in any single case, with the majority of the received votes.
+This attack works if the double spend resolution is achieved, in any single case, with the majority of the *received* votes.
 
 The attacker chooses 2 victims.
 
@@ -325,7 +325,7 @@ Both victims detect the double spend and attempt a double spend resolution. Sinc
 
 This attack must be combined with a "NETWORK TRAFFIC FILTER ATTACK" so that each victim receives only the votes intended for it.
 
-SOLUTION: The majority of the received votes must never be used to resolve a double spend. Instead, if no block gets enough votes to cover the double spend resolution quorum, all the blocks involved in the double spend must be rejected and the node must try to synchronize from the network.
+SOLUTION: The majority of the *received* votes must never be used to resolve a double spend. Instead, if no block gets enough votes to cover the double spend resolution quorum, all the blocks involved in the double spend must be rejected and the node must try to synchronize from the network.
 
 In order to make this attack absurdly expensive, the confirmation quorum and the double spend resolution quorum have to be at least a supermajority (65%) from the maximum voting weight (133 millions). The confirmation quorum and the double spend resolution quorum should be equal.
 
@@ -443,7 +443,7 @@ A: The listed potential weaknesses of the representatives are just as true for t
 
 In Proof-of-Work, nodes are susceptible to man-in-the-middle attacks because, if an attacker filters the network traffic of victims, the victims see only what the attacker lets them see. This means that the nodes can never know which chain is the longest, and whether this longest chain is honest. Here are some attacks:
 * Bitcoin timejacking: http://culubas.blogspot.com/2011/05/timejacking-bitcoin_802.html
-* Bitcoin eclipse attack: https://www.usenix.org/node/190891
+* Bitcoin eclipse attack: https://www.usenix.org/system/files/conference/usenixsecurity15/sec15-paper-heilman.pdf ( video: https://www.usenix.org/node/190891 )
 * Bitcoin routing attack: https://btc-hijack.ethz.ch/files/btc_hijack.pdf
 * Ethereum eclipse attack: https://eprint.iacr.org/2018/236.pdf
 
