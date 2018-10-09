@@ -62,7 +62,7 @@ The confirmation quorum is calculated as:
 
 `quorum = max( voting weight of online representatives, online_weight_minimum ) * online_weight_quorom / 100`
 
-NOTE: A transaction is confirmed when the difference between the voting weights received by two successive blocks (with the same root block) is over "quorum". Since this condition is too complicated to carry throughout this document, the simpler "transaction is confirmed with X% quorum" is used.
+NOTE: A transaction is confirmed when the difference between the voting weights received by two successive blocks (with the same root block) is over "quorum". If there aren't multiple blocks with the same root block, then the single existing block is confirmed if the voting weight that it has received is over "quorum". Since this condition is too complicated to carry throughout this document, the simpler "transaction is confirmed with X% quorum" is used.
 
 You can find "online_weight_minimum" and "online_weight_quorom" in the configuration file of a node's software.
 
