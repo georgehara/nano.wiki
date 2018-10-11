@@ -10,6 +10,8 @@ This document contains what's missing from the official documentation, and is an
 * Whitepaper: https://raiblocks.net/media/RaiBlocks_Whitepaper__English.pdf
 * Official Wiki: https://github.com/nanocurrency/raiblocks/wiki
 
+Third-party documentation regarding the election mechanism can be found at https://github.com/NanoTools/wiki/blob/master/Rebroadcasting-Elections.md
+
 The "TODO" parts are meant for further clarification. They are either unknown or not yet implemented.
 
 ***
