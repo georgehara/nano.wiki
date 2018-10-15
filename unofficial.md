@@ -555,6 +555,14 @@ A: Non-representative nodes don't vote, they just balance the network traffic an
 
 Representative nodes whose voting weight is at least 0.1% from the voting weight of the representatives which are online, do vote on any block they receive and on any double spend they detect. Voting on a block is done by validating, signing and broadcasting the block.
 
+--
+
+Q: Why do representatives exist?
+
+A: For practical reasons. Representatives are nodes that can be and are online (to vote) virtually all the time. Because the number of representatives is limited, the bandwidth usage is also limited.
+
+If every node were to vote, every vote would be propagated through the network in order to reach all the nodes, which means that the bandwidth usage would be huge and the time to confirm a transaction would be much higher.
+
 
 
 ## USE OF NON-REPRESENTATIVE NODES
@@ -566,6 +574,8 @@ A: Non-representative nodes don't vote, they just load-balance the network traff
 Running a node improves the performance and reliability of the network, so of double spend detections, so it helps maintain the ledger integrity.
 
 However, they also increase the overall network traffic because all the nodes are asking for blocks when bootstrapping and when solving block gaps.
+
+Running a non-representative node allows people to have a local copy of the ledger and not depend on someone else for the information it contains.
 
 
 
