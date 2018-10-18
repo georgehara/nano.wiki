@@ -24,6 +24,8 @@ The "TODO" parts are meant for further clarification. They are either unknown or
 
 Nano is a delegated voting cryptocurrency which uses digital signatures (to prevent forgery), voting (to provide consensus), vote delegation (to provide consensus availability), double spend detection (to maintain ledger integrity), DAG (to chain the blocks), block lattice (to provide ledger integrity starting from the genesis block), peer to peer networking (to balance the network traffic).
 
+Simplistically, Nano's consensus protocol can be thought of as being an m-out-of-n signature scheme, where each signature is weighted by a voting weight.
+
 Nano doesn't use Proof-of-Work for confirming transactions.
 
 
@@ -498,6 +500,8 @@ Q: There are tens of thousands of nodes in the Bitcoin network. Does this mean t
 A: The number of nodes from Bitcoin's network doesn't represent decentralization because it only takes a few of the top miners to control the confirmation quorum (over 50% hashrate). You can see the distribution of the hashrate at https://btc.com/stats/pool ; note that Bitmain controls the BTC.com and AntPool mining pools.
 
 Also consider that most of Bitcoin's miners are in China, so it only takes a single entity, the Chinese government, to control Bitcoin's confirmation quorum.
+
+Some people point out that a Bitcoin mining pool is formed by a large number of participants who are free to switch to another pool any time they want. True, but future choices don't change the current control of the confirmation quorum. The same freedom (to change the representative) is available to Nano users.
 
 
 
