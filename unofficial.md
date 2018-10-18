@@ -501,7 +501,7 @@ A: The number of nodes from Bitcoin's network doesn't represent decentralization
 
 Also consider that most of Bitcoin's miners are in China, so it only takes a single entity, the Chinese government, to control Bitcoin's confirmation quorum.
 
-Some people point out that a Bitcoin mining pool is formed by a large number of participants who are free to switch to another pool any time they want. True, but future choices don't change the current control of the confirmation quorum. The same freedom (to change the representative) is available to Nano users.
+Some people point out that a Bitcoin mining pool is formed by a large number of participants who are free to switch to another pool any time they want. True, but future choices don't change the current control of the confirmation quorum. The same freedom (to change the representative) is available to Nano users. Logically, you can only compare present with present and future with future.
 
 
 
