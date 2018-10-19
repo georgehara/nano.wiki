@@ -501,7 +501,7 @@ A: The number of nodes from Bitcoin's network doesn't represent decentralization
 
 Also consider that most of Bitcoin's miners are in China, so it only takes a single entity, the Chinese government, to control Bitcoin's confirmation quorum.
 
-Some people point out that a Bitcoin mining pool is formed by a large number of participants who are free to switch to another pool any time they want. True, but future choices don't change the current distribution of the control of the confirmation quorum, so this answer is presently correct. A similar freedom, to change the representative, is available to Nano users. This means that the level of decentralization of both Nano and Bitcoin is one thing today, and can can be something else in the future.
+Some people point out that a Bitcoin mining pool is formed by a large number of participants who are free to switch to another pool any time they want. True, but future choices don't change the current distribution of the control of the confirmation quorum, so this answer is presently correct. A similar freedom, but one which doesn't require mining hardware, to change the representative, is available to all Nano users. This means that the level of decentralization of both Nano and Bitcoin is one thing today, and can can be something else in the future.
 
 
 
@@ -522,6 +522,14 @@ A: No.
 Transactions are confirmed when the required confirmation quorum is formed by any representatives that are able to handle all the necessary network load. The worst-equipped and worst-located node is irrelevant.
 
 Double spends can be detected by any node. So, again, the worst-equipped and worst-located node is irrelevant.
+
+--
+
+Q: Can Nano match the scalability of currencies which reach consensus with a small, centralized set of validating nodes?
+
+A: Nano's consensus is achieved by the representatives that can keep up with the transactions and can create a confirmation quorum together. Consensus doesn't wait for nodes to keep up.
+
+If the voting weight gets more distributed, more representatives are needed to achieve the confirmation quorum and this could make consensus slower, but this process is dynamic and decentralized in Nano, it's not an artificial limit like in the centralized currencies.
 
 
 
