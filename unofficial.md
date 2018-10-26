@@ -118,7 +118,7 @@ A double spend resolution may revert a confirmed transaction. Double spend detec
 
 --
 
-Q: Why can transactions be rolled back?
+Q: Why are there rollbacks, why can transactions be rolled back?
 
 A: TODO: Will be removed in the future.
 
@@ -130,7 +130,7 @@ If a sender makes a double spend (= a payment with a specific previous block has
 
 Therefore, the network has to vote on which block to keep. The first block could end up losing the vote, hence, it could be rolled back.
 
-But even though having a majority of votes is a significant improvement, it's not a guarantee. In fact, no percentage is a guarantee that there is no double spend; even for 100%, if an attacker controls all of it, the attacker could double spend. To see how this is possible, see the "TWO QUORUMS ATTACK".
+But even though having a majority of votes is a significant improvement, it's not a guarantee. In fact, no percentage is a guarantee that there is no double spend; even for 100%, if an attacker controls all the voting weight, the attacker could double spend. To see how this is possible, see the "TWO QUORUMS ATTACK".
 
 This is the indeterministic nature of vote-based cryptocurrencies: you can't know which votes are honest and which are malicious.
 
@@ -243,7 +243,7 @@ This means that if conflicting transactions (like a double spend) occur in multi
 
 A node which requires a high level of security, can set its confirmation quorum to a supermajority (65%) from the maximum voting weight (133 millions); for how to do this, see the recommendations from "CONFIRMATION QUORUM CALCULATION". The problem is that since rollbacks are currently possible, the node still has no guarantee that its receives are final.
 
-Even in the case of waiting for a supermajority, there could still be a ledger split among the representatives, and this split will have to be fixed by some representatives by discarding the frontiers of the accounts that don't match to the rest of the network. This effectively behaves as a roll back and could be theoretically exploited by attackers. However, this type of attack is even more difficult than a "TWO QUORUMS ATTACK". It's still very important for representatives with a large voting weight to be very careful if they ever discard their current ledger and bootstrap again (because the newly boostrapped ledger may be missing some transactions that had a supermajority in the previous ledger).
+Even in the case of waiting for a supermajority, there could still be a ledger split among the representatives, and this split will have to be fixed by some representatives by discarding the frontiers of the accounts that don't match to the rest of the network. This effectively behaves as a rollback and could be theoretically exploited by attackers. However, this type of attack is even more difficult than a "TWO QUORUMS ATTACK". It's still very important for representatives with a large voting weight to be very careful if they ever discard their current ledger and bootstrap again (because the newly boostrapped ledger may be missing some transactions that had a supermajority in the previous ledger).
 
 --
 
@@ -377,9 +377,9 @@ If the quorum is 5% and the attacker has 1%, the maximum number of quorums that 
 
 ## TIMING ATTACKS
 
-Timing attacks can occur because transactions can be rolled back. TODO: Transaction roll backs will be removed in the future.
+Timing attacks can occur because transactions can be rolled back. TODO: Transaction rollbacks will be removed in the future.
 
-In a timing attack, a victim (exchange or shop) sees a send, says that it's confirmed, and immediately starts providing the service. The victim's node may detect and roll back a double spend immediately afterwards, but this has no effect if the victim's management software isn't listening for double spend detections, or detects them a nanosecond after providing the service.
+In a timing attack, a victim (exchange or shop) sees a send, says that it's confirmed, and immediately starts providing the service. The victim's node may detect and rollback a double spend immediately afterwards, but this has no effect if the victim's management software isn't listening for double spend detections, or detects them a nanosecond after providing the service.
 
 
 
