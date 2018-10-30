@@ -38,11 +38,11 @@ The delegate is automatically assigned a voting weight equal with the balance of
 
 Delegates can choose to be representatives. A representative whose voting weight is at least 0.1% from the maximum voting weight (133 millions) participates in the confirmation of transactions.
 
-To confirm a transaction initiated by A, the system adds together the voting weights of all the representatives that are online, and if the total exceeds a threshold (which is configurable) then the transaction is considered confirmed.
+To confirm a transaction initiated by A, the system adds together the voting weights of all the representatives that are online, and if the total exceeds a threshold (which is configurable for every node) then the transaction is considered confirmed. Once a transaction is confirmed, it can't be rolled back (TODO: from v17).
 
-If a double spend is detected, the difference between the voting weights received by the blocks involved in the double spend must be over a threshold (which is configurable) in favor of one of the blocks.
+If a double spend is detected, the difference between the voting weights received by the blocks involved in the double spend must be over the above threshold in favor of one of the blocks.
 
-In order to ensure that account's A blockchain is not maliciously altered, each transaction (send and receive) made from account A must contain the hash of the previous transaction (made from account A), hash called root. Each representative has in its database the last transaction of account A, transaction called frontier. When a representative receives a transaction from account A, it checks that its root equals the root from the frontier of account A; if the check fails, the transaction is rejected.
+In order to ensure that account's A blockchain is not maliciously altered, each transaction (send and receive) made from account A must contain the hash of the previous transaction (made from account A), hash called "root". Each representative has in its database the last transaction of account A, transaction called frontier. When a representative receives a transaction from account A, it checks that its root equals the root from the frontier of account A; if the check fails, the transaction is rejected.
 
 
 
@@ -52,11 +52,9 @@ In order to ensure that account's A blockchain is not maliciously altered, each 
 
 ### SUMMARY
 
-A node treats a transaction as confirmed only if the number of votes (/ confirmation weight) of the send block is over 50% from the voting weight of the representatives which are online (with a minimum of 45% from the maximum voting weight - 133 millions), so at the minimum, a transaction is confirmed with 22% from the maximum voting weight (133 millions). These are the default values, and can be changed in the configuration of a node's software. This confirmation weight is called "confirmation quorum".
+A node treats a transaction as confirmed only if the number of votes (called "confirmation height") of the send block is over the "confirmation quorum" of 50% from the voting weight of the representatives which are online (with a minimum of 45% from the maximum voting weight - 133 millions), so at the minimum, a transaction is confirmed with 22% from the maximum voting weight (133 millions). These are the default values, and can be changed in the configuration of a node's software.
 
-When a transaction is confirmed, it's saved in the local ledger and the user sees it in the wallet, therefore thinking that it's "confirmed". TODO: Is the receiver's wallet also waiting for the associated receive block to have the same confirmation quorum?
-
-A confirmed transaction is not necessarily final / irreversible, and can still be reverted by a double spend resolution. Double spend detection and resolution may happen regardless of how many votes the transaction has received, so they may happen even if the transaction was confirmed with a quorum. If a transaction is reverted, the user would see the transaction disappearing from the wallet.
+Every transaction that's saved in the local ledger contains the number of votes that it has received so far, in a field called "confirmation height". A user can check to see if the confirmation height is above the quorum. Once a transaction is confirmed, it can't be rolled back (TODO: from v17). TODO: Is the receiver's wallet also waiting for the associated receive block to have the same confirmation quorum?
 
 
 
@@ -66,7 +64,7 @@ The confirmation quorum is calculated as:
 
 `quorum = max( voting weight of online representatives, online_weight_minimum ) * online_weight_quorom / 100`
 
-NOTE: A transaction is confirmed when the difference between the voting weights received by two successive blocks (with the same root block) is over "quorum". If there aren't multiple blocks with the same root block, then the single existing block is confirmed if the voting weight that it has received is over "quorum". Since this condition is too complicated to carry throughout this document, the simpler "transaction is confirmed with X% quorum" is used.
+NOTE: A transaction is confirmed when the difference between the voting weights received by two successive blocks (with the same root) exceeds "quorum". If there aren't multiple blocks with the same root, then the single existing block is confirmed if the voting weight that it has received is over "quorum". Since this condition is too complicated to carry throughout this document, the simpler "transaction is confirmed with X% quorum" is used.
 
 You can find "online_weight_minimum" and "online_weight_quorom" in the configuration file of a node's software.
 
@@ -78,9 +76,9 @@ These options allow users to adjust their confirmation expectations based on the
 
 Should nodes use a supermajority (65%) confirmation quorum? Ideally, they should use a 100% confirmation quorum. The problem is that some representatives may be offline and unable to vote, so a quorum would not be reached. Some representatives may be offline on purpose, in order to make it impossible for transactions to achieve a quorum. So, the lower the quorum is, the more fault tolerant it is, but at the same time the more likely it is for a "TWO QUORUMS ATTACK" to succeed. A supermajority is a good balance for large transacted amounts, since an attack would be absurdly expensive, yet the confirmation quorum would be reached fast enough.
 
-There are a few tens of representatives with a voting weight above 0.1% from the maximum voting weight (133 millions), which vote in the overwhelming majority of cases. Currently, the online voting weight is about 80% from the maximum voting weight (133 millions); see https://mynano.ninja/active
+There are a few tens of representatives with a voting weight above 0.1% from the maximum voting weight (133 millions), which vote in the overwhelming majority of cases. For the current online voting weight, see https://mynano.ninja/active
 
-Taking into consideration that some of these representatives may sometimes be offline, it's perhaps optimum to set "online_weight_minimum" with the maximum voting weight (133 millions), and "online_weight_quorom" with 60%. Since the confirmation quorum is therefore relative to the maximum voting weight, knocking more representatives offline doesn't affect the security of the confirmation process, only its availability.
+Taking into consideration that some of the representatives may sometimes be offline, it's perhaps optimum to set "online_weight_minimum" with the maximum voting weight (133 millions), and "online_weight_quorom" with 60%. Since the confirmation quorum is therefore relative to the maximum voting weight, knocking more representatives offline doesn't affect the security of the confirmation process, only its availability.
 
 
 
@@ -88,15 +86,15 @@ Taking into consideration that some of these representatives may sometimes be of
 
 The sender sends X nano by creating and signing a send block; the sender's new account balance is included in the block. The send is broadcast through the network.
 
-The receiver receives the send block, validates it, and creates and signs a receive block; the receiver's new account balance is included in the block. The receive is broadcast through the network.
+The receiver receives the send block, validates it, and creates and signs a receive block; the receiver's new account balance is included in the block. In order to create the DAG, the root of the receive block is the hash of the received send block. The receive is broadcast through the network.
 
 As they spread through the network, the blocks (sends and receives) are signed by the representatives, thereby assigning to them their voting weight as (an equal number of) votes.
 
 A block is signed only by the representatives which have a minimum voting weight, else the representatives with smaller voting weights would waste too much network resources by broadcasting their votes. Currently, the required minimum voting weight is 0.1% from the voting weight of the representatives which are online.
 
-A random node receives blocks that are signed by various representatives. The votes of the representatives are not stored because they would take too much space. The voting weights of the signing representatives are accumulated in a field called "confirmation weight", which is also not stored. In order for a transaction to be considered confirmed, the confirmation weight must exceed the confirmation quorum.
+A random node receives blocks that are signed by various representatives. The votes of the representatives are not stored because they would take too much space. The voting weights of the signing representatives are accumulated in a field called "confirmation height" (which is stored in the local ledger). If the confirmation height of a transaction exceeds the confirmation quorum, the transaction is considered "confirmed". Once a transaction is confirmed, it can't be rolled back (TODO: from v17).
 
-NOTE: A transaction is confirmed when the difference between the voting weights received by two successive blocks (with the same root block) is over "quorum". Since this condition is too complicated to carry throughout this document, the simpler "transaction is confirmed with X% quorum" is used.
+NOTE: A transaction is confirmed when the difference between the voting weights received by two successive blocks (with the same root) exceeds "quorum". If there aren't multiple blocks with the same root, then the single existing block is confirmed if the voting weight that it has received is over "quorum". Since this condition is too complicated to carry throughout this document, the simpler "transaction is confirmed with X% quorum" is used.
 
 TODO: In order to accumulate the voting weight of a representative, the representative's voting weight must be stored for a minimum time in the local ledger. If this time hasn't yet passed, the representative's voting weight which is hardcoded in the wallet is used instead. This ensures that the voting weight is not quickly moved around from representative to representative to make it appear as if there are a lot of representatives (with large voting weights) which have signed a block in good faith.
 
@@ -106,33 +104,15 @@ TODO: In order to accumulate the voting weight of a representative, the represen
 
 A double spend is an attempt to spend an amount of cryptocurrency multiple times in order for the paying account to appear to have a larger / infinite balance.
 
-Because the required confirmation quorum is below the supermajority (65%) from the maximum voting weight (133 millions), something is needed to compensate the risk of double spends: double spend detection and resolution. Even if the required quorum were to be over 50%, double spends would still be possible; see the "TWO QUORUMS ATTACK".
+A double spend is detected when a node receives at least 2 different (signed) blocks which have the same root.
 
-A double spend is detected when a node receives at least 2 different (signed) blocks which contain the same value in the "Previous" field (which represents the hash of the previous block processed by the sender).
+If a sender makes a double spend, the blocks spread through the network and get votes based on which is seen first by the representative nodes. But taken as a whole, the network doesn't know which of the two blocks involved it has to keep.
 
-When a double spend is detected by a node, the node adds up the votes from the representatives who have signed the blocks involved in the detected double spend, waiting for the votes for a time limit, or until the double spend resolution quorum is achieved.
+Neither block has a majority of votes yet, so the network has to vote on which block to keep. The first created block could end up losing the vote.
 
-A double spend resolution means that the node keeps the block (involved in the double spend) which reaches the confirmation quorum. TODO: If neither block reaches the confirmation quorum, both blocks are discarded and the node tries to synchronize from the network.
+When a double spend is detected by a node, the node adds up the votes from the representatives who have signed the blocks involved in the detected double spend, waiting for the votes for a time limit, or until a block exceeds the  confirmation quorum.
 
-A double spend resolution may revert a confirmed transaction. Double spend detection and resolution may happen regardless of how many votes the transaction has received, so they may happen even if the transaction was confirmed with a quorum. If a transaction is reverted, the user would see the transaction disappearing from the wallet.
-
---
-
-Q: Why are there rollbacks, why can transactions be rolled back?
-
-A: TODO: Will be removed in the future.
-
-Transactions can be rolled back because they are confirmed without a majority of votes. This makes Nano as fast as possible since nodes don't have to wait for a majority of votes.
-
-This, however, amplifies the possibility of a double spend, so a double spend prevention mechanism is required. Nano has this mechanism.
-
-If a sender makes a double spend (= a payment with a specific previous block hash, and then another payment with the same previous block hash), the blocks spread through the network and get votes based on which is seen first by the representative nodes. But taken as a whole, the network doesn't know which of the two blocks involved it has to keep. (Remember that neither block has a majority of votes.)
-
-Therefore, the network has to vote on which block to keep. The first block could end up losing the vote, hence, it could be rolled back.
-
-But even though having a majority of votes is a significant improvement, it's not a guarantee. In fact, no percentage is a guarantee that there is no double spend; even for 100%, if an attacker controls all the voting weight, the attacker could double spend. To see how this is possible, see the "TWO QUORUMS ATTACK".
-
-This is the indeterministic nature of vote-based cryptocurrencies: you can't know which votes are honest and which are malicious.
+A double spend resolution means that the node keeps the block (involved in the double spend) which reaches the confirmation quorum. This means that a double spend resolution rolls back unconfirmed transactions (TODO: from v17). TODO: If neither block reaches the confirmation quorum, both blocks are discarded and the node tries to synchronize from the network.
 
 --
 
@@ -140,7 +120,7 @@ Q: What would happen if a double spend were to occur months later?
 
 A: The second block of the double spend would be rejected because a double spend detection and resolution may happen only within a time limit after the first block is received.
 
-However, let's presume that the second block is accepted and a double spend resolution starts. Let's also presume that the attacker has acquired enough votes to cover the double spend resolution quorum. This is a gameover scenario for any cryptocurrency because a single entity controls the entire quorum (either for confirmation or double spend resolution). The "TWO QUORUMS ATTACK" is cheaper to execute.
+However, if an attacker has acquired enough votes to exceed the confirmation quorum, he can modify its own ledgers and create the future confirmation quorum according to his own ledgers. This is a gameover scenario for any cryptocurrency because a single entity controls the entire quorum (either for confirmation or double spend resolution). The "TWO QUORUMS ATTACK" is cheaper to execute.
 
 
 
@@ -241,9 +221,9 @@ Nano is resilient to non-malicious network partitioning so long as an account do
 
 This means that if conflicting transactions (like a double spend) occur in multiple partitions (see "TWO QUORUMS ATTACK"), once the partitions join together, the network can't resolve the conflicts and a ledger split occurs (which includes the inability to continue to transact with the involved accounts). For details about a ledger split, see the "LEDGER SPLIT".
 
-A node which requires a high level of security, can set its confirmation quorum to a supermajority (65%) from the maximum voting weight (133 millions); for how to do this, see the recommendations from "CONFIRMATION QUORUM CALCULATION". The problem is that since rollbacks are currently possible, the node still has no guarantee that its receives are final.
+A node which requires a high level of security, can set its confirmation quorum to a supermajority (65%) from the maximum voting weight (133 millions); for how to do this, see the recommendations from "CONFIRMATION QUORUM CALCULATION".
 
-Even in the case of waiting for a supermajority, there could still be a ledger split among the representatives, and this split will have to be fixed by some representatives by discarding the frontiers of the accounts that don't match to the rest of the network. This effectively behaves as a rollback and could be theoretically exploited by attackers. However, this type of attack is even more difficult than a "TWO QUORUMS ATTACK". It's still very important for representatives with a large voting weight to be very careful if they ever discard their current ledger and bootstrap again (because the newly boostrapped ledger may be missing some transactions that had a supermajority in the previous ledger).
+Even in the case of waiting for a supermajority, there could still be a ledger split among the representatives, and this split will have to be fixed by some representatives by (manually) discarding the frontiers of the accounts that don't match to the rest of the network. This effectively behaves as a rollback and could be theoretically exploited by attackers. However, this type of attack is even more difficult than a "TWO QUORUMS ATTACK". It's still very important for representatives with a large voting weight to be very careful if they ever discard their current ledger and bootstrap again (because the newly boostrapped ledger may be missing some transactions that had a supermajority in the previous ledger).
 
 --
 
@@ -313,25 +293,9 @@ SOLUTION: A confirmation quorum of at least a supermajority (65%) from the maxim
 
 ### SECURITY FALLBACK ATTACK (PURPOSEFUL DOUBLE SPEND ATTACK)
 
-A system is only as secure as its weakest link is. Nano is only as secure as the minimum between the confirmation quorum and the double spend resolution quorum.
+A system is only as secure as its weakest link is. Nano is only as secure as the minimum between the confirmation quorum and the double spend resolution quorum because the attacker would target the lower quorum, even if that would mean forcing a double spend.
 
-This attack works if the double spend resolution is achieved, in any single case, with the majority of the *received* votes.
-
-The attacker chooses 2 victims.
-
-The attacker acquires a small voting weight.
-
-The attacker knocks offline most representatives, so that his voting weight remains the majority for a short time.
-
-The attacker creates a double spend on purpose, but for each victim votes for the block intended for that victim.
-
-Both victims detect the double spend and attempt a double spend resolution. Since each victim receives a majority of votes for its intended block, each victim settles for its own block and rejects the other. At this point, the ledger would be split.
-
-This attack must be combined with a "NETWORK TRAFFIC FILTER ATTACK" so that each victim receives only the votes intended for it.
-
-SOLUTION: The majority of the *received* votes must never be used to resolve a double spend. Instead, if no block gets enough votes to cover the double spend resolution quorum, all the blocks involved in the double spend must be rejected and the node must try to synchronize from the network.
-
-In order to make this attack absurdly expensive, the confirmation quorum and the double spend resolution quorum have to be at least a supermajority (65%) from the maximum voting weight (133 millions). The confirmation quorum and the double spend resolution quorum should be equal.
+SOLUTION: Ensure that the confirmation quorum and the double spend resolution quorum are equal.
 
 
 
@@ -377,7 +341,7 @@ If the quorum is 5% and the attacker has 1%, the maximum number of quorums that 
 
 ## TIMING ATTACKS
 
-Timing attacks can occur because transactions can be rolled back. TODO: Transaction rollbacks will be removed in the future.
+Timing attacks can occur if transactions are treated as confirmed with a small confirmation quorum, and can be rolled back if a double spend is detected. Nano can no longer have this scenario.
 
 In a timing attack, a victim (exchange or shop) sees a send, says that it's confirmed, and immediately starts providing the service. The victim's node may detect and rollback a double spend immediately afterwards, but this has no effect if the victim's management software isn't listening for double spend detections, or detects them a nanosecond after providing the service.
 
@@ -395,7 +359,7 @@ An attacker creates an account on exchanges X and Y.
 
 The attacker deposits nano in the account from exchange X. The attacker double spends the same nano in the form of a deposit in the account from exchange Y.
 
-The attacker exchanges the nano for another currency and withdraws everything, on both exchanges. The attacker has now doubled his money. Nano's double spend detection is useless at this point since the withdrawn currency is not Nano, so rolling the blocks back doesn't affect the attacker, but only the exchange for which the deposit was rolled back.
+The attacker exchanges the nano for another currency and withdraws everything, on both exchanges. The attacker has now doubled his money. The double spend detection is useless at this point since the withdrawn currency is not nano, so rolling the blocks back doesn't affect the attacker, but only the exchange for which the deposit was rolled back.
 
 ***
 
@@ -467,7 +431,7 @@ A: Byzantine fault tolerance means that a system must reach an agreement in the 
 
 You can read about Byzantine fault tolerance at https://en.wikipedia.org/wiki/Byzantine_fault_tolerance and https://medium.com/@alexandratran/a-cursory-introduction-to-byzantine-fault-tolerance-and-alternative-consensus-1155a5594f18
 
-The Nano protocol can be Byzantine fault tolerant, but, currently, double spend transactions can be rolled back. Rollbacks aren't Byzantine fault tolerant because they don't guarantee which block involved in a double spend will  remain in the ledger after its quorum is reached. The intention is to remove rollbacks in the future, so Nano will be Byzantine fault tolerant.
+Nano is Byzantine fault tolerant from v17.
 
 Nano, like Bitcoin, isn't resilient to malicious network partitioning. See "NETWORK PARTITIONING" for details.
 
