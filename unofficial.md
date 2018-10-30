@@ -267,9 +267,7 @@ The only potential issue for a supermajority is the uptime of enough representat
 
 ### SUMMARY
 
-Since transactions are confirmed without a supermajority (65%) confirmation quorum, double spend detection and resolution are required in order to maintain the integrity of the ledger. This way, transactions can have a low confirmation time and can be secure (so long as the amount involved is small).
-
-If the transacted amount is large, it may be worthwhile for an attacker to specifically target a receiver with the "NETWORK TRAFFIC FILTER ATTACK" and "TIMING ATTACKS".
+If a node receives large amounts of nano, it may be worthwhile for an attacker to specifically target the node using the "NETWORK TRAFFIC FILTER ATTACK" and "TIMING ATTACKS".
 
 
 
