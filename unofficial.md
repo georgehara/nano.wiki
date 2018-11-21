@@ -601,6 +601,18 @@ If a node were to use a supermajority (65%) as the confirmation quorum, this typ
 
 
 
+## TAKING REPRESENTATIVES OFFLINE
+
+Q: Could an attacker amass a voting power above the default minimum quorum (22.5% of the total voting power), DDOS the other representatives to bring them offline, and launch a double spend attack with minimal resources?
+
+A: This kind of attack is very hard because some nodes need to protect themselves more than the average nodes, since they deal with a lot more money. They do this by raising the minimum quorum, in the configuration of their nodes.
+
+This means that the required voting power that the attacker needs might have to be 3 times the default minimum quorum, for the attack to produce a significant monetary loss.
+
+Any node could monitor the online voting power and double spend attempts, and could raise the alarm if an attack appears to be happening. At that point, most representatives could increase their minimum quorum.
+
+
+
 ## HISTORY DESTROYED
 
 Q: What happens if all the audit nodes are destroyed and only pruned nodes remain?
