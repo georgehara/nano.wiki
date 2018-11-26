@@ -337,7 +337,7 @@ If the quorum is 5% and the attacker has 1%, the maximum number of quorums that 
 
 
 
-ATTACKING A SUPERMAJORITY QUORUM
+### ATTACKING A SUPERMAJORITY QUORUM
 
 Because Nano uses a default confirmation quorum which is smaller than the absolute supermajority (65% from the maximum voting weight of 133 millions), a node that needs to know with the highest degree of confidence that its received payments are stored throughout the network must use an absolute supermajority confirmation quorum; see the recommendations from the "CONFIRMATION QUORUM CALCULATION".
 
