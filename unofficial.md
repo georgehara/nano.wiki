@@ -359,7 +359,7 @@ If Bob's send doesn't achieve the supermajority quorum, it means that the repres
 
 This solution could be automated by confirming a receive block with the confirmation rules used for its root send block, and by storing its confirmation state in the ledger (just as it's stored for the send block). The wallets should show that receive blocks are confirmed.
 
-For this solution to work, a node has to be able to vote for a transaction only if the previous transaction for the same account, be it send or receive, is already confirmed and stored in the local ledger, that is, it works only if performance optimization shortcuts, like pipelining, are not employed.
+For this solution to work, a node has to be able to vote for a (send / receive) transaction only if the previous (send / receive) transaction for the same account is already confirmed and stored in the local ledger, that is, it works only if performance optimization shortcuts, like pipelining, are not employed.
 
 
 
