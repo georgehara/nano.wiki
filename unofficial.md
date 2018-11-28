@@ -339,21 +339,27 @@ If the quorum is 5% and the attacker has 1%, the maximum number of quorums that 
 
 ### ATTACKING AN ABSOLUTE SUPERMAJORITY QUORUM
 
-Even in a voting-based cryptocurrency which uses an absolute supermajority (65% from the maximum voting weight) confirmation quorum, an attacker may still be able to trick a victim into believing that the victim has received a payment, even though the network will not know of the payment in the future.
+SUMMARY: This attack is particularly dangerous because it allows an attacker to obtain paid services for free, while no double spend is made, while an absolute supermajority confirmation quorum is used throughout the network, and while the attacker controls no voting weight. This attack can work only if the attacker can filter the network traffic of the representatives.
 
-To perform this attack, the attacker must perform a "NETWORK TRAFFIC FILTER ATTACK" on the representatives who have together the absolute supermajority of the voting weight, so that they can vote on a transaction but can't receive votes from other representatives, for that transaction.
+Even in a voting-based cryptocurrency which uses an absolute supermajority (65% from the maximum voting weight) confirmation quorum, an attacker may still be able to trick a victim into believing that the victim has received a payment, even though the network will not know of the payment in the future (which is equivalent to the victim not receiving the payment).
 
-This means that the representatives will not be able to confirm the transaction that they've voted for, in their own legers, but the victim node still receives all the votes for the transaction, therefore seeing an absolute supermajority confirmation quorum, and therefore confirming the transaction in its own ledger. At this point, the accountchain known to the victim differs from the same accountchain known to the representatives, so the representatives will not vote on any future sends initiated (by the victim) from that accountchain.
+To perform this attack, the attacker must filter the network traffic of the representatives who have together the absolute supermajority of the voting weight, so that they can vote on a transaction but can't receive votes from other representatives, for that transaction.
 
-SOLUTION: Let's say that Alice sends some nano to Bob, and Bob uses a supermajority confirmation quorum. After Bob confirms the sent transaction, he must send a small amount of nano from his account to some other account.
+This means that the representatives will not be able to confirm the transaction that they've voted for, in their own legers, but the victim node still receives all the votes for the transaction, therefore seeing an absolute supermajority confirmation quorum, and therefore confirming the transaction in its own ledger. At this point, the accountchain known to the victim differs from the same accountchain known to the representatives, making the representatives behave as if the victim has not received the payment, which means that the representatives will not vote on any future sends initiated (by the victim) from that accountchain.
 
-The representatives will vote on this second transaction only if the frontier they have (in their ledgers) for Bob's account refers the same root block as the root block which is referred by the frontier of Bob's account that's in Bob's ledger (because this one was used by Bob to create the second transaction).
+SOLUTION: Let's say that Alice sends some nano to Bob, and Bob uses a supermajority confirmation quorum.
 
-If Bob's send doesn't achieve the supermajority quorum, it means that the representatives have not voted for it because they know a different history of Bob's account, hence, the original payment from Alice to Bob has not been stored in their ledgers.
+After Bob confirms the transaction, he must send a small amount of nano from his account to some other account.
 
-The same thing could be automatically achieved if a receive block is confirmed with the same confirmation rules as those used to confirm its root send block, and if its confirmation state is stored in the ledger (just as it is stored for the send block). The wallets should show that receive blocks are confirmed.
+The representatives will vote on this second transaction only if the root block of the frontier that they have (in their ledgers) for Bob's account is the same as the root block of the frontier of Bob's account which is in Bob's ledger (because this second root block was used by Bob to create the second transaction).
 
-For this solution to work, a node has to be able to vote for a transaction only if the previous transaction (for the same account) is confirmed and stored in the local ledger, that is, it works only if performance optimization shortcuts, like pipelining, are not employed.
+If Bob's send achieves the supermajority quorum, it means that the representatives have voted for it because they know the same history of Bob's account, as Bob knows it, hence, the original payment from Alice to Bob has been stored in their ledgers and is available for the future.
+
+If Bob's send doesn't achieve the supermajority quorum, it means that the representatives have not voted for it because they know a different history of Bob's account, hence, the original payment from Alice to Bob has not been stored in their ledgers. This means that Bob must ignore the original payment from Alice.
+
+This solution could be automated by confirming a receive block with the confirmation rules used for its root send block, and by storing its confirmation state in the ledger (just as it's stored for the send block). The wallets should show that receive blocks are confirmed.
+
+For this solution to work, a node has to be able to vote for a transaction only if the previous transaction for the same account, be it send or receive, is already confirmed and stored in the local ledger, that is, it works only if performance optimization shortcuts, like pipelining, are not employed.
 
 
 
