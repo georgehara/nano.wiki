@@ -16,6 +16,8 @@ The "TODO" parts are meant for further clarification. They are either unknown or
 
 ***
 
+
+
 ## OVERVIEW
 
 
@@ -158,6 +160,8 @@ See "SECURELY ACQUIRING THE VOTING WEIGHTS" for a way to make bootstrapping even
 
 ***
 
+
+
 # ATTACKS
 
 
@@ -189,6 +193,7 @@ Q: What's the short version for potential severe attacks on Nano?
 A: A double spend may be performed if an attacker has a voting power over 22% from the maximum voting weight (133 millions), not from the voting weight that's available online, and the attacker has the ability to filter the network traffic of the victim. If the attacker's voting weight is smaller, the attacker must also have the ability to filter the network traffic of the representatives, so that it can split them in two groups that can't communicate with each other.
 
 High risk nodes can virtually eliminate the possibility of a such an attack by setting their confirmation quorum to an absolute supermajority (65% from the maximum voting weight of 133 millions); see the recommendations from the "CONFIRMATION QUORUM CALCULATION". See the "TWO QUORUMS ATTACK" to understand why this should be done.
+
 
 
 ### LEDGER SPLIT
@@ -387,6 +392,8 @@ The attacker exchanges the nano for another currency and withdraws everything, o
 
 ***
 
+
+
 # QA
 
 
@@ -490,6 +497,16 @@ A: The number of nodes from Bitcoin's network doesn't represent decentralization
 Also consider that most of Bitcoin's miners are in China, so it only takes a single entity, the Chinese government, to control Bitcoin's confirmation quorum.
 
 Some people point out that a Bitcoin mining pool is formed by a large number of participants who are free to switch to another pool any time they want. True, but future choices don't change the current distribution of the control of the confirmation quorum, so this answer is presently correct. A similar freedom, but one which doesn't require mining hardware, to change the representative, is available to all Nano users. This means that the level of decentralization of both Nano and Bitcoin is one thing today, and can can be something else in the future.
+
+
+
+## VOTING PROTOCOL CHANGES
+
+Q: Do Nano representatives vote on protocol changes, like Bitcoin miners do?
+
+A: Bitcoin miners are signaling, not voting. The difference between signaling and voting is that signaling isn't enforced, it's an indication of what miners what to do; miners endorse a certain action. Voting, like Nano representatives do for transaction confirmation, is enforcing certain actions, by code.
+
+In Nano, there is neither voting nor signaling of protocol changes.
 
 
 
@@ -745,6 +762,8 @@ The representative accounts can have even 0 nano.
 
 ***
 
+
+
 # POTENTIALLY INTERESTING FEATURES FOR THE FUTURE
 
 
@@ -933,6 +952,8 @@ Sharding has the beneficial side effect of increasing the fault tolerance of the
 Sharding can, on average, improve performance [number of shards] / 2 times.
 
 ***
+
+
 
 # REMAINING QUESTIONS FOR DEVELOPERS
 
