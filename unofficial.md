@@ -42,7 +42,7 @@ Delegates can choose to be representatives. A representative whose voting weight
 
 To confirm a transaction initiated by A, the system adds together the voting weights of all the representatives that are online, and if the total exceeds a threshold (which is configurable for every node) then the transaction is considered confirmed. Once a transaction is confirmed, it can't be rolled back (TODO: from v17).
 
-If a double spend is detected, the difference between the voting weights received by the blocks involved in the double spend must be over the above threshold in favor of one of the blocks.
+If a double spend is detected, the difference between the voting weights received by the blocks linked to the double spend must be over the above threshold in favor of one of the blocks.
 
 In order to ensure that account's A blockchain is not maliciously altered, each transaction (send and receive) made from account A must contain the hash of the previous transaction (made from account A), hash called "root". Each representative has in its database the last transaction of account A, transaction called frontier. When a representative receives a transaction from account A, it checks that its root equals the root from the frontier of account A; if the check fails, the transaction is rejected.
 
@@ -108,13 +108,13 @@ A double spend is an attempt to spend an amount of cryptocurrency multiple times
 
 A double spend is detected when a node receives at least 2 different (signed) blocks which have the same root.
 
-If a sender makes a double spend, the blocks spread through the network and get votes based on which is seen first by the representative nodes. But taken as a whole, the network doesn't know which of the two blocks involved it has to keep.
+If a sender makes a double spend, the blocks spread through the network and get votes based on which is seen first by the representative nodes. But taken as a whole, the network doesn't know which of the two blocks linked to it has to keep.
 
 Neither block has a majority of votes yet, so the network has to vote on which block to keep. The first created block could end up losing the vote.
 
-When a double spend is detected by a node, the node adds up the votes from the representatives who have signed the blocks involved in the detected double spend, waiting for the votes for a time limit, or until a block exceeds the  confirmation quorum.
+When a double spend is detected by a node, the node adds up the votes from the representatives who have signed the blocks linked to the detected double spend, waiting for the votes for a time limit, or until a block exceeds the  confirmation quorum.
 
-A double spend resolution means that the node keeps the block (involved in the double spend) which reaches the confirmation quorum. This means that a double spend resolution rolls back unconfirmed transactions (TODO: from v17). TODO: If neither block reaches the confirmation quorum, both blocks are discarded and the node tries to synchronize from the network.
+A double spend resolution means that the node keeps the block (linked to the double spend) which reaches the confirmation quorum. This means that a double spend resolution rolls back unconfirmed transactions (TODO: from v17). TODO: If neither block reaches the confirmation quorum, both blocks are discarded and the node tries to synchronize from the network.
 
 --
 
@@ -204,13 +204,13 @@ Because the network (both Internet and Nano) is working asynchronously, the ledg
 
 To understand a ledger split, consider a shop which treats a block as confirmed, but a double spend occurs afterward and the representatives choose to keep the other block of the double spend. This can happen, for example, if the shop's node gets disconnected from the network before it detects the double spend. At that point, the ledger is split between the shop and the representatives.
 
-After such a moment, the representatives would not sign a send block from the accounts involved in the double spend because they have a different frontier for those accounts. The only way for the shop to continue to use its account is to discard its ledger and bootstrap from a ledger that the representatives use. But this means discarding the last payment(s) received by the shop.
+After such a moment, the representatives would not sign a send block from the accounts linked to the double spend because they have a different frontier for those accounts. The only way for the shop to continue to use its account is to discard its ledger and bootstrap from a ledger that the representatives use. But this means discarding the last payment(s) received by the shop.
 
-The ledger split affects only the accounts involved in a double spend (not all the accounts in the ledger), including those that are later indirectly linked to the double spend (by receiving new spends). The accounts that were involved in the double spend would have to discard their ledgers and download them from elsewhere, by bootstrapping from other nodes. However, doing so means losing their known account balances, which may mean that some financial losses may be incurred by the users who have relied on these nodes for transaction confirmations.
+The ledger split affects only the accounts linked to a double spend (not all the accounts in the ledger), including those that are indirectly linked to the double spend (by receiving the spends with a confirmation quorum less than an absolute supermajority). The accounts that were linked to the double spend would have to discard their ledgers and download them from elsewhere, by bootstrapping from other nodes. However, doing so means losing their known account balances, which may mean that some financial losses may be incurred by the users who have relied on these nodes for transaction confirmations.
 
 A ledger split matters most if it affects the representatives. A representative ledger split can occur if the representatives are split in 2 groups during a "TWO QUORUMS ATTACK", and a double spend is performed.
 
-In the case of a ledger split, a representative should never bootstrap the entire ledger, but only the affected accounts. This is because there may have been in the past another double spend to an account which has waited for an absolute supermajority (65%) confirmation quorum. Obviously, if the entire ledger were to be bootstrapped, that spend that waited for an absolute supermajority would be lost as well, and if the representative which performs the bootstrap has enough voting weight, it might become impossible for the the account (which has waited for an absolute supermajority) to ever receive again an absolute supermajority confirmation quorum.
+In the case of a ledger split, a representative should never bootstrap the entire ledger, but only the affected accountchains. This is because there may have been in the past another double spend to an account which has waited for an absolute supermajority (65%) confirmation quorum. Obviously, if the entire ledger were to be bootstrapped, that spend that waited for an absolute supermajority would be lost as well, and if the representative which performs the bootstrap has enough voting weight, it might become impossible for the the account (which has waited for an absolute supermajority) to ever receive again an absolute supermajority confirmation quorum.
 
 In order to minimize the possibility of ledger splits, the confirmation quorum should be an absolute supermajority (65% from the maximum voting weight of 133 millions); see the recommendations from the "CONFIRMATION QUORUM CALCULATION". See the "TWO QUORUMS ATTACK" to understand why this should be done.
 
@@ -220,23 +220,35 @@ In order to minimize the possibility of ledger splits, the confirmation quorum s
 
 Nano isn't resilient to malicious network partitioning (see "TWO QUORUMS ATTACK") because the default confirmation quorum is much smaller than the supermajority (65%) from the maximum voting weight (133 millions).
 
-Nano is resilient to non-malicious network partitioning so long as an account doesn't (accidentally) spend / receive in multiple partitions. If an account were to do this, its frontier would no longer match among the partitions, so its blockchain would remain split after the partitions merge.
+Nano is resilient to accidental / non-malicious network partitioning so long as an account doesn't (accidentally) spend in multiple partitions, or receive with a confirmation quorum less than an absolute supermajority (from an account that has spend in multiple partitions). Since a node (which manages an account) is in a single partition, it can't spend by accident in multiple partitions.
 
 (Bitcoin is also not resilient to malicious network partitioning.)
 
-This means that if conflicting transactions (like a double spend) occur in multiple partitions (see "TWO QUORUMS ATTACK"), once the partitions join together, the network can't resolve the conflicts and a ledger split occurs (which includes the inability to continue to transact with the involved accounts). For details about a ledger split, see the "LEDGER SPLIT".
+If an account were to spend in multiple partitions, its frontier and that of the receiver (if received with a confirmation quorum less than an absolute supermajority) would no longer match among the partitions, so their accountchains would remain split after the partitions merge.
+
+This means that if conflicting transactions (like a double spend) occur in multiple partitions (see "TWO QUORUMS ATTACK"), once the partitions join together, the network can't resolve the conflicts and a ledger split occurs, which means that the account that has spent (or received) in multiple partitions can't be used anymore. For details about a ledger split, see the "LEDGER SPLIT".
+
+Since in Nano each account has its own chain, a split in one accountchain doesn't affect the rest of the ledger.
 
 A node which requires a high level of security, can set its confirmation quorum to an absolute supermajority (65% from the maximum voting weight of 133 millions); for how to do this, see the recommendations from "CONFIRMATION QUORUM CALCULATION".
 
 Even in the case of waiting for an absolute supermajority, there could still be a ledger split among the representatives (who, by default, don't use an absolute supermajority), and this split will have to be fixed by some representatives by (manually) discarding the frontiers of the accounts that don't match to the rest of the network. This effectively behaves as a rollback and could be theoretically exploited by attackers. However, this type of attack is even more difficult than a "TWO QUORUMS ATTACK". It's still very important for representatives with a large voting weight to be very careful if they ever discard their current ledger and bootstrap again (because the newly boostrapped ledger may be missing some transactions that had an absolute supermajority in the previous ledger).
 
---
+SOLUTION: Increase the quorum as recommended in the "CONFIRMATION QUORUM CALCULATION", to an absolute supermajority. If a node does this it has a guarantee that a receive will not happen if there is a network partitioning (because the send isn't confirmed), which means that it has a guarantee that the receive isn't linked to a ledger split.
+
+
+
+#### SOLVING LEDGER SPLITS
 
 Q: Let's say that an attacker successfully partitions the representatives in two and double spends in both partitions. What happens when the partitioning ends?
 
-A: When the partitioning ends, the quorum becomes unachievable in the future for the accounts involved in the double spend, and that has to be solved in the ledgers of enough representatives that can produce the quorum. For details about a ledger split, see the "LEDGER SPLIT".
+A: When the partitioning ends, the quorum becomes unachievable in the future for the account that has spent in multiple partitions, or has received with a confirmation quorum less than an absolute supermajority, and the split has to be manually solved in the ledgers of enough representatives that can produce the quorum.
 
-In order to mitigate this attack, increase the quorum as recommended in the "CONFIRMATION QUORUM CALCULATION".
+To manually solve an accountchain split, due to a malicious partitioning, a revert has to be performed for all the accountchains that were linked to the spends and receives made in multiple partitions. There are several cases:
+* C1: Account A has spent to account B, and B has performed a receive (with a confirmation quorum less than an absolute supermajority). In this case no manual revert can be performed. If a revert were performed (for A), this kind of partitioning could be used as a tool to attack any account (B) and force that account to also perform a revert (which would be rather impossible for something like an exchange). In this case, accounts A and B can't be used again. It's not a problem that A can't use his account since he's the attacker, but it's a problem that B can't use his.
+* C2: Account A has spent to account B which has not yet received, or has received with a confirmation quorum of at least an absolute supermajority. In this case a manual revert can be performed for A. B is not affected.
+
+Getting involved in a ledger split can be prevented by increasing the confirmation quorum to an absolute supermajority. If a node does this then it has a guarantee that a receive will not happen if there is a network partitioning (because the send isn't confirmed), which means that it has a guarantee that the receive isn't linked to a ledger split.
 
 
 
@@ -244,7 +256,7 @@ In order to mitigate this attack, increase the quorum as recommended in the "CON
 
 In order to make all the attacks listed here become absurdly expensive, the confirmation quorum and the double spend resolution quorum must be at least an absolute supermajority (65% from the maximum voting weight of 133 millions). The votes should be coming from several representatives in order to mitigate the effects of hacked representatives.
 
-In the case of a double spend, if a block involved in the double spend had already reached an absolute supermajority when the double spend is detected, it must be kept (not discarded).
+In the case of a double spend, if a block linked to the double spend had already reached an absolute supermajority when the double spend is detected, it must be kept (not discarded).
 
 The representatives must always use an absolute supermajority confirmation quorum in order to make it absurdly difficult for an attacker to split the ledger (see "TWO QUORUMS ATTACK").
 
@@ -280,11 +292,11 @@ If a node receives large amounts of nano, it may be worthwhile for an attacker t
 
 A double spend detection depends on the good will of the nodes which forward all blocks, and on the good will of the representatives who form the confirmation quorum which is required for a double spend resolution.
 
-Double spend detection can be made useless by performing a targeted attack, regardless of the waiting time involved. The attacker can highjack the network traffic of the victim, since it's not encrypted, and can remove from it all the blocks which can allow the victim to detect a double spend (meaning all the blocks involved in the double spend, except for one), so the victim has no idea of the double spend (and of the fact that other nodes detect the double spend).
+Double spend detection can be made useless by performing a targeted attack, regardless of the waiting time involved. The attacker can highjack the network traffic of the victim, since it's not encrypted, and can remove from it all the blocks which can allow the victim to detect a double spend (meaning all the blocks linked to the double spend, except for one), so the victim has no idea of the double spend (and of the fact that other nodes detect the double spend).
 
 An attacker may be able to partly replace the digital reality of a victim node, that is, replace all the honest peers that are directly connected to the victim.
 
-To know that a block involved in a double spend was removed from the network traffic, the victim would have to actively check for a while if a double spend was detected by another trusted node. Performance wise, this would be no better than waiting for a majority confirmation quorum in the first place.
+To know that a block linked to a double spend was removed from the network traffic, the victim would have to actively check for a while if a double spend was detected by another trusted node. Performance wise, this would be no better than waiting for a majority confirmation quorum in the first place.
 
 Even the receivers who wait a few minutes to see if they detect a double spend, are still exposed to this attack because they can't receive the blocks which would allow them to detect a double spend. Also, performance wise, they are no better than waiting for a majority confirmation quorum in the first place.
 
@@ -430,7 +442,7 @@ A single malicious actor is irrelevant. To break a voting based consensus (like 
 
 In order to break a standard Byzantine fault tolerant system, the malicious voting weight must be at least 1 / 3 from the total.
 
-For Nano, this percentage is a difference of 50% between two blocks involved in a double spend (so a distribution like 75% for one block and 25% for the other block), but can't be lower than about 22% from the maximum voting weight (133 millions).
+For Nano, this percentage is a difference of 50% between two blocks linked to a double spend (so a distribution like 75% for one block and 25% for the other block), but can't be lower than about 22% from the maximum voting weight (133 millions).
 
 
 
@@ -720,13 +732,13 @@ Block chaining and traversal are also simpler because a hash doesn't require a s
 
 ## DISCARDING DOUBLE SPEND BLOCKS
 
-Q: Why aren't all the blocks involved in a double spend discarded? Why is one kept?
+Q: Why aren't all the blocks linked to a double spend discarded? Why is one kept?
 
 A: Let's say that an attacker wants to get a service from a victim, but doesn't want to pay for it. The attacker makes the payment, as required by the victim. The victim provides the service. The attacker double spends in order to invalidate the original payment.
 
 If one block of the double spend is kept, it's most likely that the block with the original payment would be kept because it had time to propagate through the network. This means that the victim gets paid.
 
-If all the blocks involved in a double spend would be discarded, the attacker could double spend a bit later and force the block with the original payment to be discarded as well. This means that the victim would not get paid.
+If all the blocks linked to a double spend would be discarded, the attacker could double spend a bit later and force the block with the original payment to be discarded as well. This means that the victim would not get paid.
 
 The disadvantage of keeping one block and having to vote to solve the double spend could be that the network is more exposed to DDOS attacks where an attacker could force the network to send around a lot of messages with votes (especially if vote switching is involved).
 
@@ -939,7 +951,7 @@ The network traffic of a block is limited to the shards of the sender and of the
 
 The consensus in a shard doesn't depend on the consensus in other shards. The voting weight isn't split. The voting weight is duplicated and is separate for each shard, that is, the same representatives operate in every shard, so their signatures can be trusted to the same extent in all shards. Each shard gets its own consensus based on all the representatives who choose to vote in that shard (, having the same voting weight in each shard).
 
-When a send is made, the send block is broadcast to the shards of the sender and of the receiver. If the sender double spends in another shard, the double spend would be detected in the sender's shard by various nodes, nodes which would then broadcast a double spend notification to the shard of the receiver of each block involved in the double spend.
+When a send is made, the send block is broadcast to the shards of the sender and of the receiver. If the sender double spends in another shard, the double spend would be detected in the sender's shard by various nodes, nodes which would then broadcast a double spend notification to the shard of the receiver of each block linked to the double spend.
 
 The maximum voting weight in each shard, relative to which the confirmation quorum percentage is determined, should be the maximum voting weight that was ever online in that shard. If the maximum voting weight were the maximum possible (133 millions) for every shard then transactions could end up stalling in the shards with not enough representatives to cover the confirmation quorum.
 
