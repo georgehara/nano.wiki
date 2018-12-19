@@ -40,7 +40,7 @@ The delegate is automatically assigned a voting weight equal with the balance of
 
 Delegates can choose to be representatives. A representative whose voting weight is at least 0.1% from the maximum voting weight (133 millions) participates in the confirmation of transactions.
 
-To confirm a transaction initiated by A, the system adds together the voting weights of all the representatives that are online, and if the total exceeds a threshold (which is configurable for every node) then the transaction is considered confirmed. Once a transaction is confirmed, it can't be rolled back (TODO: from v17).
+To confirm a transaction initiated by A, the system adds together the voting weights of all the representatives that are online, and if the total exceeds a threshold (which is configurable for every node) then the transaction is considered confirmed. Once a transaction is confirmed, it can't be rolled back (TODO: from v18).
 
 If a double spend is detected, the difference between the voting weights received by the blocks linked to the double spend must be over the above threshold in favor of one of the blocks.
 
@@ -56,7 +56,7 @@ In order to ensure that account's A blockchain is not maliciously altered, each 
 
 A node treats a transaction as confirmed only if the number of votes (called "confirmation height") of the send block is over the "confirmation quorum" of 50% from the voting weight of the representatives which are online (with a minimum of 45% from the maximum voting weight - 133 millions), so at the minimum, a transaction is confirmed with 22% from the maximum voting weight (133 millions). These are the default values, and can be changed in the configuration of a node's software.
 
-Every transaction that's saved in the local ledger contains the number of votes that it has received so far, in a field called "confirmation height". A user can check to see if the confirmation height is above the quorum. Once a transaction is confirmed, it can't be rolled back (TODO: from v17). TODO: Is the receiver's wallet also waiting for the associated receive block to have the same confirmation quorum?
+Every transaction that's saved in the local ledger contains the number of votes that it has received so far, in a field called "confirmation height". A user can check to see if the confirmation height is above the quorum. Once a transaction is confirmed, it can't be rolled back (TODO: from v18). TODO: Is the receiver's wallet also waiting for the associated receive block to have the same confirmation quorum?
 
 
 
@@ -94,7 +94,7 @@ As they spread through the network, the blocks (sends and receives) are signed b
 
 A block is signed only by the representatives which have a minimum voting weight, else the representatives with smaller voting weights would waste too much network resources by broadcasting their votes. Currently, the required minimum voting weight is 0.1% from the voting weight of the representatives which are online.
 
-A random node receives blocks that are signed by various representatives. The votes of the representatives are not stored because they would take too much space. The voting weights of the signing representatives are accumulated in a field called "confirmation height". If the confirmation height of a transaction exceeds the confirmation quorum, the transaction is considered "confirmed" and is stored in the local ledger (together with the confirmation height). Once a transaction is confirmed, it can't be rolled back (TODO: from v17).
+A random node receives blocks that are signed by various representatives. The votes of the representatives are not stored because they would take too much space. The voting weights of the signing representatives are accumulated in a field called "confirmation height". If the confirmation height of a transaction exceeds the confirmation quorum, the transaction is considered "confirmed" and is stored in the local ledger (together with the confirmation height). Once a transaction is confirmed, it can't be rolled back (TODO: from v18).
 
 NOTE: A transaction is confirmed when the difference between the voting weights received by two successive blocks (with the same root) exceeds "quorum". If there aren't multiple blocks with the same root, then the single existing block is confirmed if the voting weight that it has received is over "quorum". Since this condition is too complicated to carry throughout this document, the simpler "transaction is confirmed with X% quorum" is used.
 
@@ -114,7 +114,7 @@ Neither block has a majority of votes yet, so the network has to vote on which b
 
 When a double spend is detected by a node, the node adds up the votes from the representatives who have signed the blocks linked to the detected double spend, waiting for the votes for a time limit, or until a block exceeds the  confirmation quorum.
 
-A double spend resolution means that the node keeps the block (linked to the double spend) which reaches the confirmation quorum. This means that a double spend resolution rolls back unconfirmed transactions (TODO: from v17). TODO: If neither block reaches the confirmation quorum, both blocks are discarded and the node tries to synchronize from the network.
+A double spend resolution means that the node keeps the block (linked to the double spend) which reaches the confirmation quorum. This means that a double spend resolution rolls back unconfirmed transactions (TODO: from v18). TODO: If neither block reaches the confirmation quorum, both blocks are discarded and the node tries to synchronize from the network.
 
 --
 
@@ -477,7 +477,7 @@ A: Byzantine fault tolerance means that a system must reach an agreement in the 
 
 You can read about Byzantine fault tolerance at https://en.wikipedia.org/wiki/Byzantine_fault_tolerance and https://medium.com/@alexandratran/a-cursory-introduction-to-byzantine-fault-tolerance-and-alternative-consensus-1155a5594f18
 
-Nano is Byzantine fault tolerant from v17.
+Nano will be Byzantine fault tolerant from v18.
 
 Nano, like Bitcoin, isn't resilient to malicious network partitioning. See "NETWORK PARTITIONING" for details.
 
