@@ -525,6 +525,22 @@ In Nano, there is neither voting nor signaling of protocol changes.
 
 
 
+## SUPPLY
+
+Q: Can the representatives increase the Nano supply from the current 133 millions?
+
+A: The supply is established through the genesis block. Because the DAG structure of Nano must be valid, even if the representatives would have a different consensus than reality, other full nodes would reject the alternate reality because the DAG would be invalid (because the node software contains a specific genesis block, block that the representatives can't change), which means the network would have no users.
+
+If some entity were to fork Nano, it would have to start over with the ledger / DAG in order to change the supply from the genesis block.
+
+However, there is a different way to increase the supply, if the protocol is changed: multiple gensis blocks. By having the software recognize a new genesis block, it would be possible to increase the supply, thus allowing for inflation, should the representatives agree to upgrade to this protocol.
+
+A double spend can't increase the supply because the representatives don't accept double spends (since they are conflicts in their own ledgers), so the supply can't change in any single ledger. A double spend can only split the global ledger, which means that different representatives would have conflicting local ledgers.
+
+The supply would remain the same, but different representatives would think amount X was spent by account A to different accounts B and C. This means that consensus would no longer work for the accounts involved (since their frontiers would differ in the ledgers of the representatives), although this depends on the online voting weight (from both the moment of the double spend and from the current moment), that is, it depends on what representatives believe one thing or the other.
+
+
+
 ## PERFORMANCE
 
 Q: What's the maximum performance of Nano?
