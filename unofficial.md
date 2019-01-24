@@ -192,9 +192,7 @@ These attacks can be applied to any cryptocurrency which uses voting. The "TWO Q
 
 Q: What's the short version for potential severe attacks on Nano?
 
-A: A double spend may be performed if an attacker has a voting power over 22% from the maximum voting weight (133 millions), not from the voting weight that's available online, and the attacker has the ability to filter the network traffic of the victim. If the attacker's voting weight is smaller, the attacker must also have the ability to filter the network traffic of the representatives, so that it can split them in two groups that can't communicate with each other.
-
-High risk nodes can virtually eliminate the possibility of a such an attack by setting their confirmation quorum to an absolute supermajority (65% from the maximum voting weight of 133 millions); see the recommendations from the "CONFIRMATION QUORUM CALCULATION". See the "TWO QUORUMS ATTACK" to understand why this should be done.
+A: See "TAKING REPRESENTATIVES OFFLINE".
 
 
 
@@ -293,6 +291,26 @@ If a node receives large amounts of nano, it may be worthwhile for an attacker t
 
 
 
+### TAKING REPRESENTATIVES OFFLINE
+
+Q: Could an attacker amass a voting weight above the default minimum quorum (22.5% of the total voting weight), DDOS the other representatives to bring them offline, and perform a double spend?
+
+A: Yes.
+
+Even though the Nano protocol requires that the online voting weight must be "online_weight_minimum" (45% of the total voting weight), which is much higher than the minimum quorum (22.5% of the total voting weight), an attacker can exploit the inability of Nano to get the online voting weight in real time.
+
+The attacker waits for the online voting weight to exceed "online_weight_minimum", which is pretty much all the time. He then performs a DDOS attack on the other representatives within the timeframe in which the online voting weight is calculated (which is a few minutes); the DDOS is likely to be successful in just a few seconds, so this can happen easily.
+
+The victim now believes that the online voting weight exceeds "online_weight_minimum" (45%), but in reality the attacker controls all the online voting weight (22.5%).
+
+The attacker makes a spend for the victim and votes for it so that the victim can see the required quorum, but in reality he stores (in his ledger) a separate spend to one of his own accounts. The victim accepts the spend as valid. When the other representatives come online, they synchronize with the second spend made by the attacker, so the victim loses the nano received from the attacker.
+
+SOLUTION: High risk nodes can eliminate the possibility of a such an attack by setting their confirmation quorum to an absolute supermajority (65% from the maximum voting weight of 133 millions); see the recommendations from the "CONFIRMATION QUORUM CALCULATION". See the "TWO QUORUMS ATTACK" to understand why this should be done.
+
+While this is perhaps the simplest attack, its disadvantage is that it's very visible since the online voting weight can be monitored by many nodes.
+
+
+
 ### NETWORK TRAFFIC FILTER ATTACK
 
 A double spend detection depends on the good will of the nodes which forward all blocks, and on the good will of the representatives who form the confirmation quorum which is required for a double spend resolution.
@@ -307,7 +325,7 @@ Even the receivers who wait a few minutes to see if they detect a double spend, 
 
 This type of attack can be eliminated by encrypting the blocks, to the same size (to be indistinguishable), but because each node would have to encrypt each block separately for each node from the network (otherwise they can be decrypted by the attacker, since the network is public), the performance penalty would be huge. It's not enough to encrypt only the network traffic between direct peers because the attacker could replace all the direct peers of the victim (since the network is public), and would therefore still be able to filter the traffic.
 
-SOLUTION: A confirmation quorum of at least an absolute supermajority (65% from the maximum voting weight of 133 millions) would make this attack absurdly expensive since the attacker would have to control over 30% from the maximum voting weight (133 millions) in order to execute the "TWO QUORUMS ATTACK".
+SOLUTION: A confirmation quorum of at least an absolute supermajority (65% from the maximum voting weight of 133 millions) would make this attack absurdly expensive since the attacker would have to control over 30% from the maximum voting weight (133 millions) and perform a "TWO QUORUMS ATTACK".
 
 
 
@@ -343,9 +361,7 @@ The higher the victim's expected confirmation quorum is, the more expensive it i
 
 Would this attack be lucrative? Probably not, because of its complexity and because it would be too high profile due to the resources involved, but it can be done as a proof of power. Still, there are much simpler and cheaper attacks, like a DDOS.
 
-SOLUTION: A confirmation quorum of at least an absolute supermajority (65% from the maximum voting weight of 133 millions) would make this attack absurdly expensive since the attacker would have to control over 30% from the maximum voting weight (133 millions).
-
-Even if the attacker were to have an absolute supermajority confirmation quorum by himself, he would still have to combine this attack with a "NETWORK TRAFFIC FILTER ATTACK" because otherwise the victim could detect a double spend.
+SOLUTION: A confirmation quorum of at least an absolute supermajority (65% from the maximum voting weight of 133 millions) would make this attack absurdly expensive since the attacker would have to control over 30% from the maximum voting weight (133 millions) and perform a "TWO QUORUMS ATTACK".
 
 --
 
@@ -431,7 +447,7 @@ A: The phrase Proof-of-Stake may make people falsely believe that nano coins hav
 
 Nano's consensus mechanism is based on a delegated voting system.
 
-Each account has a voting weight equal with the account balance, but this power is delegated to another account, called representative, and the representative could have a 0 account balance (so no stake in the system, yet it influences consensus). Neither the delegating account, nor the representative lock a stake in the system.
+Each account has a voting weight equal with the account balance, but this weight is delegated to another account, called representative, and the representative could have a 0 account balance (so no stake in the system, yet it influences consensus). Neither the delegating account, nor the representative lock a stake in the system.
 
 Why does Nano work? Because most of the representatives are honest. This is why, in the beginning, vote-based cryptocurrencies own the consensus-producing nodes / accounts, and they move the voting weight slowly to others, as others show themselves to be honest enough.
 
@@ -693,17 +709,7 @@ Highjacking a node's network traffic isn't easy, but it's far more plausible tha
 
 If a node were to use an absolute supermajority (65%) as the confirmation quorum, this type of attack becomes absurdly expensive both in the necessary voting weight (30%) and in the necessary resources required to highjacking and filter the network traffic of many geographically distributed nodes.
 
-
-
-## TAKING REPRESENTATIVES OFFLINE
-
-Q: Could an attacker amass a voting power above the default minimum quorum (22.5% of the total voting power), DDOS the other representatives to bring them offline, and launch a double spend attack with minimal resources?
-
-A: This kind of attack is very hard because some nodes need to protect themselves more than the average nodes, since they deal with a lot more money. They do this by raising the minimum quorum, in the configuration of their nodes.
-
-This means that the required voting power that the attacker needs might have to be 3 times the default minimum quorum, for the attack to produce a significant monetary loss.
-
-Any node could monitor the online voting power and double spend attempts, and could raise the alarm if an attack appears to be happening. At that point, most representatives could increase their minimum quorum.
+Another concerning attack is described in "TAKING REPRESENTATIVES OFFLINE", but this is a very visible attack since the online voting weight can be monitored by many nodes.
 
 
 
