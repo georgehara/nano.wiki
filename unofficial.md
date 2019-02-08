@@ -116,7 +116,7 @@ Neither block has a majority of votes yet, so the network has to vote on which b
 
 When a double spend is detected by a node, the node adds up the votes from the representatives who have signed the blocks linked to the detected double spend, waiting for the votes for a time limit, or until a block exceeds the  confirmation quorum.
 
-A double spend resolution means that the node keeps the block (linked to the double spend) which reaches the confirmation quorum. This means that a double spend resolution rolls back unconfirmed transactions (TODO: from v19). TODO: If neither block reaches the confirmation quorum, both blocks are discarded and the node tries to synchronize from the network.
+A double spend resolution means that the node keeps the block (linked to the double spend) which reaches the confirmation quorum. This means that a double spend resolution rolls back unconfirmed transactions (TODO: from v19 - delete). TODO: If neither block reaches the confirmation quorum, both blocks are discarded and the node tries to synchronize from the network.
 
 --
 
@@ -251,7 +251,7 @@ To manually solve an accountchain split, due to a malicious partitioning, a reve
 
 This means that a revert may be performed only if there is no associated receive. If a receive was performed with a confirmation quorum of at least an absolute supermajority, only the attacker will be unable to use his account.
 
-Getting involved in a ledger split can be prevented by increasing the confirmation quorum to an absolute supermajority. If a node does this then it has a guarantee that a receive will not happen if there is a network partitioning (because the send isn't confirmed), which means that it has a guarantee that the receive isn't linked to a ledger split.
+Getting involved in a ledger split attack can be prevented by increasing the confirmation quorum to an absolute supermajority. If a node does this then it has a guarantee that a receive will not happen if there is a network partitioning (because the send isn't confirmed), which means that it has a guarantee that the receive isn't linked to a ledger split.
 
 
 
