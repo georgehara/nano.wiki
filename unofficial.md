@@ -7,8 +7,9 @@ This document includes a step-by-step explanation of how the transaction confirm
 There are still a few uncertain things, but, leaving aside their effect on Nano's security, their effect on this documentation is small.
 
 This document contains what's missing from the official documentation, and is an addition to, not a replacement for, the:
+* Official documentation: https://docs.nano.org
 * Whitepaper: https://raiblocks.net/media/RaiBlocks_Whitepaper__English.pdf
-* Official Wiki: https://github.com/nanocurrency/raiblocks/wiki
+* Old Wiki: https://github.com/nanocurrency/raiblocks/wiki
 
 Third-party documentation regarding the election mechanism can be found at https://github.com/NanoTools/wiki/blob/master/Rebroadcasting-Elections.md
 
