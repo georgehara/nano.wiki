@@ -123,7 +123,7 @@ A double spend resolution means that the node keeps the block (linked to the dou
 
 Q: What would happen if a double spend were to occur months later?
 
-A: The second block of the double spend would be rejected because a double spend detection and resolution may happen only within a time limit after the first block is received.
+A: The second block of the double spend would be rejected because a double spend detection and resolution may happen only before the block is confirmed and there is a confirmation height in the ledger.
 
 However, if an attacker has acquired enough votes to exceed the confirmation quorum, he can modify its own ledgers and create the future confirmation quorum according to his own ledgers. This is a gameover scenario for any cryptocurrency because a single entity controls the entire quorum (either for confirmation or double spend resolution). The "TWO QUORUMS ATTACK" is cheaper to execute.
 
